@@ -62,7 +62,9 @@ Pasos, desde la raíz del repositorio:
 
 El modelo usa una semilla por simulación (0 a n−1), así que los resultados son reproducibles exactamente.
 
-Para ver el informe interactivo, sírvelo por HTTP (carga `geo.json` y `pron.json`):
+**Informe en línea:** <https://gaolivaresm.github.io/mapocho-2026/> (se publica solo desde `report/` en cada push a `main`).
+
+Para ver el informe interactivo, sírvelo por HTTP en local (carga `geo.json` y `pron.json`):
 
 ```bash
 python -m http.server -d report 8000
