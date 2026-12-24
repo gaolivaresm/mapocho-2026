@@ -1,0 +1,17 @@
+name: mapocho2026
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - scipy
+  - pandas
+  - matplotlib
+  - pillow
+  - shapely
+  - pyproj
+  - rasterio
+  - xarray
+  - dask
+  - pystac-client
+  - odc-stac

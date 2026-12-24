@@ -1,0 +1,10 @@
+inicio,fin,caudal_L_s,volumen_m3,descripcion,fuente,url
+2026-11-25 03:40,2026-11-25 06:30,,6500-8500,Rebalse de PLS (pH 2-3) sin caudalímetro; cifra anterior 5.600 m³,Anglo American informe de contingencia citado por SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-11-27 22:00,2026-12-02 17:00,150,,Descarga de solución neutralizada al estero San Francisco (150 L/s inspección SMA 01-12),SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-02 17:00,2026-12-03 00:00,500,,Descarga neutralizada,Anglo American vía SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-03 00:00,2026-12-04 00:00,596,,Descarga neutralizada,SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-04 00:00,2026-12-06 00:00,648,,Descarga neutralizada (05-12 corregido desde 409; caudalímetro fuera de servicio 28-11 a 04-12),SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-06 00:00,2026-12-07 00:00,584,,Descarga neutralizada,SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-07 00:00,2026-12-08 00:00,300,,Cola de la descarga (supuesto de escalón usado en balance.py; sin cifra declarada exacta),supuesto,
+2026-12-08 00:00,2026-12-09 11:00,50,,Descarga neutralizada (~50 L/s declarados 08-12 23:00 a 09-12 11:00),Anglo American vía SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-12-19 00:00,2026-12-20 23:51,340 (baja a 56),25000-40000,Liberación de PLS desde muro Cut Off; cese informado 20-12 23:51,SMA MP-018-2026,https://snifa.sma.gob.cl/General/Descargar/2061200101770

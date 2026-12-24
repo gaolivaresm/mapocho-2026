@@ -1,0 +1,15 @@
+fecha_hora,punto,lat_aprox,lon_aprox,Mn_mg_L,tipo,fuente,url,confirmado
+2026-12-01 12:00,Mapocho en bocatoma San Enrique,,,7.012,río,SMA formulación de cargos D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657,sí
+2026-12-03 11:22,Mapocho en Los Almendros,-33.3703,-70.4508,15.13,río,Anglo American / CEA citado por BioBioChile,https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml,prensa
+2026-12-03,Efluente planta de neutralización (salida),,,1371,efluente,SMA formulación de cargos D-310-2026 (ETFA),https://snifa.sma.gob.cl/General/Descargar/2060100101657,sí
+2026-12-03,Entrada planta de neutralización,,,995,efluente,SMA formulación de cargos D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657,sí
+2026-12-04,Lo Barnechea / El Arrayán,,,18.8,río,Estudio EXURA para el GORE RM (citado en prensa),https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026,prensa; sitio exacto no publicado
+2026-12-04,Quinta Normal / Parque de la Familia,,,14.4,río,Estudio EXURA para el GORE RM (citado en prensa),https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026,prensa; sitio exacto no publicado
+2026-12-04 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,27.62,río,Interferencia,https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina,prensa
+2026-12-05 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,36.35,río,Interferencia,https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina,prensa
+2026-12-06 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,29.88,río,BioBioChile / T13,https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml,prensa
+2026-12-10 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,3.17,río,T13,,prensa
+2026-12-13 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,4.07,río,Wikipedia (compilación),https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026,prensa
+2026-12-14 12:00,Mapocho en Los Almendros,-33.3703,-70.4508,10.86,río,Wikipedia (compilación),https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026,prensa
+2026-12-14,Estero San Francisco (punto más cercano a la faena),,,36.2,río,Prensa,,prensa
+2026-12-19 09:00,Mapocho (punto no indicado),,,27.52,río,Gobernador RM (declaración),,no confirmado

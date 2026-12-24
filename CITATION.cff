@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Si usas estos datos o resultados, cítalos así."
+title: "Derrame minero Los Bronces–Mapocho 2026: balance de masa y pronóstico abierto"
+abstract: >-
+  Estimación independiente y reproducible del vertido de solución minera de Los Bronces
+  al río Mapocho (Chile) entre noviembre y diciembre de 2026, con datos públicos de la SMA,
+  la DGA, Sentinel-2 y OpenStreetMap: volumen, masa de manganeso, pulsos no declarados y
+  pronóstico de transporte aguas abajo.
+type: software
+version: "1.0.0"
+date-released: "2026-12-24"
+license: MIT
+authors:
+  - alias: "gaolivaresm"
+repository-code: "https://github.com/gaolivaresm/mapocho-2026"
+keywords:
+  - Mapocho
+  - Los Bronces
+  - manganeso
+  - calidad de agua
+  - transporte de contaminantes
+  - Sentinel-2
+  - Chile

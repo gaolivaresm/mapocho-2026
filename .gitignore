@@ -1,0 +1,7 @@
+work/
+*.pkl
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+report/resumen_ejecutivo.html

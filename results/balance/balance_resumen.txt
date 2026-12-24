@@ -1,0 +1,14 @@
+     fecha                       punto   Mn                       fuente  decl_Ls  carga_gs_bajo  carga_gs_central  carga_gs_alto  inf_Ls_min  inf_Ls_central  inf_Ls_max
+2026-12-01        bocatoma San Enrique  7.0              SMA (FdC D-310)    150.0           88.6             122.6          163.5        64.6           103.9       164.3
+2026-12-03               Los Almendros 15.1         Anglo/CEA vía BioBio    596.0          194.1             268.7          358.3       141.6           227.7       360.1
+2026-12-04               Los Almendros 27.6                Interferencia    648.0          356.5             493.6          658.1       260.0           418.3       661.4
+2026-12-05               Los Almendros 36.4                Interferencia    648.0          470.0             650.7          867.6       342.8           551.4       872.0
+2026-12-06               Los Almendros 29.9                   BioBio/T13    584.0          385.8             534.2          712.3       281.4           452.7       715.9
+2026-12-10               Los Almendros  3.2                          T13      0.0           38.6              53.5           71.3        28.2            45.3        71.6
+2026-12-13               Los Almendros  4.1                    Wikipedia      0.0           50.3              69.7           92.9        36.7            59.0        93.3
+2026-12-14               Los Almendros 10.9                    Wikipedia      0.0          138.6             191.9          255.8       101.1           162.6       257.1
+2026-12-19 Mapocho (punto no indicado) 27.5 Gobernador RM, no confirmado    342.0          355.2             491.8          655.7       259.1           416.7       659.0
+
+Volumen declarado integrado (27-11 → 20-12, sin ep. 25-11): 355,234 m3
+Mn implícito en ese volumen (t): bajo 353, central 419, alto 487
+Mn que pasó por Los Almendros 01→14-12 según muestras (t): Q bajo 215, Q central 297, Q alto 396
