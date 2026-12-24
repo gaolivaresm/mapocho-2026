@@ -56,6 +56,7 @@ Pasos, desde la raíz del repositorio:
 | 5. Sensibilidad y arribos | `python scripts/sens.py` | ~1 min | `results/modelo/arribo_1912.json` |
 | 6. Datos del informe | `python scripts/build_pron.py` | segundos | `report/pron.json` |
 | 7. Figura de validación | `python scripts/fig_validacion.py` | segundos | `results/modelo/validacion_caudales.png` |
+| 7b. Figura del modelo | `python scripts/fig_modelo.py` | segundos | `results/modelo/fig_modelo.png` |
 | 8. Sentinel-2 (opcional) | `python scripts/proc_s2.py work/s2` y `python scripts/figs.py work/s2` | ~30 min, ~4 GB de descarga | `work/s2/` (copiar CSV y PNG a `results/satelite/`) |
 | 9. Vistas del informe (opcional) | `python scripts/vistas.py work/s2 report/img` y `python scripts/base_cuenca.py` | ~10 min | `report/img/` |
 | 10. Resumen PDF | `python scripts/resumen_pdf.py` y luego imprimir `report/resumen_ejecutivo.html` a PDF | segundos | `report/` |
