@@ -11,7 +11,11 @@ version: "1.0.0"
 date-released: "2026-12-24"
 license: MIT
 authors:
-  - alias: "gaolivaresm"
+  - given-names: "Guillermo A."
+    family-names: "Olivares"
+    affiliation: "Pontificia Universidad Católica de Valparaíso (PUCV)"
+    email: "guillermo.olivares@pucv.cl"
+    alias: "gaolivaresm"
 repository-code: "https://github.com/gaolivaresm/mapocho-2026"
 keywords:
   - Mapocho

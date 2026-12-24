@@ -86,6 +86,10 @@ Lista completa en [docs/metodo.md](docs/metodo.md#incertidumbres-y-supuestos).
 
 Lo más valioso ahora: muestras de Mn (con fecha, hora y punto) aguas abajo de Santiago, datos DGA validados, el informe de fiscalización DFZ-2026-3207 y revisión del modelo. Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Autor
+
+**Guillermo A. Olivares** — Arquitecto (PUCV), Magíster en Simulación Computacional (Instituto de Matemáticas, PUCV). Contacto: guillermo.olivares@pucv.cl
+
 ## Licencia y cita
 
 - Código (`scripts/`, `tools/`): [MIT](LICENSE).
