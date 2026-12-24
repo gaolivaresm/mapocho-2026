@@ -209,6 +209,11 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p><b>Contraste con la DGA aguas abajo (15 al 24-12).</b> En Rinconada de Maipú el Mapocho midió 19–36 m³/s (media 26,6); el modelo da ~26, así que la dilución en el Mapocho está bien. En Cabimbao el Maipo midió 156–236 m³/s (media 200), bastante más que los 55–120 que había supuesto. Con ese caudal real corregí el aporte del Maipo (140–190 m³/s en la confluencia): el Mapocho no cambia, pero en el Maipo las concentraciones quedan en la mitad y el pico en Cabimbao baja de ~3,8 a ~1,8 mg/L. Cabimbao no transmitió conductividad, pH ni oxígeno en esos días, por lo que no se puede ver el paso del pulso en la calidad del agua.</p>
     </div>
   </div>
+  <figure style="margin:28px 0 0">
+    <h3 style="margin:0 0 10px">Salida del modelo: borde, espacio-tiempo y perfiles</h3>
+    <a href="img/fig_modelo.png"><img src="img/fig_modelo.png" width="1200" height="1350" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;border:1px solid var(--rule)" alt="Figura de tres paneles: (a) manganeso en Los Almendros reconstruido desde la conductividad y pronóstico; (b) diagrama espacio-tiempo del manganeso disuelto en 181 km de cauce con el contorno de 0,2 mg/L; (c) perfiles longitudinales del 20-12 al 10-01."></a>
+    <figcaption class="cap">(a) Condición de borde en Los Almendros: Mn = k·(CE − CE_base) con la conductividad horaria DGA, y decaimiento supuesto desde el 24-12. (b) Mediana horaria del Mn disuelto por kilómetro (interpolada entre 20 puntos de salida); el contorno azul es 0,2 mg/L. (c) Perfiles a las 12:00. Advección–dispersión 1D en volúmenes finitos (Δx = 500 m, Δt = 120 s), intercambio con el lecho en dos compartimentos, 567 de 800 simulaciones aceptadas (GLUE). Script: <code>scripts/fig_modelo.py</code>.</figcaption>
+  </figure>
 </div>
 </section>
 
