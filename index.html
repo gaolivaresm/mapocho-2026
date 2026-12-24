@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derrame Los Bronces–Mapocho</title>
+<meta name="description" content="Informe técnico sobre los vertidos mineros al estero San Francisco y al río Mapocho en noviembre y diciembre de 2026. Reúne los caudales y concentraciones declarados por la autoridad, un balance de manganeso con caudal, conductividad y pH de la DGA, y vistas Sentinel-2 de la faena, la nieve y el cauce. Se lee como una lámina científica con mapa satelital anotado, comparadores antes/después y gráficos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1217);--ink:light-dark(#10131a,#e8eaee);--mute:light-dark(#555c68,#9aa1ad);--rule:light-dark(#d9dce1,#2a303a);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb0ee);--panel:light-dark(#f4f5f7,#171b22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.05;font-weight:700;margin:0 0 14px;max-width:22ch}
+h2{font-size:clamp(24px,2.8vw,32px);line-height:1.12;font-weight:600;margin:0 0 12px;max-width:34ch}
+h3{font-size:18px;margin:22px 0 6px}
+p{max-width:68ch;margin:0 0 12px}
+small,.cap{font-size:13.5px;color:var(--mute)}
+a{color:var(--blue)}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font-size:14px}
+html{scroll-padding-top:20px}
+nav.scroll{display:flex;gap:18px;white-space:nowrap;padding:10px max(5vw,16px);border-block:1px solid var(--rule);font-size:14.5px}
+nav a{flex:none;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;margin:22px 0 8px;border-top:2px solid var(--ink);padding-top:14px}
+.figs b{display:block;font-size:clamp(26px,3vw,36px);line-height:1.05;font-weight:700}
+.figs b.r{color:var(--red)}
+.figs span{font-size:14px;color:var(--mute)}
+.map{position:relative;border-radius:4px;overflow:hidden;background:#222}
+.map img{display:block;width:100%;height:auto}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map text{font:600 30px Literata,Georgia,serif;paint-order:stroke;stroke:#000;stroke-width:7px;fill:#fff}
+.maptools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.steps{list-style:none;padding:0;margin:18px 0;border-left:2px solid var(--rule)}
+.steps li{position:relative;padding:0 0 16px 22px;max-width:80ch}
+.steps li::before{content:"";position:absolute;left:-7px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.steps li.k::before{background:var(--red);border-color:var(--red)}
+.steps time{font-weight:700;margin-right:6px}
+.steps .who{font-size:13.5px;color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,3vw,40px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.chart{width:100%;height:340px;display:block}
+.chart text{font:13px Literata,Georgia,serif;fill:var(--mute)}
+.side{border-top:2px solid var(--ink);padding-top:12px}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:15px}
+.side dt{font-weight:700}
+.side dd{margin:0}
+.cmp{position:relative;overflow:hidden;border-radius:4px;background:#222;user-select:none}
+.cmp img{display:block;width:100%;height:auto}
+.cmp .top{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
+.cmp .line{position:absolute;top:0;bottom:0;left:var(--x,50%);width:2px;background:#fff;box-shadow:0 0 0 1px #0006}
+.cmp .tag{position:absolute;top:10px;padding:3px 9px;background:#000a;color:#fff;font-size:13.5px;border-radius:3px}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
+.bars{display:grid;gap:7px;margin:10px 0}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:14.5px}
+.bar i{display:block;height:16px;background:var(--blue);border-radius:2px}
+.bar i.r{background:var(--red)}.bar i.g{background:var(--mute)}
+.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--panel);border-left:3px solid var(--red);padding:12px 16px;margin:16px 0;max-width:80ch}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.bar{grid-template-columns:7.5em minmax(0,1fr) 3.6em}}
+@media(prefers-reduced-motion:no-preference){.map path,.map circle{transition:opacity .2s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+  <div>
+    <p class="cap">Informe técnico · datos al 23 de diciembre de 2026 · estimación preliminar</p>
+    <h1>Unos 0,36 millones de m³ de solución minera y 240–420 t de manganeso llegaron al Mapocho</h1>
+    <p>Los Bronces (Anglo American Sur) descargó solución ácida y "neutralizada" al estero San Francisco en tres episodios: 25-11, 27-11 a 09-12 y 19–21-12. La conductividad y el pH horarios de la DGA en Los Almendros cuadran con los volúmenes declarados. También registran tres pulsos que no figuran como descargas declaradas (dos el 11-12 y uno el 14-12) y un episodio final de 51 horas, del 19 al 21-12, con el río bajo pH 4,5 casi todo el tiempo.</p>
+    <div class="figs">
+      <div><b>355 mil m³</b><span>volumen declarado integrado, 27-11 → 20-12</span></div>
+      <div><b>648 L/s</b><span>caudal máximo de descarga (05-12, SMA)</span></div>
+      <div><b class="r">36,4 mg/L</b><span>Mn en Los Almendros (05-12); el límite para riego es 0,2</span></div>
+      <div><b class="r">pH 4,4</b><span>media diaria del Mapocho en Los Almendros, 20-12 (DGA)</span></div>
+    </div>
+    <p class="cap">Lo que falta: los resultados de laboratorio de la SMA y la Seremi, para calibrar mejor la relación entre manganeso y conductividad.</p>
+  </div>
+  <figure style="margin:0">
+    <div class="map" id="map">
+      <img src="img/base_28nov.jpg" width="1500" height="1616" alt="Imagen Sentinel-2 en color real del sector oriente de Santiago y la cordillera, 28 de noviembre de 2026">
+      <svg id="ov" viewBox="0 0 1500 1616" aria-hidden="true"></svg>
+    </div>
+    <div class="maptools">
+      <button id="bR" aria-pressed="true">Ríos</button>
+      <button id="bP" aria-pressed="true">Estaciones DGA</button>
+      <button id="bA" aria-pressed="true">Áreas de análisis</button>
+    </div>
+    <figcaption class="cap">Sentinel-2 L2A en color real, 28-11-2026 (cuadrante 19HCD, 10 m remuestreado). Los ríos vienen de OpenStreetMap. El recuadro rojo es el área de la faena; el azul, la cuenca alta usada para medir la nieve.</figcaption>
+  </figure>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Secciones">
+  <a href="#cronologia">Cronología oficial</a><a href="#balance">Caudal y balance</a><a href="#estacion">Estación DGA</a><a href="#pronostico">Pronóstico</a><a href="#satelite">Vistas satelitales</a><a href="#brechas">Incertidumbres</a><a href="#fuentes">Fuentes y método</a>
+</nav>
+
+<section class="band" id="cronologia">
+<div class="wrap two">
+  <div>
+    <h2>Lo que declararon la SMA y la empresa: tres episodios en 26 días</h2>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <aside class="side">
+    <h3 style="margin-top:0">Expedientes</h3>
+    <dl>
+      <dt>D-310-2026</dt><dd>Formulación de cargos, 17-12. Un cargo gravísimo (daño ambiental), uno grave (información tardía e incompleta) y uno leve (sin transmisión en línea en el tranque Pérez Caldera). Tope: 16.000 UTA.</dd>
+      <dt>MP-016-2026</dt><dd>Medidas urgentes, 02-12 (RE 3291).</dd>
+      <dt>MP-018-2026</dt><dd>Medidas por la liberación del 19-12. El Segundo Tribunal Ambiental autorizó paralizar 10 días; la SMA pidió 30.</dd>
+      <dt>RCA 3159/2007</dt><dd>Permite descargar solo el excedente sobre la capacidad de recirculación, con un máximo de 880 L/s.</dd>
+    </dl>
+    <h3>Concentraciones medidas en el efluente (03-12)</h3>
+    <div class="bars" id="eff"></div>
+    <p class="cap">Laboratorio ETFA (entidad técnica acreditada), muestra del efluente neutralizado citada en el expediente D-310. pH 4,995. Escala logarítmica.</p>
+  </aside>
+</div>
+</section>
+
+<section class="band" id="balance" style="background:var(--panel)">
+<div class="wrap">
+  <h2>El manganeso medido en el río no muestra descargas mayores que las declaradas</h2>
+  <p>Con el caudal diario medido por la DGA en Los Almendros y el Mn de las muestras se puede deducir cuánta solución tuvo que entrar al San Francisco: <code>Q_descarga = Q_río × (C_río − 0,2) / C_efluente</code>. El Mn disuelto es casi conservativo a pH bajo y el tiempo de viaje es menor a un día. Entre el 3 y el 6 de diciembre lo deducido (245–528 L/s) queda por debajo de lo declarado (584–648 L/s): no hay señal de que la empresa haya subdeclarado esos días, aunque parte del Mn pudo precipitar en el camino.</p>
+  <div class="two">
+    <div>
+      <svg class="chart" id="chart" role="img" aria-label="Descarga declarada frente a descarga inferida desde el manganeso en el río"></svg>
+      <p class="cap">Línea negra: descarga declarada (Anglo/SMA). Puntos rojos: descarga deducida del Mn en el río, con el caudal diario DGA. Las barras cubren un efluente de 995 a 1.371 mg/L. El punto hueco del 19-12 usa una cifra no confirmada, que la conductividad de ese día respalda indirectamente.</p>
+    </div>
+    <aside class="side">
+      <h3 style="margin-top:0">Caudal del Mapocho (DGA)</h3>
+      <div class="bars" id="qbars"></div>
+      <p class="cap">Los Almendros (05722002-3), m³/s. Promedios de noviembre del Boletín DGA; medias diarias de la estación en tiempo real (datos provisorios). El deshielo alcanzó su máximo a comienzos de diciembre y el caudal bajó a menos de la mitad hacia el 22-12, así que cada litro descargado al final se diluyó menos.</p>
+      <h3>Masa de manganeso</h3>
+      <div class="bars" id="mass"></div>
+      <p class="cap">El primero multiplica el volumen declarado por la concentración del efluente. El segundo integra la conductividad horaria de la DGA, calibrada con las muestras de Mn del 3 al 6-12 (0,022–0,042 mg/L de Mn por µS/cm), y no cubre el 25-11 al 1-12, antes de que el sensor transmitiera. Los rangos se traslapan.</p>
+    </aside>
+  </div>
+  <div class="note"><b>10 al 14 de diciembre: la conductividad horaria separa descargas de removilización.</b> Una descarga de solución de proceso trae mucho sulfato y dispara la conductividad; el Mn que se desprende del lecho casi no la mueve.
+    <ul style="margin:8px 0 0;padding-left:20px"><li><b>11 y 14-12: descargas.</b> Tres pulsos químicos de 6 a 11 horas (ver la tabla de pulsos), que suman unas 5–10 t de Mn y 4–10 mil m³ de solución. Ninguno figura como descarga declarada; la SMA confirmó una no informada el 11-12.</li><li><b>10 y 13-12: Mn residual.</b> Conductividad de base y pH 7,3–7,5 todo el día, con 3–4 mg/L de Mn en las muestras. El 12 y el 13-12 hubo picos de turbiedad de hasta 2.967 NTU sin cambio químico: sedimento removido del lecho, que puede liberar el Mn depositado en los días anteriores.</li></ul></div>
+  <div class="scroll">
+  <table class="stack" id="tbl"><thead><tr><th>Fecha</th><th>Punto</th><th>Mn (mg/L)</th><th>Declarado (L/s)</th><th>Deducido (L/s)</th><th>Fuente</th></tr></thead><tbody></tbody></table>
+  </div>
+</div>
+</section>
+
+<section class="band" id="estacion">
+<div class="wrap">
+  <h2>Hora a hora, la estación DGA de Los Almendros muestra seis pulsos; tres no figuran como descargas declaradas</h2>
+  <p>La DGA mide conductividad y pH cada 30 minutos desde el 2-12 a las 14:00 (datos provisorios). Sobre una base de ~260 µS/cm y pH 7,4, cada llegada de solución minera aparece como un salto de conductividad. Si la solución no fue neutralizada, el pH también cae.</p>
+  <svg class="chart" id="ce" style="height:440px" role="img" aria-label="Conductividad y pH horarios del Mapocho en Los Almendros, 2 al 23 de diciembre de 2026"></svg>
+  <p class="cap">Arriba, conductividad específica a 25 °C (µS/cm), máximo de cada hora; las franjas rojas son los pulsos detectados (más de 60 µS/cm sobre la base durante al menos dos horas). Al medio, pH mínimo de cada hora; la banda gris es el rango apto para riego (NCh 1333, pH 5,5–9). Abajo, turbiedad (NTU). Estación 05722002-3, valores instantáneos bajados el 23-12-2026; la hora es la que entrega la DGA.</p>
+  <div class="scroll" style="margin-top:14px">
+  <table class="stack" id="pul"><thead><tr><th>Pulso en Los Almendros</th><th>Pico</th><th>pH mín.</th><th>Mn (t)</th><th>Solución (m³)</th><th>¿Declarado?</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <p><b>Tiempo de viaje.</b> El pulso del 9-12 en Los Almendros (06:00 a 17:00) corresponde a la descarga declarada de ~50 L/s entre las 23:00 del 8-12 y las 11:00 del 9-12. Eso da unas 6–7 horas entre la faena y la estación. Con ese desfase, la liberación del 19-12 empezó en la faena cerca de la medianoche del 18 al 19-12, y terminó hacia las 02:00–03:00 del 21-12, unas tres horas después del cese que informó la empresa (23:51 del 20-12).</p>
+    <p><b>Conversión a manganeso.</b> Usé las cuatro muestras del 3 al 6-12 (0,022–0,042 mg/L de Mn por µS/cm sobre la base) y el caudal horario. Como la DGA entrega el máximo de cada media hora, la masa puede quedar algo sobrestimada. La estación del San Francisco no transmitió conductividad ni pH, y su caudal no muestra el aumento esperable el 19-12: puede estar aguas arriba del punto de descarga.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="pronostico" style="background:var(--panel)">
+<div class="wrap">
+  <h2>Pronóstico: sin nuevas descargas, el Mapocho seguiría sobre el límite de riego hasta mediados de enero, pero el Maipo, mucho más caudaloso, bajaría de ese límite el 25 o 26-12</h2>
+  <p>Simulé el transporte del manganeso disuelto por 181 km de cauce, desde Los Almendros, por el Mapocho, hasta el Maipo y su desembocadura en Llolleo–Santo Domingo. El pulso del 19 al 21-12 ya llegó al mar: alcanzó Talagante a las 03:00 del 20-12, El Monte a las 05:00, Cabimbao a las 16:00 y la costa cerca de la medianoche del 20 al 21-12. Al entrar al Maipo se diluyó unas siete veces: de ~12 mg/L en El Monte a menos de 2 mg/L. Lo que queda ahora es una cola más diluida, pero que dura: el manganeso que se desprende del lecho del río y de los cauces de la cordillera.</p>
+  <div class="ctl" role="group" aria-label="Día del mapa" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 8px">
+    <label for="pday" style="font-weight:600">Día</label>
+    <input type="range" id="pday" min="0" max="0" step="1" style="flex:1;min-width:200px">
+    <output id="pdayo" style="font-variant-numeric:tabular-nums;min-width:140px"></output>
+  </div>
+  <div style="position:relative">
+    <svg id="pmap" viewBox="0 0 1182 547" style="width:100%;display:block;background:#222" role="img" aria-label="Mapa del cauce Mapocho–Maipo coloreado según la concentración de manganeso pronosticada para el día elegido"></svg>
+  </div>
+  <div id="pleg" class="cap" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"></div>
+  <p class="cap">Mediana de las simulaciones aceptadas a las 12:00 de cada día: manganeso disuelto en mg/L. El límite de riego (NCh 1333) es 0,2 mg/L. Imagen de fondo: mosaico Sentinel-2 de octubre a diciembre de 2026 (ESA Copernicus). Cauce: OpenStreetMap. Las ubicaciones de los puntos son aproximadas.</p>
+
+  <h3 style="margin-top:26px">Concentración diaria en cuatro puntos</h3>
+  <div role="group" aria-label="Punto" id="pbtn" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div>
+  <svg class="chart" id="pts" style="height:300px" role="img" aria-label="Manganeso diario pronosticado en el punto elegido, mediana y rango del 10 al 90 por ciento"></svg>
+  <p class="cap">Línea: mediana de la media diaria. Banda: 10 % a 90 % de las simulaciones. La línea punteada roja es 0,2 mg/L. Hasta el 23-12 es una reconstrucción con datos observados; desde el 24-12, pronóstico.</p>
+
+  <div class="scroll" style="margin-top:18px">
+  <table class="stack" id="ptab"><thead><tr><th>Punto (km desde Los Almendros)</th><th>Pulso del 19-12: llegada → pico</th><th>Hoy 24-12 (mg/L)</th><th>31-12 (mg/L)</th><th>Bajo 0,2 mg/L desde</th></tr></thead><tbody></tbody></table>
+  </div>
+  <p class="cap">Entre corchetes, el rango del 10 % al 90 %. "Después del 21-01" significa que la simulación terminó con el punto todavía sobre 0,2 mg/L. Con los caudales actuales, una descarga nueva que pase por Los Almendros llegaría a Santiago centro en unas 5 horas, a Talagante en 22 y al mar en 43. Desde la faena hay que sumar otras 6–7 horas.</p>
+
+  <div class="grid2" style="margin-top:18px">
+    <div>
+      <h3 style="margin-top:0">Dónde quedó el manganeso</h3>
+      <ul id="pbud" style="padding-left:20px;margin:6px 0"></ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Qué tan confiable es</h3>
+      <p>La fecha en que el río vuelve a 0,2 mg/L depende sobre todo de una sola cosa: qué tan rápido se agota el manganeso que todavía entra en Los Almendros. Es el factor que más pesa en el resultado (correlación de rango de 0,65 con la fecha), y no hay datos para fijarlo: supuse que la mitad se agota en un plazo de 3 a 14 días. Las muestras del 10 y 13-12 (3–4 mg/L sin descargas nuevas) indican que esa cola no es breve. <b>Medir Mn en Los Almendros cada dos o tres días acotaría el pronóstico más que cualquier otro dato.</b></p>
+      <p>De 800 simulaciones conservé las 567 compatibles con las muestras del 4-12 en Lo Barnechea (18,8 mg/L) y Quinta Normal (14,4 mg/L). En todas, el pulso del 19-12 llega a El Monte el 20-12, lo que calza con la denuncia de peces muertos en La Patera publicada el 23-12. Los aportes de plantas de tratamiento y la extracción de los canales siguen siendo supuestos.</p>
+      <p><b>Contraste con la DGA aguas abajo (15 al 24-12).</b> En Rinconada de Maipú el Mapocho midió 19–36 m³/s (media 26,6); el modelo da ~26, así que la dilución en el Mapocho está bien. En Cabimbao el Maipo midió 156–236 m³/s (media 200), bastante más que los 55–120 que había supuesto. Con ese caudal real corregí el aporte del Maipo (140–190 m³/s en la confluencia): el Mapocho no cambia, pero en el Maipo las concentraciones quedan en la mitad y el pico en Cabimbao baja de ~3,8 a ~1,8 mg/L. Cabimbao no transmitió conductividad, pH ni oxígeno en esos días, por lo que no se puede ver el paso del pulso en la calidad del agua.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="satelite">
+<div class="wrap">
+  <h2>Desde el satélite se ven el deshielo, el llenado de las lagunas de la faena y un cauce más turbio</h2>
+  <p>Sentinel-2 da 10 m de resolución, y el San Francisco tiene pocos píxeles de ancho. Por eso las imágenes no miden caudal ni concentración. Sí muestran los tres factores que explican la crisis. Del episodio del 19–20-12 no hay imagen útil, porque estuvo nublado del 17 al 23-12.</p>
+
+  <div class="grid2">
+    <figure style="margin:0">
+      <h3>Faena Los Bronces: antes y durante</h3>
+      <div class="cmp" id="c1" style="--x:50%">
+        <img src="img/faena_2026-10-29.jpg" width="900" height="823" alt="Faena Los Bronces el 29 de octubre de 2026, cubierta de nieve">
+        <img class="top" src="img/faena_2026-11-28.jpg" width="900" height="823" alt="Faena Los Bronces el 28 de noviembre de 2026, con menos nieve y lagunas más extensas">
+        <span class="tag" style="left:10px">29-10</span><span class="tag" style="right:10px">28-11</span><span class="line"></span>
+        <input type="range" id="r1" min="0" max="100" value="50" aria-label="Comparar 29 de octubre y 28 de noviembre">
+      </div>
+      <figcaption class="cap">Color real, área de 15 × 13 km. Arrastra para comparar. Al 28-11 el rajo y los botaderos quedaron casi sin nieve, y las lagunas verdes junto a la planta crecieron.</figcaption>
+    </figure>
+    <figure style="margin:0">
+      <h3>Nieve en la cuenca alta</h3>
+      <div class="cmp" id="c2" style="--x:50%">
+        <img src="img/nieve_2026-10-29.jpg" width="800" height="976" alt="Falso color SWIR de la cuenca alta el 29 de octubre: nieve en cian">
+        <img class="top" src="img/nieve_2026-11-28.jpg" width="800" height="976" alt="Falso color SWIR de la cuenca alta el 28 de noviembre: menos nieve">
+        <span class="tag" style="left:10px">29-10</span><span class="tag" style="right:10px">28-11</span><span class="line"></span>
+        <input type="range" id="r2" min="0" max="100" value="50" aria-label="Comparar nieve 29 de octubre y 28 de noviembre">
+      </div>
+      <figcaption class="cap">Falso color (SWIR, NIR, rojo): la nieve se ve cian y la roca y los relaves rosados. En un mes se derritió un cuarto de la cobertura nival.</figcaption>
+    </figure>
+  </div>
+
+  <div class="grid2" style="margin-top:26px">
+    <div>
+      <h3>Cobertura de nieve, cuenca alta (~500 km²)</h3>
+      <div class="bars" id="snow"></div>
+      <p class="cap">% de píxeles despejados con NDSI > 0,4. El 03-12 solo era visible el 55 % del área. El deshielo calza con lo que reportó Anglo: entrada de agua a la faena de 2.800 m³/h, frente a 800 normales.</p>
+    </div>
+    <div>
+      <h3>Lagunas abiertas en la faena (ha)</h3>
+      <div class="bars" id="ponds"></div>
+      <p class="cap">A: cuerpo de agua en -33,219 / -70,343 (posible tranque, sin identificar). B: lagunas junto a la planta en -33,151 / -70,291. Ambas casi duplican su área durante la crisis, en línea con el inventario de solución reportado el 03-12 (83.183 m³, frente a 17.310 normales). La detección es sensible a nubes, sombras y charcos de deshielo.</p>
+    </div>
+  </div>
+
+  <h3 style="margin-top:30px">Cauce del San Francisco y el Mapocho alto</h3>
+  <div class="scroll" id="gal" style="display:grid;grid-auto-flow:column;grid-auto-columns:minmax(280px,1fr);gap:14px;scroll-snap-type:x mandatory"></div>
+  <div class="grid2" style="margin-top:14px">
+    <div>
+      <div class="bars" id="green"></div>
+      <p class="cap">Cambio de la reflectancia verde en el núcleo del cauce frente a la línea base (29-10, 08-11, 13-11). El Molina, que no recibió descargas, sirve de control.</p>
+    </div>
+    <p>El San Francisco y el Mapocho a la altura de Los Almendros se aclararon 10–13 puntos más que el Molina. Eso es consistente con flóculos de hidróxidos metálicos que precipitan al subir el pH, pero también influye el mayor caudal del deshielo. Es un indicio de dónde estuvo la pluma, no una medición.</p>
+  </div>
+  <p class="cap">Cobertura: las pasadas de 14:42 UTC (25, 27 y 30-11; 05 y 15-12) solo captan el borde oriental del cuadrante, sin la faena ni los cauces. Las escenas completas útiles son 29-10, 08-11, 13-11, 28-11 y 03-12 (con 32 % de nubes).</p>
+</div>
+</section>
+
+
+
+<section class="band" id="brechas">
+<div class="wrap two">
+  <div>
+    <h2>Qué tan firmes son estas cifras</h2>
+    <h3>Firmes</h3>
+    <p>Caudales y fechas que constan en las resoluciones de la SMA (D-310, MP-016, MP-018), el rebalse de 6.500–8.500 m³ del 25-11, la composición del efluente del 03-12 y el caudal mensual DGA de noviembre.</p>
+    <h3>Estimadas</h3>
+    <p>La concentración del efluente fuera del 03-12, la relación entre Mn y conductividad (solo cuatro muestras para calibrarla) y la masa total de Mn. Los datos en tiempo real de la DGA son provisorios. El rebalse del 25-11 se midió sin caudalímetro, y el caudalímetro de descarga estuvo fuera de servicio entre el 28-11 y el 04-12: 409 L/s se corrigieron después a 648.</p>
+    <h3>No confirmadas</h3>
+    <p>Los 27,52 mg/L de Mn del 19-12 los dijo el gobernador regional y no aparecen en ningún documento oficial. Los 5.600 m³ iniciales los reemplazó la propia empresa por 6.500–8.500.</p>
+  </div>
+  <aside class="side">
+    <h3 style="margin-top:0">No es público aún</h3>
+    <ul style="padding-left:18px;margin:0">
+      <li>IFA DFZ-2026-3207 completo, con los informes de la empresa.</li>
+      <li>Registros de caudal cada 5 minutos (PI) de la planta.</li>
+      <li>Volumen total vertido entre el 27-11 y el 20-12.</li>
+      <li>Resultados de laboratorio de la DGA y la Seremi de Salud.</li>
+      <li>Conductividad y pH antes del 2-12 a las 14:00, y del San Francisco en todo el periodo: los sensores no transmitieron.</li>
+      <li>Series de la SISS y Aguas Andinas.</li>
+      <li>Declaraciones de Los Bronces en el RETC / DS90: no aparecen en la búsqueda y hay que consultarlas en retc.mma.gob.cl.</li>
+    </ul>
+    <h3>Fuentes que no coinciden</h3>
+    <p class="cap" style="font-size:14.5px">El 03-12 la empresa informó 187 L/s de media en 24 h hasta las 14:00, pero otras fuentes dan 596 L/s para ese día. El cese de la descarga continua figura el 7-12 o el 8-12 según la fuente. Las razones "sobre la norma" de la prensa comparan con límites distintos: riego 0,2 mg/L, tratable 1,2 mg/L, potable 0,1 mg/L.</p>
+  </aside>
+</div>
+</section>
+
+<footer class="band" id="fuentes" style="border-top:1px solid var(--rule)">
+<div class="wrap">
+  <h2>Fuentes y método</h2>
+  <p><b>Autoridad:</b> <a href="https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797">SNIFA, expediente D-310-2026</a> · <a href="https://snifa.sma.gob.cl/General/Descargar/2060100101657">Res. Ex. N°1 (formulación de cargos)</a> · <a href="https://snifa.sma.gob.cl/General/Descargar/2061200101770">MP-018-2026</a> · <a href="https://dga.mop.gob.cl/uploads/sites/13/2026/02/Boletin_noviembre_2026.pdf">Boletín DGA de noviembre 2026</a> · <a href="https://explorador.cr2.cl/">CR2, series DGA históricas</a>.</p>
+  <p><b>Prensa:</b> <a href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml">BioBio, 08-12</a> · <a href="https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina">Interferencia</a> · <a href="https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/">CIPER, 16-12</a> · <a href="https://www.elmostrador.cl/noticias/pais/2026/12/19/nuevo-derrame-al-mapocho-sma-da-giro-y-pide-paralizar-los-bronces-de-anglo-american/">El Mostrador, 19-12</a> · <a href="https://www.reporteminero.cl/noticia/noticias/2026/12/los-bronces-detiene-descargas-estero-san-francisco-anglo-american">Reporte Minero, 21-12</a> · <a href="https://www.cnnchile.com/pais/emergencia-rio-mapocho-aguas-andinas-mantendra-detenidas-seis-plantas-hasta-validar-calidad-del-agua/">CNN Chile</a> · <a href="https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026">Wikipedia</a>.</p>
+  <p><b>Satélite:</b> Sentinel-2 L2A (Copernicus, vía Earth Search de Element 84), 22 fechas entre el 18-10 y el 18-12-2026. Nieve: NDSI > 0,4 y NIR > 0,11 sobre píxeles despejados (SCL). Lagunas: NDWI > 0,05 y SWIR < 0,08. Cauce: mediana de bandas en un buffer de 12 m sobre los ejes de OpenStreetMap, en tramos de 1 km.</p>
+  <p class="cap">Procesado en el servidor del equipo (entorno <code>mapocho</code>, carpeta <code>~/proyectos/mapocho2026</code>). Es una estimación preliminar de orden de magnitud y no reemplaza los informes de fiscalización.</p>
+</div>
+</footer>
+
+<script>
+{
+const $ = i => document.getElementById(i);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nf = (v, d = 0) => v.toLocaleString("es-CL", {minimumFractionDigits: d, maximumFractionDigits: d});
+
+// cronología
+const steps = [
+ ["25-11", "Corte eléctrico detiene el bombeo de recirculación; entre las 03:40 y las 06:30 se rebalsan 6.500–8.500 m³ de solución ácida (pH 2–3) hacia la quebrada La Disputada y el San Francisco.", "Anglo, informe de contingencia (citado en D-310)", 1],
+ ["27-11", "Desde las 22:00, descarga de solución neutralizada al San Francisco.", "Anglo / SMA"],
+ ["01-12", "La SMA mide ~150 L/s. Mn 7,0 mg/L en la bocatoma de San Enrique; Aguas Cordillera detiene 6 de sus 8 plantas.", "SMA, inspección"],
+ ["02-12", "Medidas urgentes MP-016 (RE 3291). Desde la tarde la descarga sube a ~500 L/s.", "SMA; Anglo"],
+ ["03–06-12", "596 a 648 L/s, el periodo de mayor descarga. El caudalímetro estuvo fuera de servicio entre el 28-11 y el 04-12.", "Anglo; SMA (D-310 ¶118)", 1],
+ ["07–09-12", "RE 3347. La descarga baja a ~50 L/s y se detiene el 09-12 cerca de las 11:00.", "Anglo, 7.º informe complementario"],
+ ["11-12", "La SMA detecta una descarga no informada. En Los Almendros pasan dos pulsos: de 01:00 a 11:00 (máx. 637 µS/cm) y de 16:00 a 21:00, ácido (720 µS/cm, pH 4,67 a las 20:00).", "SMA (citado por prensa); DGA", 1],
+ ["14-12", "Pulso de 07:00 a 17:00 en Los Almendros, máx. 847 µS/cm a las 08:00 y pH neutro: solución neutralizada. No figura como descarga declarada.", "DGA, estación 05722002-3"],
+ ["17-12", "Formulación de cargos D-310-2026: un cargo gravísimo, uno grave y uno leve.", "SMA"],
+ ["19-12", "Nueva liberación de PLS desde el muro Cut Off, 340 L/s (1.230 m³/h). Llega a Los Almendros a las 08:00: la conductividad salta de 368 a 1.577 µS/cm y el pH cae de 7,3 a 4,4 en una hora. El Tribunal autoriza paralizar 10 días.", "SMA, MP-018; DGA", 1],
+ ["20-12", "La descarga baja a ~56 L/s. La DGA ordena cerrar las bocatomas del San Francisco y de los canales que reciben sus aguas. A las 23:51 la empresa informa el fin de las descargas.", "SMA; DGA; Anglo"],
+ ["21-12", "La solución deja de pasar por Los Almendros cerca de las 09:00; el pH supera 7 desde las 20:00.", "DGA, estación 05722002-3"],
+];
+$("steps").innerHTML = steps.map(s => `<li${s[3] ? ' class="k"' : ""}><time>${s[0]}</time>${esc(s[1])} <span class="who">${esc(s[2])}</span></li>`).join("");
+
+// barras genéricas
+const bars = (id, rows, max, fmt) => $(id).innerHTML = rows.map(r =>
+  `<div class="bar"><span>${esc(r[0])}</span><i class="${r[2] || ""}" style="width:${Math.max(1, r[1] / max * 100)}%"></i><em>${fmt(r[1])}</em></div>`).join("");
+const eff = [["Mn", 1371, "r"], ["Cu", 602, "r"], ["Cd", 1.27, "r"], ["Mn límite riego", 0.2, "g"]];
+$("eff").innerHTML = eff.map(r => `<div class="bar"><span>${r[0]}</span><i class="${r[2]}" style="width:${(Math.log10(r[1]) + 1) / (Math.log10(1371) + 1) * 100}%"></i><em>${nf(r[1], r[1] < 2 ? 2 : 0)}</em></div>`).join("");
+bars("qbars", [["Nov 1991–2020", 8.9, "g"], ["Nov 2025", 4.2, "g"], ["Nov 2026", 21.2], ["01-12", 21.4], ["05-12", 17.2], ["14-12", 10.3, "r"], ["22-12", 8.2, "r"]], 24, v => nf(v, 1));
+bars("mass", [["Volumen × efluente", 419, "r"], ["Conductividad DGA 2–21 dic", 266]], 490, v => "~" + nf(v) + " t");
+$("mass").insertAdjacentHTML("beforeend", `<p class="cap" style="margin:2px 0 0">Rangos: 353–487 t y 165–320 t. Sumando el periodo sin sensor (25-11 al 2-12, estimado con el caudal declarado), el total queda en 240–420 t.</p>`);
+bars("snow", [["29-10", 73.6], ["08-11", 66.0], ["13-11", 61.1], ["28-11", 49.9, "r"], ["03-12 (55 % visible)", 48.0, "r"]], 80, v => nf(v) + " %");
+$("ponds").innerHTML = [["29-10", 6.7, 4.2], ["08-11", 6.3, 5.6], ["13-11", 7.5, 6.2], ["28-11", 12.5, 10.2], ["03-12 (nubes)", 15.3, null]].map(r =>
+  `<div class="bar"><span>${r[0]}</span><span style="display:grid;gap:3px"><i style="width:${r[1] / 16 * 100}%"></i>${r[2] != null ? `<i class="r" style="width:${r[2] / 16 * 100}%"></i>` : ""}</span><em>${nf(r[1], 1)}${r[2] != null ? "<br>" + nf(r[2], 1) : ""}</em></div>`).join("") +
+  `<p class="cap" style="margin:4px 0 0">Azul: laguna A · Rojo: laguna B</p>`;
+bars("green", [["San Francisco 28-11", 17, "r"], ["San Francisco 03-12", 28, "r"], ["Mapocho km 4–6, 28-11", 7, "r"], ["Mapocho km 4–6, 03-12", 29, "r"], ["Molina 28-11", 6, "g"], ["Molina 03-12", 15, "g"]], 30, v => "+" + v + " %");
+
+// galería del cauce
+const gal = [["cauce_2026-11-13", "13-11 · línea base"], ["cauce_2026-11-28", "28-11 · descarga ~150 L/s"], ["cauce_2026-12-03", "03-12 · descarga ~600 L/s (nubes al noreste)"]];
+$("gal").innerHTML = gal.map(g => `<figure style="margin:0;scroll-snap-align:start"><img src="img/${g[0]}.jpg" width="900" height="736" alt="Cauce del San Francisco y el Mapocho alto, ${esc(g[1])}" style="width:100%;height:auto;border-radius:4px"><figcaption class="cap">${esc(g[1])}</figcaption></figure>`).join("");
+
+// comparadores
+for (const [c, r] of [["c1", "r1"], ["c2", "r2"]]) {
+  const el = $(c), inp = $(r);
+  inp.addEventListener("input", () => el.style.setProperty("--x", inp.value + "%"));
+}
+
+// tabla de balance
+const bal = [
+ ["01-12", "Bocatoma San Enrique", 7.01, 150, 124, 106, 147, "SMA (D-310)"],
+ ["03-12", "Los Almendros", 15.13, 596, 245, 211, 291, "Anglo/CEA vía BioBio"],
+ ["04-12", "Los Almendros", 27.62, 648, 422, 363, 500, "Interferencia"],
+ ["05-12", "Los Almendros", 36.35, 648, 528, 455, 626, "Interferencia"],
+ ["06-12", "Los Almendros", 29.88, 584, 434, 374, 515, "BioBio/T13"],
+ ["10-12", "Los Almendros", 3.17, 0, 35, 30, 41, "T13"],
+ ["13-12", "Los Almendros", 4.07, 0, 37, 32, 44, "Wikipedia"],
+ ["14-12", "Los Almendros", 10.86, 0, 93, 80, 110, "Wikipedia"],
+ ["19-12", "Mapocho (sin punto)", 27.52, 342, 230, 198, 273, "Gobernador RM, no confirmado"],
+];
+document.querySelector("#tbl tbody").innerHTML = bal.map(b =>
+  `<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td class="n">${nf(b[2], 2)}</td><td class="n">${nf(b[3])}</td><td class="n">${nf(b[4])} <small>(${nf(b[5])}–${nf(b[6])})</small></td><td>${esc(b[7])}</td></tr>`).join("");
+
+// gráfico declarado vs deducido
+const decl = [["2026-11-25", 0], ["2026-11-27T22:00", 150], ["2026-12-02T17:00", 500], ["2026-12-03", 596], ["2026-12-04", 648], ["2026-12-06", 584], ["2026-12-07", 300], ["2026-12-08", 50], ["2026-12-09T11:00", 0], ["2026-12-19", 342], ["2026-12-20", 56], ["2026-12-20T23:51", 0], ["2026-12-22", 0]];
+const T = s => new Date(s.length > 10 ? s : s + "T12:00").getTime();
+const svg = $("chart");
+const draw = () => {
+  const W = svg.clientWidth || 600, H = 340, L = 44, R = 12, Tp = 14, B = 34;
+  const t0 = T("2026-11-25T00:00"), t1 = T("2026-12-22T00:00"), ymax = 900;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => Tp + (1 - v / ymax) * (H - Tp - B);
+  const css = getComputedStyle(document.body);
+  let g = `<rect x="${X(T("2026-12-10T00:00"))}" y="${Tp}" width="${X(T("2026-12-15T00:00")) - X(T("2026-12-10T00:00"))}" height="${H - Tp - B}" fill="var(--red)" opacity=".08"/>`;
+  for (let v = 0; v <= ymax; v += 200) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<text x="${L}" y="${Tp - 2}" style="font-size:12px">L/s</text>`;
+  const ticks = W < 500 ? ["2026-11-27", "2026-12-04", "2026-12-11", "2026-12-18"] : ["2026-11-25", "2026-11-29", "2026-12-03", "2026-12-07", "2026-12-11", "2026-12-15", "2026-12-19"];
+  for (const d of ticks) g += `<text x="${X(T(d + "T00:00"))}" y="${H - 12}" text-anchor="middle">${d.slice(8)}-${d.slice(5, 7)}</text>`;
+  let p = "";
+  decl.forEach((d, i) => { const x = X(T(d[0].length > 10 ? d[0] : d[0] + "T00:00")), y = Y(d[1]); p += i ? `H${x}V${y}` : `M${x},${y}`; });
+  g += `<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  bal.forEach(b => {
+    const [dd, mm] = b[0].split("-"), x = X(T(`2026-${mm}-${dd}`)), open = b[7].includes("no confirmado");
+    g += `<line x1="${x}" x2="${x}" y1="${Y(b[5])}" y2="${Y(b[6])}" stroke="var(--red)" stroke-width="2"/><line x1="${x - 4}" x2="${x + 4}" y1="${Y(b[5])}" y2="${Y(b[5])}" stroke="var(--red)"/><line x1="${x - 4}" x2="${x + 4}" y1="${Y(b[6])}" y2="${Y(b[6])}" stroke="var(--red)"/><circle cx="${x}" cy="${Y(b[4])}" r="5" fill="${open ? "var(--bg)" : "var(--red)"}" stroke="var(--red)" stroke-width="2"/>`;
+  });
+  g += `<text x="${X(T("2026-12-12T12:00"))}" y="${Y(820)}" text-anchor="middle" style="fill:var(--red)">sin descargas declaradas</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+};
+const ro = new ResizeObserver(draw); ro.observe(svg);
+
+
+// estación DGA (horario desde 02-12 14:00)
+const CE = "884,894,880,863,835,799,772,795,837,966,1045,1064,1042,899,687,720,632,556,510,585,1076,1186,837,1199,1322,1263,1165,1121,1105,1103,1111,1108,1076,1048,1059,1032,1118,1084,1051,1083,1081,1082,1109,1132,1194,1177,1182,1182,1187,1196,1192,1252,1265,1186,1275,1147,1160,1210,1109,1187,1125,1208,1321,1359,1212,1381,1372,1206,1203,1232,1230,1223,1226,1225,1213,1208,1210,1171,1133,1124,1125,1110,1110,1153,1286,1263,1263,1195,1300,1233,1334,1260,1401,1399,963,420,380,729,836,904,863,820,746,731,706,706,690,354,375,551,534,503,392,521,441,494,542,531,534,543,505,508,508,503,494,483,496,447,344,301,277,272,262,260,258,257,256,257,258,257,256,257,259,261,262,262,263,268,253,253,247,241,237,235,236,237,238,241,292,306,323,344,360,396,381,396,507,506,473,425,441,366,277,264,255,249,244,241,241,243,245,248,250,251,253,261,254,256,258,259,261,262,262,270,264,263,265,266,266,273,277,282,298,331,398,428,440,431,447,637,472,540,476,353,314,316,332,377,409,405,440,529,720,624,350,334,299,318,285,285,307,291,285,293,305,294,299,300,297,296,,301,295,276,280,292,263,264,257,267,268,272,277,284,291,297,301,303,306,303,308,325,295,282,290,294,295,279,276,282,279,281,294,271,256,263,273,281,292,297,327,598,847,705,532,425,386,371,381,387,371,378,359,359,355,362,338,312,285,282,273,271,271,274,277,278,280,282,285,286,289,292,293,286,284,281,277,274,264,256,262,257,247,246,246,247,250,252,252,253,256,258,260,262,264,266,265,261,262,263,260,245,238,242,237,228,235,233,232,233,235,237,246,242,243,245,253,248,249,251,261,260,265,261,260,266,263,261,262,262,258,246,239,237,235,234,235,236,236,237,237,236,235,233,236,240,244,247,250,250,246,241,240,239,236,233,233,229,229,241,249,368,1577,1662,1726,1773,1806,1658,1596,1686,1894,1720,1682,1684,1711,1704,1718,1770,1685,1686,1688,1698,1697,1668,1600,1537,1249,709,1041,1104,1028,1070,1034,1026,1011,1143,1309,1362,1361,1344,1356,1354,1298,1011,981,959,950,930,821,784,684,445,378,353,343,337,331,327,326,322,319,318,317,317,316,316,311,313,311,308,306,303,306,306,306,306,306,298,296,297,304,310,313,316,316,317,310,304,300,323,347,370,320,344,306,284,295,287,284,287,288,289,290,289,290,290,289,288,288,284,283,286".split(",").map(v => v === "" ? null : +v);
+const PH = "6.18,6.34,6.33,5.19,5.14,5.53,5.92,5.88,5.88,5.61,5.73,5.26,5.29,5.85,6.06,6,5.89,6.58,5.73,5.62,5.62,6.16,6.62,6.28,6.01,6.11,6.41,6.49,6.4,6.33,6.32,5.43,5.42,5.65,5.48,5.32,5.3,5.74,5.68,5.5,5.47,5.62,5.64,5.63,5.08,4.99,5.42,5.91,6.27,6.52,6.38,4.51,4.43,4.62,6.04,4.86,4.51,5.46,5.66,6.71,6.52,6.64,7.01,7.3,7.14,7.02,6.44,6.07,5.58,5.25,5.16,5.4,5.74,5.91,5.84,5.68,5.18,5.18,5.47,5.66,5.79,5.95,6.08,5.63,5.58,4.8,6.14,6.24,6.1,6.6,6.99,6.76,7.28,7.39,7.46,7.4,7.37,7.18,6.9,6.83,6.75,6.47,6.16,6.33,6.63,6.76,6.85,7.31,7.25,7.25,7.77,8,7.84,8,7.84,7.81,8.1,8.06,7.92,7.56,7.36,7.22,7.18,7.14,7.1,7.05,7,7.02,7.12,7.23,7.27,7.3,7.32,7.32,7.31,7.32,7.3,7.33,7.33,7.33,7.33,7.34,7.35,7.35,7.36,7.36,7.37,7.38,7.41,7.4,7.4,7.4,7.39,7.37,7.37,7.38,7.38,7.36,7.35,7.34,7.29,7.26,7.27,7.26,7.28,7.26,7.26,7.35,7.44,7.4,7.35,7.36,7.4,7.43,7.43,7.41,7.4,7.39,7.38,7.37,7.37,7.36,7.34,7.34,7.34,7.33,7.34,7.33,7.34,7.35,7.35,7.34,7.35,7.34,7.35,7.37,7.37,7.37,7.36,7.36,7.33,7.31,7.22,7.11,7.03,6.95,6.96,7.08,7.18,6.13,6.84,7.01,7.13,7.25,7.28,7.25,7.15,6.72,6.23,6.15,5.88,5.04,4.67,4.72,5.91,6.56,6.79,7.06,7.21,7.26,7.29,7.33,7.34,7.34,7.35,7.37,7.36,7.36,7.37,7.39,,7.4,7.42,7.46,7.47,7.46,7.5,7.51,7.48,7.46,7.46,7.47,7.47,7.47,7.47,7.47,7.47,7.47,7.48,7.49,7.49,7.49,7.51,7.55,7.55,7.54,7.54,7.56,7.55,7.53,7.52,7.52,7.5,7.52,7.52,7.51,7.52,7.52,7.53,7.52,7.5,7.38,7.24,7.27,7.36,7.42,7.47,7.49,7.49,7.5,7.5,7.51,7.53,7.54,7.55,7.53,7.53,7.54,7.56,7.54,7.55,7.54,7.55,7.54,7.54,7.54,7.54,7.55,7.55,7.56,7.57,7.58,7.57,7.59,7.61,7.61,7.63,7.64,7.64,7.63,7.59,7.54,7.53,7.52,7.52,7.53,7.53,7.52,7.51,7.5,7.5,7.51,7.53,7.52,7.54,7.56,7.54,7.57,7.59,7.61,7.61,7.63,7.62,7.57,7.55,7.51,7.49,7.48,7.48,7.48,7.47,7.48,7.47,7.47,7.49,7.5,7.51,7.52,7.53,7.55,7.54,7.54,7.53,7.52,7.52,7.52,7.53,7.53,7.53,7.53,7.52,7.52,7.53,7.56,7.56,7.55,7.56,7.56,7.56,7.57,7.57,7.58,7.58,7.6,7.6,7.62,7.61,7.63,7.62,7.63,7.63,7.63,7.61,7.6,7.6,7.58,7.57,7.57,7.57,7.56,7.55,7.26,4.39,4.33,4.3,4.27,4.25,4.28,4.29,4.27,4.23,4.25,4.24,4.24,4.23,4.25,4.24,4.23,4.25,4.25,4.26,4.26,4.25,4.28,4.29,4.31,4.39,4.81,4.61,4.56,4.55,4.59,4.59,4.51,4.46,4.41,4.35,4.33,4.33,4.34,4.34,4.34,4.34,4.43,4.44,4.46,4.47,4.48,4.58,4.59,4.66,5.2,5.81,6.17,6.38,6.52,6.62,6.71,6.79,6.86,6.91,6.97,7.03,7.06,7.07,7.1,7.16,7.2,7.21,7.23,7.25,7.28,7.29,7.31,7.32,7.33,7.34,7.37,7.39,7.41,7.43,7.42,7.41,7.42,7.43,7.42,7.45,7.46,7.48,7.52,7.54,7.53,7.53,7.52,7.55,7.56,7.56,7.56,7.56,7.56,7.56,7.56,7.56,7.56,7.55,7.56,7.57,7.58,7.58,7.59,7.61,7.61".split(",").map(v => v === "" ? null : +v);
+const TU = "719,830,844,863,1019,1322,1584,1933,2265,2474,2298,2135,1981,1793,1670,1590,1370,1319,1162,1117,1173,1156,993,1012,1024,950,918,961,1071,1161,1237,1336,1413,1500,1548,1474,1375,1297,1223,1165,1085,1052,1018,1009,988,907,837,803,775,757,759,713,718,813,866,933,946,927,929,928,878,805,782,741,702,718,654,620,595,575,548,523,512,497,501,557,675,795,886,908,951,926,936,926,898,897,927,794,745,699,709,631,594,531,439,403,376,413,446,451,428,469,504,565,570,584,530,503,459,431,418,362,348,306,301,276,279,281,271,255,249,250,243,258,269,324,359,480,470,420,409,369,329,326,281,260,241,216,206,194,193,197,192,176,158,151,163,193,215,244,262,276,281,277,256,229,217,207,208,182,175,180,173,169,154,157,196,172,168,147,139,131,132,158,202,238,226,193,178,150,142,134,128,121,113,118,119,104,98,92,99,90,92,88,86,85,85,87,85,79,80,80,85,81,84,86,82,79,80,95,82,90,74,80,71,67,66,84,114,131,209,205,189,138,188,201,744,2843,2967,2269,1909,1742,1015,813,624,472,404,379,324,303,,263,303,533,703,827,1192,1694,867,552,464,455,362,295,285,282,300,264,229,218,205,203,190,1009,434,207,195,283,413,398,280,234,183,149,136,124,119,118,116,94,103,140,212,147,111,98,91,89,93,83,78,77,78,87,106,136,176,191,177,170,137,126,115,125,108,87,79,72,69,66,68,63,79,59,58,60,62,82,122,217,299,295,255,218,182,161,141,128,110,103,95,92,85,77,74,75,77,67,65,66,82,129,212,264,280,267,263,242,221,193,169,152,137,125,115,110,111,137,117,99,104,86,93,97,82,95,71,69,67,63,65,75,71,94,64,58,56,52,52,51,48,47,46,47,46,44,42,41,40,43,44,48,53,68,67,62,59,55,50,51,49,80,442,207,121,106,102,74,65,106,119,81,74,65,64,62,64,68,66,61,81,63,62,63,61,63,68,72,99,109,89,106,99,77,61,59,60,60,57,56,63,72,72,66,63,70,63,58,60,55,55,52,45,42,39,37,35,35,37,37,34,34,36,32,32,33,32,32,32,36,29,31,30,29,28,30,32,31,31,33,30,30,29,29,33,29,29,30,59,87,98,98,88,89,75,66,57,46,39,37,34,37,33,29,29,30,26,28,27,27,27,26".split(",").map(v => v === "" ? null : +v);
+const h0 = Date.UTC(2026, 11, 2, 14);
+const pulsos = [
+ ["02-12 14:00 → 07-12 21:00", "1.401 µS/cm, 06-12 10:00", 4.43, "119–230", "87–231 mil", "Sí (27-11 a 08-12)", 0, 127],
+ ["09-12 06:00 → 17:00", "507 µS/cm, 12:00", 7.26, "1,9–3,7", "1,4–3,8 mil", "Sí (~50 L/s, 08–09-12)", 160, 171],
+ ["11-12 01:00 → 11:00", "637 µS/cm, 07:00", 6.13, "2,0–3,9", "1,5–3,9 mil", "No", 203, 213],
+ ["11-12 16:00 → 21:00", "720 µS/cm, 20:00", 4.67, "1,2–2,4", "0,9–2,4 mil", "No", 218, 223],
+ ["14-12 07:00 → 17:00", "847 µS/cm, 08:00", 7.24, "1,7–3,3", "1,2–3,3 mil", "No", 281, 291],
+ ["19-12 07:00 → 21-12 09:00", "1.894 µS/cm, 19-12 16:00", 4.23, "40–77", "29–78 mil", "Sí (340 L/s, 19–20-12)", 401, 451],
+];
+document.querySelector("#pul tbody").innerHTML = pulsos.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td class="n">${nf(p[2], 2)}</td><td class="n">${esc(p[3])}</td><td class="n">${esc(p[4])}</td><td${p[5] === "No" ? ' style="color:var(--red);font-weight:600"' : ""}>${esc(p[5])}</td></tr>`).join("");
+const ce = $("ce");
+const drawCE = () => {
+  const W = ce.clientWidth || 600, H = 440, L = 46, R = 12, n = CE.length;
+  const X = i => L + i / (n - 1) * (W - L - R);
+  const y1 = v => 14 + (1 - v / 2000) * 200, y2 = v => 250 + (1 - (v - 4) / 4.5) * 100, y3 = v => 370 + (1 - Math.min(v, 3000) / 3000) * 44;
+  let g = "";
+  for (const p of pulsos) g += `<rect x="${X(p[6])}" y="14" width="${Math.max(2, X(p[7]) - X(p[6]))}" height="${y3(0) - 14}" fill="var(--red)" opacity=".1"/>`;
+  for (const v of [0, 500, 1000, 1500, 2000]) g += `<line x1="${L}" x2="${W - R}" y1="${y1(v)}" y2="${y1(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${y1(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${y1(260)}" y2="${y1(260)}" stroke="var(--blue)" stroke-dasharray="4 4"/>`;
+  g += `<rect x="${L}" y="${y2(8.5)}" width="${W - L - R}" height="${y2(5.5) - y2(8.5)}" fill="var(--mute)" opacity=".12"/>`;
+  for (const v of [4, 5, 6, 7, 8]) g += `<text x="${L - 6}" y="${y2(v) + 4}" text-anchor="end">${v}</text>`;
+  g += `<text x="${L - 6}" y="${y3(3000) + 10}" text-anchor="end">3000</text><text x="${L - 6}" y="${y3(0)}" text-anchor="end">0</text>`;
+  g += `<text x="${L + 4}" y="12" style="font-size:12px">Conductividad µS/cm</text><text x="${L + 4}" y="${y2(8.5) - 5}" style="font-size:12px">pH mínimo</text><text x="${L + 4}" y="${y3(3000) - 4}" style="font-size:12px">Turbiedad NTU</text>`;
+  const line = (arr, y, col, w) => { let p = "", pen = false; arr.forEach((v, i) => { if (v == null) { pen = false; return; } p += (pen ? "L" : "M") + X(i).toFixed(1) + "," + y(v).toFixed(1); pen = true; }); return `<path d="${p}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`; };
+  g += line(CE, y1, "var(--ink)", 1.4) + line(PH, y2, "var(--red)", 1.4) + line(TU, y3, "var(--blue)", 1.2);
+  for (let dd = 3; dd <= 23; dd += (W < 560 ? 4 : 2)) { const i = (Date.UTC(2026, 11, dd) - h0) / 3600000; g += `<line x1="${X(i)}" x2="${X(i)}" y1="${y3(0)}" y2="${y3(0) + 4}" stroke="var(--mute)"/><text x="${X(i)}" y="${H - 6}" text-anchor="middle">${String(dd).padStart(2, "0")}-12</text>`; }
+  ce.setAttribute("viewBox", `0 0 ${W} ${H}`); ce.innerHTML = g;
+};
+const roCE = new ResizeObserver(drawCE); roCE.observe(ce);
+
+// pronóstico
+fetch("pron.json").then(r => r.json()).then(P => {
+  const [W, H] = P.img, [x0, y0, x1, y1] = P.bbox;
+  const px = (lon, lat) => [(lon - x0) / (x1 - x0) * W, (y1 - lat) / (y1 - y0) * H];
+  const bins = [[0.2, "#2f7fd1", "< 0,2"], [1, "#f2c84b", "0,2–1"], [5, "#f08a24", "1–5"], [20, "#d7301f", "5–20"], [1e9, "#7f0000", "> 20"]];
+  const col = v => bins.find(b => v < b[0])[1];
+  $("pleg").innerHTML = "Mn disuelto (mg/L): " + bins.map(b => `<span><i style="display:inline-block;width:22px;height:6px;background:${b[1]};margin-right:4px;vertical-align:middle"></i>${b[2]}</span>`).join("");
+  const LP = P.line.map(([a, b]) => px(a, b));
+  const lab = ["Los Almendros (DGA)", "Estación Mapocho (Santiago)", "Talagante", "El Monte (La Patera)", "Maipo frente a Melipilla", "Desembocadura (Llolleo–Santo Domingo)"];
+  const short = {"Los Almendros (DGA)": "Los Almendros", "Estación Mapocho (Santiago)": "Santiago", "El Monte (La Patera)": "El Monte", "Maipo frente a Melipilla": "Melipilla", "Desembocadura (Llolleo–Santo Domingo)": "Desembocadura"};
+  const fmtD = d => { const [y, m, dd] = d.split("-"); return `${dd}-${m}-${y}`; };
+  const sl = $("pday"); sl.max = P.pdays.length - 1; sl.value = Math.max(0, P.pdays.indexOf("2026-12-24"));
+  const draw = () => {
+    const k = +sl.value, pr = P.prof[k];
+    let g = `<image href="img/base_cuenca.jpg" x="0" y="0" width="${W}" height="${H}"/>`;
+    g += `<polyline points="${LP.map(p => p.map(v => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="#000" stroke-opacity=".55" stroke-width="9" stroke-linejoin="round"/>`;
+    for (let i = 0; i < LP.length - 1; i++) g += `<line x1="${LP[i][0].toFixed(1)}" y1="${LP[i][1].toFixed(1)}" x2="${LP[i + 1][0].toFixed(1)}" y2="${LP[i + 1][1].toFixed(1)}" stroke="${col(pr[i])}" stroke-width="5.5" stroke-linecap="round"/>`;
+    for (const p of P.pts.filter(p => lab.includes(p.n))) {
+      const [x, y] = px(p.lon, p.lat), i = P.days.indexOf(P.pdays[k]);
+      const v = p.p50[i], t = `${short[p.n] || p.n} · ${v >= 10 ? nf(v, 0) : nf(v, v >= 1 ? 1 : 2)} mg/L`;
+      const right = x < 900;
+      g += `<circle cx="${x}" cy="${y}" r="7" fill="#fff" stroke="#000"/><text x="${x + (right ? 9 : -9)}" y="${p.n.startsWith("El Monte") ? y + 30 : y - 11}" text-anchor="${right ? "start" : "end"}" style="font:600 23px system-ui,sans-serif;fill:#fff;paint-order:stroke;stroke:#000;stroke-width:5px">${esc(t)}</text>`;
+    }
+    $("pmap").innerHTML = g;
+    $("pdayo").textContent = fmtD(P.pdays[k]) + (P.pdays[k] < "2026-12-24" ? " · reconstrucción" : " · pronóstico");
+  };
+  sl.addEventListener("input", draw); draw();
+  // gráfico por punto
+  const opts = [["Estación Mapocho (Santiago)", "Santiago centro"], ["Talagante", "Talagante"], ["El Monte (La Patera)", "El Monte"], ["Desembocadura (Llolleo–Santo Domingo)", "Desembocadura del Maipo"]];
+  let sel = 0;
+  $("pbtn").innerHTML = opts.map((o, i) => `<button type="button" aria-pressed="${i === sel}" data-i="${i}">${o[1]}</button>`).join("");
+  const svg = $("pts");
+  const drawC = () => {
+    const p = P.pts.find(q => q.n === opts[sel][0]);
+    const Wc = svg.clientWidth || 600, Hc = 300, L = 46, R = 10, T = 12, B = 26, n = P.days.length;
+    const X = i => L + i / (n - 1) * (Wc - L - R);
+    const lmin = Math.log10(0.05), lmax = Math.log10(60);
+    const Y = v => T + (1 - (Math.log10(Math.max(0.05, v)) - lmin) / (lmax - lmin)) * (Hc - T - B);
+    let g = "";
+    const fi = P.days.indexOf("2026-12-24");
+    g += `<rect x="${X(fi)}" y="${T}" width="${X(n - 1) - X(fi)}" height="${Hc - T - B}" fill="var(--blue)" opacity=".06"/><text x="${X(fi) + 6}" y="${T + 12}">pronóstico →</text>`;
+    for (const v of [0.1, 0.2, 1, 5, 20, 50]) g += `<line x1="${L}" x2="${Wc - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0.2 ? "var(--red)" : "var(--rule)"}" ${v === 0.2 ? 'stroke-dasharray="5 4"' : ""}/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${nf(v, v < 1 ? 1 : 0)}</text>`;
+    let band = p.p90.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ") + " " + p.p10.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).reverse().join(" ");
+    g += `<polygon points="${band}" fill="var(--blue)" opacity=".22"/>`;
+    g += `<polyline points="${p.p50.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ")}" fill="none" stroke="var(--blue)" stroke-width="2"/>`;
+    for (let i = 0; i < n; i += (Wc < 560 ? 10 : 5)) g += `<text x="${X(i)}" y="${Hc - 6}" text-anchor="middle">${P.days[i].slice(8, 10)}-${P.days[i].slice(5, 7)}</text>`;
+    g += `<text x="${L + 4}" y="${Y(50) - 2}" style="font-size:12px">mg/L (escala log)</text>`;
+    svg.setAttribute("viewBox", `0 0 ${Wc} ${Hc}`); svg.innerHTML = g;
+  };
+  $("pbtn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel = +b.dataset.i; $("pbtn").querySelectorAll("button").forEach((x, i) => x.setAttribute("aria-pressed", i === sel)); drawC(); });
+  new ResizeObserver(drawC).observe(svg);
+  // tabla
+  const ti = P.days.indexOf("2026-12-24"), tj = P.days.indexOf("2026-12-31");
+  const f2 = v => nf(v, v >= 10 ? 0 : v >= 1 ? 1 : 2);
+  const fd = d => d.startsWith(">") ? "después del 21-01" : d.slice(8, 10) + "-" + d.slice(5, 7);
+  const tabPts = ["Lo Barnechea / La Dehesa", "Providencia (Costanera Center)", "Estación Mapocho (Santiago)", "Pudahuel (Ruta 68)", "Rinconada de Maipú (DGA)", "Peñaflor (canal Tronco)", "Talagante", "El Monte (La Patera)", "Confluencia Maipo", "Maipo frente a Melipilla", "San Pedro / Cabimbao", "Desembocadura (Llolleo–Santo Domingo)"];
+  document.querySelector("#ptab tbody").innerHTML = P.pts.filter(p => tabPts.includes(p.n)).map(p => `<tr><td>${esc(p.n)} <span class="cap">(${nf(p.km, 0)})</span></td><td>${esc(p.arr.llega)} → ${esc(p.arr.pico)} <span class="cap">(${f2(p.arr.cpico)} mg/L)</span></td><td class="n">${f2(p.p50[ti])} <span class="cap">[${f2(p.p10[ti])}–${f2(p.p90[ti])}]</span></td><td class="n">${f2(p.p50[tj])} <span class="cap">[${f2(p.p10[tj])}–${f2(p.p90[tj])}]</span></td><td>${fd(p.bajo[1])} <span class="cap">[${fd(p.bajo[0])} a ${fd(p.bajo[2])}]</span></td></tr>`).join("");
+  const b = P.bud, t = v => nf(v, 0);
+  $("pbud").innerHTML = [
+    `<li><b>Al mar: unas ${t(b.mar[1])} t</b> (${t(b.mar[0])}–${t(b.mar[2])}) de las ${t(b.entrada[1])} t que pasaron por Los Almendros, al cierre del 21-01.</li>`,
+    `<li><b>A los canales de riego: unas ${t(b.canales[1])} t</b> (${t(b.canales[0])}–${t(b.canales[2])}) antes del cierre de las 19 bocatomas el 19-12. Supone que los canales sacaban 3–10 m³/s entre Rinconada de Maipú y El Monte; ese manganeso terminó en suelos agrícolas.</li>`,
+    `<li><b>En el lecho del río, al 23-12: unas ${t(P.bed23[1])} t</b> (${t(P.bed23[0])}–${t(P.bed23[2])}) que pueden volver al agua, sobre todo entre Lo Barnechea y Pudahuel. Otras ${t(b.perm[1])} t habrían quedado fijadas como óxidos o enterradas.</li>`,
+    `<li><b>No reabrir las bocatomas</b> mientras el Mn del canal no se mida bajo 0,2 mg/L: según el modelo, eso no ocurriría en Peñaflor ni en Talagante antes de enero.</li>`].join("");
+});
+// mapa
+fetch("geo.json").then(r => r.json()).then(geo => {
+  const S = 1500, SH = 1616, P = ([fx, fy]) => `${(fx * S).toFixed(1)},${(fy * SH).toFixed(1)}`;
+  let rios = "";
+  const col = {"Río Mapocho": "#57b6ff", "Río San Francisco": "#ff6b6b", "Río Molina": "#9fdcff"};
+  for (const [nm, lines] of Object.entries(geo.rios)) for (const l of lines) rios += `<polyline points="${l.map(P).join(" ")}" fill="none" stroke="${col[nm] || "#9cf"}" stroke-width="${nm.includes("San Francisco") ? 9 : 6}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const lab = [["Río Mapocho", [0.30, 0.775]], ["Río San Francisco", [0.43, 0.70]], ["Río Molina", [0.66, 0.845]]];
+  rios += lab.map(([t, [x, y]]) => `<text x="${x * S}" y="${y * SH}">${t}</text>`).join("");
+  const off = {"Mapocho en Los Almendros (DGA 05722002-3)": [-20, 52, "end", "Los Almendros"], "Estero Arrayán en La Montosa (DGA 05722001-5)": [-20, -14, "end", "Arrayán La Montosa"], "San Francisco antes junta Yerba Loca (DGA 05721016-8)": [20, -14, "start", "S. Francisco a.j. Yerba Loca"], "Junta San Francisco + Molina (nace el Mapocho)": [18, 44, "start", "Junta S. Francisco–Molina"]};
+  let pts = "";
+  for (const [nm, f] of Object.entries(geo.puntos)) {
+    const [x, y] = [f[0] * S, f[1] * SH], o = off[nm] || [16, 0, "start", nm];
+    pts += `<circle cx="${x}" cy="${y}" r="13" fill="#fff" stroke="#0b4f8a" stroke-width="6"><title>${esc(nm)}</title></circle><text x="${x + o[0]}" y="${y + o[1]}" text-anchor="${o[2]}">${esc(o[3])}</text>`;
+  }
+  const box = (b, c, t, ty) => `<rect x="${b[0][0] * S}" y="${b[0][1] * SH}" width="${(b[1][0] - b[0][0]) * S}" height="${(b[1][1] - b[0][1]) * SH}" fill="none" stroke="${c}" stroke-width="6" stroke-dasharray="${ty}"/>`;
+  const areas = box(geo.nieve, "#6fb0ee", "", "22 14") + box(geo.faena, "#ff3b47", "", "") +
+    `<text x="${geo.faena[0][0] * S + 18}" y="${geo.faena[1][1] * SH - 22}">Faena Los Bronces</text><text x="${geo.nieve[0][0] * S + 18}" y="${geo.nieve[1][1] * SH - 22}" style="font-size:26px">Cuenca alta (nieve)</text>`;
+  $("ov").innerHTML = `<g id="gA">${areas}</g><g id="gR">${rios}</g><g id="gP">${pts}</g>`;
+  for (const [b, g] of [["bR", "gR"], ["bP", "gP"], ["bA", "gA"]]) $(b).addEventListener("click", () => {
+    const on = $(b).getAttribute("aria-pressed") !== "true";
+    $(b).setAttribute("aria-pressed", on); $(g).style.opacity = on ? 1 : 0;
+  });
+}).catch(() => {});
+}
+</script>
+</body>
+</html>
