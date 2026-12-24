@@ -62,7 +62,7 @@ Pasos, desde la raíz del repositorio:
 
 El modelo usa una semilla por simulación (0 a n−1), así que los resultados son reproducibles exactamente.
 
-**Informe en línea:** <https://gaolivaresm.github.io/mapocho-2026/> (rama `gh-pages`; para actualizarla tras cambiar `report/`: `git subtree split --prefix report -b gh-pages && git push -f origin gh-pages`).
+**Informe en línea:** <https://gaolivaresm.github.io/mapocho-2026/> (rama `gh-pages`; para actualizarla tras cambiar `report/`: `git push -f origin $(git subtree split --prefix report):refs/heads/gh-pages`, desde la carpeta del repositorio).
 
 Para ver el informe interactivo, sírvelo por HTTP en local (carga `geo.json` y `pron.json`):
 
