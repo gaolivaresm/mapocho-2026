@@ -84,6 +84,17 @@ El portal de la DGA no permite descarga automatizada y exige captcha. Cada serie
 
 Lista completa en [docs/metodo.md](docs/metodo.md#incertidumbres-y-supuestos).
 
+## Comunicación a las autoridades
+
+Antes de difundir el trabajo, se entregó a las autoridades por canales formales, como aporte técnico:
+
+| Fecha | Institución | Canal | Contenido |
+| --- | --- | --- | --- |
+| 24-12-2026 | Superintendencia del Medio Ambiente | Correo a la Oficina de Partes, ref. expediente D-310-2026 | Masa de Mn estimada, pulsos sin descarga declarada (11 y 14-12) y hora estimada de término de la liberación del 19-12 |
+| 24-12-2026 | Dirección General de Aguas, Región Metropolitana | Oficina de Partes Virtual MOP, ingreso N.° 603600 | Uso de la red hidrométrica, observaciones sobre las estaciones 05721016-8, 05748001-7 y 05737029-7, y solicitud de datos validados |
+
+Si alguna institución responde o entrega datos nuevos, se incorporarán en una versión fechada y se indicará aquí.
+
 ## Cómo contribuir
 
 Lo más valioso ahora: muestras de Mn (con fecha, hora y punto) aguas abajo de Santiago, datos DGA validados, el informe de fiscalización DFZ-2026-3207 y revisión del modelo. Ver [CONTRIBUTING.md](CONTRIBUTING.md).
