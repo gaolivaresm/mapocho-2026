@@ -220,7 +220,7 @@ td.no {{ color: #b3261e; font-weight: 700; }}
  </div>
 </div>
 
-<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7), ESA Copernicus Sentinel-2 L2A, OpenStreetMap, prensa (BioBio, Interferencia, CIPER, El Mostrador, CNN Chile, T13). Informe interactivo, datos y código: report/index.html y el repositorio del proyecto. Estimación independiente, no oficial.</div>
+<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7), ESA Copernicus Sentinel-2 L2A, OpenStreetMap, prensa (BioBio, Interferencia, CIPER, El Mostrador, CNN Chile, T13). Informe interactivo: gaolivaresm.github.io/mapocho-2026 · datos, código y método: github.com/gaolivaresm/mapocho-2026. Estimación independiente, no oficial.</div>
 </body></html>"""
 open(f"{B}/report/resumen_ejecutivo.html", "w").write(html)
 print("ok")
