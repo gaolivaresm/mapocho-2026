@@ -7,7 +7,7 @@ abstract: >-
   la DGA, Sentinel-2 y OpenStreetMap: volumen, masa de manganeso, pulsos de descarga y
   pronóstico de transporte aguas abajo.
 type: software
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-26"
 license: MIT
 authors:

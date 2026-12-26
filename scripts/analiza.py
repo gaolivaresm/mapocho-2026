@@ -1,9 +1,9 @@
-"""Resume work/mc.pkl en results/modelo/pronostico.json y results/modelo/contraste_mediciones.csv.
+"""Resume work/mc.pkl en results/modelo/pronostico.json y results/modelo/contraste_*.csv.
 Percentiles 10, 50 y 90 de todas las simulaciones (la versión 2 no filtra).
 Uso: python scripts/analiza.py"""
 import json, pickle
 import numpy as np, pandas as pd
-from rutas import RES, WORK
+from rutas import DATA, RES, WORK
 
 D = pickle.load(open(WORK / 'mc.pkl', 'rb')); R, H = D['R'], D['H']; PTS = D['PTS'][:20]
 Q = (10, 50, 90)
@@ -49,5 +49,12 @@ for p, t, v, f, u in C:
     m = pc(tot[:, H.get_loc(pd.Timestamp(t).floor('h')), D['PTS'].index(p)], 2)
     rows.append(dict(punto=p, fecha_hora=t, medido_mg_L=v, modelo_p10=m[0], modelo_p50=m[1], modelo_p90=m[2], fuente=f, uso=u))
 T = pd.DataFrame(rows); T.to_csv(RES / 'modelo' / 'contraste_mediciones.csv', index=False); print(T.to_string(index=False))
+# contraste con el Maipo el 20-12 (CAC-PUCV): Mn total medido, sin hora, frente a Mn disuelto del modelo a las 12:00
+M = pd.read_csv(DATA / 'muestras' / 'maipo_cac_2026-12-20.csv').dropna(subset=['km_modelo_aprox']).sort_values('km_modelo_aprox')
+i12 = out['prof_days'].index('2026-12-20'); rows = []
+for _, r in M.iterrows():
+    m = pc(P[:, i12, np.abs(D['X'] - r.km_modelo_aprox).argmin()], 2)
+    rows.append(dict(punto=r.punto, km=r.km_modelo_aprox, total_pucv=r.mn_total_pucv_mg_L, total_upla=r.mn_total_upla_mg_L, modelo_disuelto_p10=m[0], modelo_disuelto_p50=m[1], modelo_disuelto_p90=m[2]))
+T = pd.DataFrame(rows); T.to_csv(RES / 'modelo' / 'contraste_maipo_2026-12-20.csv', index=False); print(T.to_string(index=False))
 print('destino al 21-01 (t):', out['bud'], 'lecho al 23-12:', out['bed23_tot'])
 for p, f, r in zip(PTS, out['fondo'], out['retorno']): print(f'{p[:38]:38s} nivel previo {f[1]:.2f}  vuelve {r}')

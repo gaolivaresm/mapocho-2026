@@ -1,5 +1,14 @@
 # Cambios
 
+## 2.0.1 — 26-12-2026
+
+Los cálculos no cambian. Se agrega un contraste y se acota una conclusión.
+
+- Nuevo `data/muestras/maipo_cac_2026-12-20.csv`: Mn total en el río Maipo y en el pozo de Cuncumén, del informe preliminar del Centro de Acción Climática de la PUCV. Solo sirve de contraste.
+- Nuevo `results/modelo/contraste_maipo_2026-12-20.csv`. Lo medido (0,51–1,08 mg/L de Mn total) supera al modelo (0,11–0,29 mg/L de Mn disuelto a las 12:00).
+- La recuperación del Maipo al 23 o 24-12 se declara válida solo para el Mn disuelto y con un nivel previo supuesto.
+- Se corrige en el informe la correlación de τ_fc: 0,55 en lugar de 0,57.
+
 ## 2.0.0 — 26-12-2026
 
 Los cálculos se rehicieron con documentos originales de la SMA y la DGA. Las cifras de prensa ya no entran, y ningún resultado de otros modelos se usa como dato.

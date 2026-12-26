@@ -132,7 +132,7 @@ td.no {{ color: #b3261e; font-weight: 700; }}
 .lg i {{ display: inline-block; width: 9px; height: 9px; margin: 0 3px -1px 8px; }}
 </style></head><body>
 
-<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · versión 2, 26 de diciembre de 2026 · datos al 23 de diciembre · estimación preliminar</div>
+<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · versión 2.0.1, 26 de diciembre de 2026 · datos al 23 de diciembre · estimación preliminar</div>
 <h1>Unos 0,35 millones de m³ de solución minera y 240–300 t de manganeso disuelto llegaron al Mapocho entre el 25 de noviembre y el 21 de diciembre</h1>
 <p class="lead">Anglo American Sur descargó solución ácida y "neutralizada" de Los Bronces al estero San Francisco en tres episodios. Esta versión usa solo documentos originales: los balances y las muestras que la empresa entregó a la SMA, y el laboratorio y las estaciones de la DGA. Esos datos muestran dos descargas que los balances no registran: una entre el 26 y el 27-11, y otra en la madrugada del 11-12. Sin nuevas descargas, el Mapocho volvería a su nivel previo de manganeso hacia mediados de enero.</p>
 
@@ -192,7 +192,7 @@ td.no {{ color: #b3261e; font-weight: 700; }}
 </div>
 
 <div class="brk"></div>
-<h2 style="margin-top:0">Pronóstico sin nuevas descargas: el Mapocho volvería a su nivel previo hacia mediados de enero; el Maipo ya estaría cerca del suyo</h2>
+<h2 style="margin-top:0">Pronóstico sin nuevas descargas: el Mapocho volvería a su nivel previo hacia mediados de enero; en el Maipo es menos seguro</h2>
 <p>Modelo de transporte 1D del manganeso disuelto por 181 km, de Los Almendros a la desembocadura del Maipo, con depósito y liberación desde el lecho. Se corrieron {PR["n"]} simulaciones con parámetros inciertos. El fin del episodio se mide como la vuelta a menos de 0,1 mg/L sobre el nivel previo al derrame, porque el Mapocho en Los Almendros ya traía unos 0,20–0,35 mg/L antes.</p>
 {fc_chart()}
 <div class="cap">Media diaria de Mn: mediana (línea) y rango del 10 % al 90 % de las simulaciones (banda). Incluye el Mn previo. Hasta el 23-12 es reconstrucción con datos observados en Los Almendros; desde el 24-12, pronóstico. La línea punteada es el límite de riego (NCh 1333, 0,2 mg/L).</div>
@@ -212,6 +212,7 @@ td.no {{ color: #b3261e; font-weight: 700; }}
   <p><b>Caudal:</b> en Rinconada de Maipú la DGA midió 26,6 m³/s de media y el modelo da ~26. El aporte del Maipo se ajustó a los 200 m³/s medidos en Cabimbao.</p>
   <p><b>Mn en Hualtatas, 17-12:</b> medido 0,68 mg/L; modelo 0,78 (0,65–0,90).</p>
   <p><b>Mn en el canal Las Mercedes, 7-12:</b> medido 5,74 mg/L; modelo 2,3 (1,5–4,2). Aquí el modelo falla, así que los horarios de llegada aguas abajo de Santiago son inciertos.</p>
+  <p><b>Maipo cerca del mar, 20-12:</b> la PUCV midió 0,51–1,08 mg/L de Mn total; el modelo da 0,11–0,29 de Mn disuelto. La recuperación del Maipo vale solo para el Mn disuelto y con un nivel previo supuesto.</p>
   <p><b>Límites:</b> los aportes de las plantas de tratamiento y los canales son supuestos. El modelo no simula pH ni cobre.</p>
  </div>
 </div>
