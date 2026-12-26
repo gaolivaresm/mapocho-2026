@@ -209,11 +209,11 @@ td.no {{ color: #b3261e; font-weight: 700; }}
  </div>
  <div>
   <h2>Contraste con mediciones</h2>
-  <p><b>Caudal:</b> en Rinconada de Maipú la DGA midió 26,6 m³/s de media y el modelo da ~26. El aporte del Maipo se ajustó a los 200 m³/s medidos en Cabimbao.</p>
+  <p><b>Caudal:</b> en Rinconada de Maipú la DGA midió 26,6 m³/s de media y el modelo da ~26.</p>
   <p><b>Mn en Hualtatas, 17-12:</b> medido 0,68 mg/L; modelo 0,78 (0,65–0,90).</p>
-  <p><b>Mn en el canal Las Mercedes, 7-12:</b> medido 5,74 mg/L; modelo 2,3 (1,5–4,2). Aquí el modelo falla, así que los horarios de llegada aguas abajo de Santiago son inciertos.</p>
-  <p><b>Maipo cerca del mar, 20-12:</b> la PUCV midió 0,51–1,08 mg/L de Mn total; el modelo da 0,11–0,29 de Mn disuelto. La recuperación del Maipo vale solo para el Mn disuelto y con un nivel previo supuesto.</p>
-  <p><b>Límites:</b> los aportes de las plantas de tratamiento y los canales son supuestos. El modelo no simula pH ni cobre.</p>
+  <p><b>Mn en el canal Las Mercedes, 7-12:</b> medido 5,74 mg/L; modelo 2,3 (1,5–4,2). El modelo falla aquí: los horarios de llegada aguas abajo son inciertos.</p>
+  <p><b>Maipo cerca del mar, 20-12:</b> la PUCV midió 0,51–1,08 mg/L de Mn total; el modelo da 0,11–0,29 de Mn disuelto. Su recuperación vale solo para el disuelto y con un nivel previo supuesto.</p>
+  <p><b>Límites:</b> los aportes de las plantas de tratamiento y los canales son supuestos. No se simulan pH ni cobre.</p>
  </div>
 </div>
 
