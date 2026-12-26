@@ -79,16 +79,16 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <header class="band">
 <div class="wrap hero">
   <div>
-    <p class="cap">Informe técnico · datos al 24 de diciembre de 2026 · estimación preliminar · <a href="https://github.com/gaolivaresm/mapocho-2026">datos y código abiertos en GitHub</a></p>
-    <h1>Unos 0,36 millones de m³ de solución minera y 240–420 t de manganeso llegaron al Mapocho</h1>
-    <p>Los Bronces (Anglo American Sur) descargó solución ácida y "neutralizada" al estero San Francisco en tres episodios: 25-11, 27-11 a 09-12 y 19–21-12. La conductividad y el pH horarios de la DGA en Los Almendros cuadran con los volúmenes declarados. También registran tres pulsos que no figuran como descargas declaradas (dos el 11-12 y uno el 14-12) y un episodio final de 51 horas, del 19 al 21-12, con el río bajo pH 4,5 casi todo el tiempo.</p>
+    <p class="cap">Informe técnico · versión 2, 26 de diciembre · datos al 23 de diciembre de 2026 · estimación preliminar · <a href="https://github.com/gaolivaresm/mapocho-2026">datos y código abiertos en GitHub</a></p>
+    <h1>Unos 0,35 millones de m³ de solución minera y 240–300 t de manganeso disuelto llegaron al Mapocho</h1>
+    <p>Los Bronces (Anglo American Sur) descargó solución ácida y "neutralizada" al estero San Francisco en tres episodios: 25-11, 26-11 a 09-12 y 19 a 20-12. Esta versión usa solo documentos originales: los balances y las muestras que la empresa entregó a la SMA, y el laboratorio y las estaciones de la DGA. Esos datos muestran dos descargas que los balances de la empresa no registran: una entre el 26 y el 27-11, y otra en la madrugada del 11-12.</p>
     <div class="figs">
-      <div><b>355 mil m³</b><span>volumen declarado integrado, 27-11 → 20-12</span></div>
-      <div><b>648 L/s</b><span>caudal máximo de descarga (05-12, SMA)</span></div>
-      <div><b class="r">36,4 mg/L</b><span>Mn en Los Almendros (05-12); el límite para riego es 0,2</span></div>
-      <div><b class="r">pH 4,4</b><span>media diaria del Mapocho en Los Almendros, 20-12 (DGA)</span></div>
+      <div><b>340 mil m³</b><span>volumen declarado, 27-11 → 20-12, más 6,5–8,5 mil m³ del 25-11</span></div>
+      <div><b>648 L/s</b><span>caudal medio diario máximo declarado (04 al 05-12)</span></div>
+      <div><b class="r">48 mg/L</b><span>Mn disuelto cerca de San Enrique, 19-12 (SMA); el límite para riego es 0,2</span></div>
+      <div><b class="r">pH 4,2</b><span>mínimo del Mapocho en Los Almendros, 19-12 (DGA)</span></div>
     </div>
-    <p class="cap">Lo que falta: los resultados de laboratorio de la SMA y la Seremi, para calibrar mejor la relación entre manganeso y conductividad.</p>
+    <p class="cap">Los rangos son del 10 % al 90 % de 800 simulaciones. Solo cuentan el Mn disuelto por sobre el nivel previo al derrame; con el Mn en partículas, el total sería del orden de 340 t.</p>
   </div>
   <figure style="margin:0">
     <div class="map" id="map">
@@ -112,7 +112,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <section class="band" id="cronologia">
 <div class="wrap two">
   <div>
-    <h2>Lo que declararon la SMA y la empresa: tres episodios en 26 días</h2>
+    <h2>Lo que consta en la SMA y la DGA: tres episodios en 26 días</h2>
     <ol class="steps" id="steps"></ol>
   </div>
   <aside class="side">
@@ -125,19 +125,19 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </dl>
     <h3>Concentraciones medidas en el efluente (03-12)</h3>
     <div class="bars" id="eff"></div>
-    <p class="cap">Laboratorio ETFA (entidad técnica acreditada), muestra del efluente neutralizado citada en el expediente D-310. pH 4,995. Escala logarítmica.</p>
+    <p class="cap">Laboratorio ETFA (entidad técnica acreditada), muestra del efluente neutralizado entregada a la SMA. pH 4,995. Escala logarítmica. Entre el 3 y el 20-12, el Mn disuelto de ese efluente varió de 588 a 1.371 mg/L.</p>
   </aside>
 </div>
 </section>
 
 <section class="band" id="balance" style="background:var(--panel)">
 <div class="wrap">
-  <h2>El manganeso medido en el río no muestra descargas mayores que las declaradas</h2>
-  <p>Con el caudal diario medido por la DGA en Los Almendros y el Mn de las muestras se puede deducir cuánta solución tuvo que entrar al San Francisco: <code>Q_descarga = Q_río × (C_río − 0,2) / C_efluente</code>. El Mn disuelto es casi conservativo a pH bajo y el tiempo de viaje es menor a un día. Entre el 3 y el 6 de diciembre lo deducido (245–528 L/s) queda por debajo de lo declarado (584–648 L/s): no hay señal de que la empresa haya subdeclarado esos días, aunque parte del Mn pudo precipitar en el camino.</p>
+  <h2>El río llevó menos manganeso que el que se obtiene de los caudales declarados</h2>
+  <p>Entre el 27-11 y el 7-12, la empresa declaró 256 mil m³. Con el Mn disuelto medido en su efluente (822–1.371 mg/L), eso equivale a 211–351 t. Por Los Almendros pasaron unas 182 t (160–203). La diferencia puede ser Mn que precipitó en el camino, un efluente menos concentrado o un caudal declarado mayor que el real: la empresa lo calcula por diferencia y no lo mide. En esos días no hay señal de subdeclaración. El caudal deducido sale de <code>Q_descarga = masa diaria de Mn / C_efluente</code>.</p>
   <div class="two">
     <div>
       <svg class="chart" id="chart" role="img" aria-label="Descarga declarada frente a descarga inferida desde el manganeso en el río"></svg>
-      <p class="cap">Línea negra: descarga declarada (Anglo/SMA). Puntos rojos: descarga deducida del Mn en el río, con el caudal diario DGA. Las barras cubren un efluente de 995 a 1.371 mg/L. El punto hueco del 19-12 usa una cifra no confirmada, que la conductividad de ese día respalda indirectamente.</p>
+      <p class="cap">Línea negra: descarga declarada en los balances entregados a la SMA. Puntos rojos: descarga deducida del Mn que pasó por Los Almendros, con un efluente de 1.000 mg/L. Las barras cubren de 822 a 1.371 mg/L y la incertidumbre del modelo.</p>
     </div>
     <aside class="side">
       <h3 style="margin-top:0">Caudal del Mapocho (DGA)</h3>
@@ -145,37 +145,39 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
       <p class="cap">Los Almendros (05722002-3), m³/s. Promedios de noviembre del Boletín DGA; medias diarias de la estación en tiempo real (datos provisorios). El deshielo alcanzó su máximo a comienzos de diciembre y el caudal bajó a menos de la mitad hacia el 22-12, así que cada litro descargado al final se diluyó menos.</p>
       <h3>Masa de manganeso</h3>
       <div class="bars" id="mass"></div>
-      <p class="cap">El primero multiplica el volumen declarado por la concentración del efluente. El segundo integra la conductividad horaria de la DGA, calibrada con las muestras de Mn del 3 al 6-12 (0,022–0,042 mg/L de Mn por µS/cm), y no cubre el 25-11 al 1-12, antes de que el sensor transmitiera. Los rangos se traslapan.</p>
+      <p class="cap">El primero multiplica el volumen declarado por el Mn disuelto del efluente. El segundo es lo que pasó por Los Almendros en el mismo periodo, según las muestras de la SMA y la conductividad de la DGA.</p>
     </aside>
   </div>
-  <div class="note"><b>10 al 14 de diciembre: la conductividad horaria separa descargas de removilización.</b> Una descarga de solución de proceso trae mucho sulfato y dispara la conductividad; el Mn que se desprende del lecho casi no la mueve.
-    <ul style="margin:8px 0 0;padding-left:20px"><li><b>11 y 14-12: descargas.</b> Tres pulsos químicos de 6 a 11 horas (ver la tabla de pulsos), que suman unas 5–10 t de Mn y 4–10 mil m³ de solución. Ninguno figura como descarga declarada; la SMA confirmó una no informada el 11-12.</li><li><b>10 y 13-12: Mn residual.</b> Conductividad de base y pH 7,3–7,5 todo el día, con 3–4 mg/L de Mn en las muestras. El 12 y el 13-12 hubo picos de turbiedad de hasta 2.967 NTU sin cambio químico: sedimento removido del lecho, que puede liberar el Mn depositado en los días anteriores.</li></ul></div>
+  <div class="note"><b>Dónde se tomó cada muestra cambia el resultado.</b> El punto que la empresa llama "Mapocho en Los Almendros" (RM-LA) está en la junta con el río Molina, unos 5 km aguas arriba, en línea recta, de la estación DGA del mismo nombre. En esa junta el agua trae bastante más Mn que en la estación.
+    <ul style="margin:8px 0 0;padding-left:20px"><li><b>10-12:</b> 3,17 mg/L en la junta y 1,34 en la estación DGA, menos de una hora después.</li><li><b>17-12:</b> 2,05 mg/L en la junta y 0,90 en la estación DGA.</li><li><b>4-12:</b> 27,6 mg/L en la junta y 15,4 en la estación DGA, unas dos horas después.</li></ul>
+    Por eso las muestras de la junta no se usan directamente como concentración de Los Almendros.</div>
   <div class="scroll">
-  <table class="stack" id="tbl"><thead><tr><th>Fecha</th><th>Punto</th><th>Mn (mg/L)</th><th>Declarado (L/s)</th><th>Deducido (L/s)</th><th>Fuente</th></tr></thead><tbody></tbody></table>
+  <table class="stack" id="tbl"><thead><tr><th>Fecha</th><th>Punto</th><th>Mn disuelto (mg/L)</th><th>Declarado, media del día (L/s)</th><th>Deducido (L/s)</th><th>Fuente</th></tr></thead><tbody></tbody></table>
   </div>
 </div>
 </section>
 
 <section class="band" id="estacion">
 <div class="wrap">
-  <h2>Hora a hora, la estación DGA de Los Almendros muestra seis pulsos; tres no figuran como descargas declaradas</h2>
+  <h2>La estación DGA muestra seis pulsos desde el 2-12; el de la madrugada del 11-12 no tiene descarga declarada</h2>
   <p>La DGA mide conductividad y pH cada 30 minutos desde el 2-12 a las 14:00 (datos provisorios). Sobre una base de ~260 µS/cm y pH 7,4, cada llegada de solución minera aparece como un salto de conductividad. Si la solución no fue neutralizada, el pH también cae.</p>
   <svg class="chart" id="ce" style="height:440px" role="img" aria-label="Conductividad y pH horarios del Mapocho en Los Almendros, 2 al 23 de diciembre de 2026"></svg>
   <p class="cap">Arriba, conductividad específica a 25 °C (µS/cm), máximo de cada hora; las franjas rojas son los pulsos detectados (más de 60 µS/cm sobre la base durante al menos dos horas). Al medio, pH mínimo de cada hora; la banda gris es el rango apto para riego (NCh 1333, pH 5,5–9). Abajo, turbiedad (NTU). Estación 05722002-3, valores instantáneos bajados el 23-12-2026; la hora es la que entrega la DGA.</p>
   <div class="scroll" style="margin-top:14px">
-  <table class="stack" id="pul"><thead><tr><th>Pulso en Los Almendros</th><th>Pico</th><th>pH mín.</th><th>Mn (t)</th><th>Solución (m³)</th><th>¿Declarado?</th></tr></thead><tbody></tbody></table>
+  <table class="stack" id="pul"><thead><tr><th>Pulso en Los Almendros</th><th>Pico</th><th>pH mín.</th><th>Mn (t)</th><th>Solución (m³)</th><th>¿Hay descarga en los balances?</th></tr></thead><tbody></tbody></table>
   </div>
   <div class="grid2" style="margin-top:16px">
-    <p><b>Tiempo de viaje.</b> El pulso del 9-12 en Los Almendros (06:00 a 17:00) corresponde a la descarga declarada de ~50 L/s entre las 23:00 del 8-12 y las 11:00 del 9-12. Eso da unas 6–7 horas entre la faena y la estación. Con ese desfase, la liberación del 19-12 empezó en la faena cerca de la medianoche del 18 al 19-12, y terminó hacia las 02:00–03:00 del 21-12, unas tres horas después del cese que informó la empresa (23:51 del 20-12).</p>
-    <p><b>Conversión a manganeso.</b> Usé las cuatro muestras del 3 al 6-12 (0,022–0,042 mg/L de Mn por µS/cm sobre la base) y el caudal horario. Como la DGA entrega el máximo de cada media hora, la masa puede quedar algo sobrestimada. La estación del San Francisco no transmitió conductividad ni pH, y su caudal no muestra el aumento esperable el 19-12: puede estar aguas arriba del punto de descarga.</p>
+    <p><b>Tiempo de viaje y término del 19 al 21-12.</b> La empresa informó que la descarga empezó a las 00:00 del 19-12 y la señal llegó a Los Almendros entre las 07:00 y las 08:00: unas 7 a 8 horas. Declaró el término a las 23:50 del 20-12, y la conductividad terminó de caer entre las 08:00 y las 10:00 del 21-12. Con la dispersión del pulso y un río algo más lento, eso es compatible con la hora informada.</p>
+    <p><b>Conversión a manganeso.</b> Usé 0,015–0,024 mg/L de Mn disuelto por µS/cm sobre la base hasta el 18-12, y 0,019–0,032 del 19 al 21-12. Los rangos salen de muestras con Mn y conductividad medidos en el mismo frasco: 36 en la junta con el Molina, 7 aguas arriba de San Enrique y 3 de la DGA en Los Almendros. La masa se integra con la media de cada hora, no con el máximo.</p>
   </div>
 </div>
 </section>
 
 <section class="band" id="pronostico" style="background:var(--panel)">
 <div class="wrap">
-  <h2>Pronóstico: sin nuevas descargas, el Mapocho seguiría sobre el límite de riego hasta mediados de enero, pero el Maipo, mucho más caudaloso, bajaría de ese límite el 25 o 26-12</h2>
-  <p>Simulé el transporte del manganeso disuelto por 181 km de cauce, desde Los Almendros, por el Mapocho, hasta el Maipo y su desembocadura en Llolleo–Santo Domingo. El pulso del 19 al 21-12 ya llegó al mar: alcanzó Talagante a las 03:00 del 20-12, El Monte a las 05:00, Cabimbao a las 16:00 y la costa cerca de la medianoche del 20 al 21-12. Al entrar al Maipo se diluyó unas siete veces: de ~12 mg/L en El Monte a menos de 2 mg/L. Lo que queda ahora es una cola más diluida, pero que dura: el manganeso que se desprende del lecho del río y de los cauces de la cordillera.</p>
+  <h2>Pronóstico: sin nuevas descargas, el Mapocho volvería a su nivel previo hacia mediados de enero; el Maipo ya estaría cerca del suyo</h2>
+  <p>Simulé el transporte del manganeso disuelto por 181 km de cauce, desde Los Almendros hasta la desembocadura del Maipo en Llolleo–Santo Domingo. El pulso del 19 al 21-12 llegó a Talagante a las 03:00 del 20-12, a El Monte a las 05:00, a Cabimbao a las 17:00 y a la costa cerca de la medianoche del 20 al 21-12. Al entrar al Maipo se diluyó unas seis veces: de ~10 mg/L en El Monte a ~1,6.</p>
+  <p><b>El límite de 0,2 mg/L no sirve para decir cuándo termina el episodio en el Mapocho alto.</b> Antes del derrame, en 2026, la mediana del Mn disuelto en la junta con el Molina ya era 0,6 mg/L, lo que equivale a unos 0,2–0,35 en Los Almendros. Por eso la tabla muestra cuándo cada punto vuelve a menos de 0,1 mg/L sobre su nivel previo.</p>
   <div class="ctl" role="group" aria-label="Día del mapa" style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:16px 0 8px">
     <label for="pday" style="font-weight:600">Día</label>
     <input type="range" id="pday" min="0" max="0" step="1" style="flex:1;min-width:200px">
@@ -185,7 +187,7 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     <svg id="pmap" viewBox="0 0 1182 547" style="width:100%;display:block;background:#222" role="img" aria-label="Mapa del cauce Mapocho–Maipo coloreado según la concentración de manganeso pronosticada para el día elegido"></svg>
   </div>
   <div id="pleg" class="cap" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:6px"></div>
-  <p class="cap">Mediana de las simulaciones aceptadas a las 12:00 de cada día: manganeso disuelto en mg/L. El límite de riego (NCh 1333) es 0,2 mg/L. Imagen de fondo: mosaico Sentinel-2 de octubre a diciembre de 2026 (ESA Copernicus). Cauce: OpenStreetMap. Las ubicaciones de los puntos son aproximadas.</p>
+  <p class="cap">Mediana de las 800 simulaciones a las 12:00 de cada día: manganeso disuelto en mg/L. El límite de riego (NCh 1333) es 0,2 mg/L, y en el Mapocho alto el nivel previo ya lo rondaba. Imagen de fondo: mosaico Sentinel-2 de octubre a diciembre de 2026 (ESA Copernicus). Cauce: OpenStreetMap. Las ubicaciones de los puntos son aproximadas.</p>
 
   <h3 style="margin-top:26px">Concentración diaria en cuatro puntos</h3>
   <div role="group" aria-label="Punto" id="pbtn" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"></div>
@@ -193,9 +195,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <p class="cap">Línea: mediana de la media diaria. Banda: 10 % a 90 % de las simulaciones. La línea punteada roja es 0,2 mg/L. Hasta el 23-12 es una reconstrucción con datos observados; desde el 24-12, pronóstico.</p>
 
   <div class="scroll" style="margin-top:18px">
-  <table class="stack" id="ptab"><thead><tr><th>Punto (km desde Los Almendros)</th><th>Pulso del 19-12: llegada → pico</th><th>Hoy 24-12 (mg/L)</th><th>31-12 (mg/L)</th><th>Bajo 0,2 mg/L desde</th></tr></thead><tbody></tbody></table>
+  <table class="stack" id="ptab"><thead><tr><th>Punto (km desde Los Almendros)</th><th>Pulso del 19-12: llegada → pico</th><th>24-12 (mg/L)</th><th>31-12 (mg/L)</th><th>Nivel previo estimado (mg/L)</th><th>Vuelve a su nivel previo (+0,1) desde</th></tr></thead><tbody></tbody></table>
   </div>
-  <p class="cap">Entre corchetes, el rango del 10 % al 90 %. "Después del 21-01" significa que la simulación terminó con el punto todavía sobre 0,2 mg/L. Con los caudales actuales, una descarga nueva que pase por Los Almendros llegaría a Santiago centro en unas 5 horas, a Talagante en 22 y al mar en 43. Desde la faena hay que sumar otras 6–7 horas.</p>
+  <p class="cap">Entre corchetes, el rango del 10 % al 90 %. "Después del 21-01" significa que la simulación terminó antes de que el punto volviera a su nivel previo. El nivel previo de Los Almendros sale de muestras de la SMA; el de los demás afluentes es supuesto (0,03–0,08 mg/L), así que aguas abajo es menos seguro.</p>
 
   <div class="grid2" style="margin-top:18px">
     <div>
@@ -204,15 +206,15 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
     </div>
     <div>
       <h3 style="margin-top:0">Qué tan confiable es</h3>
-      <p>La fecha en que el río vuelve a 0,2 mg/L depende sobre todo de una sola cosa: qué tan rápido se agota el manganeso que todavía entra en Los Almendros. Es el factor que más pesa en el resultado (correlación de rango de 0,65 con la fecha), y no hay datos para fijarlo: supuse que la mitad se agota en un plazo de 3 a 14 días. Las muestras del 10 y 13-12 (3–4 mg/L sin descargas nuevas) indican que esa cola no es breve. <b>Medir Mn en Los Almendros cada dos o tres días acotaría el pronóstico más que cualquier otro dato.</b></p>
-      <p>De 800 simulaciones conservé las 567 compatibles con las muestras del 4-12 en Lo Barnechea (18,8 mg/L) y Quinta Normal (14,4 mg/L). En todas, el pulso del 19-12 llega a El Monte el 20-12, lo que calza con la denuncia de peces muertos en La Patera publicada el 23-12. Los aportes de plantas de tratamiento y la extracción de los canales siguen siendo supuestos.</p>
-      <p><b>Contraste con la DGA aguas abajo (15 al 24-12).</b> En Rinconada de Maipú el Mapocho midió 19–36 m³/s (media 26,6); el modelo da ~26, así que la dilución en el Mapocho está bien. En Cabimbao el Maipo midió 156–236 m³/s (media 200), bastante más que los 55–120 que había supuesto. Con ese caudal real corregí el aporte del Maipo (140–190 m³/s en la confluencia): el Mapocho no cambia, pero en el Maipo las concentraciones quedan en la mitad y el pico en Cabimbao baja de ~3,8 a ~1,8 mg/L. Cabimbao no transmitió conductividad, pH ni oxígeno en esos días, por lo que no se puede ver el paso del pulso en la calidad del agua.</p>
+      <p>La fecha de retorno depende sobre todo de qué tan rápido se agota el Mn que todavía entra en Los Almendros (correlación de rango de 0,57). Supuse que esa cola se reduce a un tercio en 4 a 20 días. <b>Medir Mn en Los Almendros cada dos o tres días acotaría el pronóstico más que cualquier otro dato.</b></p>
+      <p><b>Contraste con mediciones.</b> En Hualtatas (17-12), que no se usó para construir la entrada, la DGA midió 0,68 mg/L y el modelo da 0,78 (0,65–0,90). En el canal Las Mercedes (7-12, 11:54), la DGA midió 5,74 y el modelo da 2,3 (1,5–4,2) en el río a esa hora. Unas 8 horas antes daba 4,8 (3,7–6,0), así que el agua podría viajar más lento que en el modelo o demorarse en el canal. Es el punto más débil del modelo.</p>
+      <p><b>Contraste con la DGA aguas abajo (15 al 24-12).</b> En Rinconada de Maipú el Mapocho midió 19–36 m³/s (media 26,6); el modelo da ~26, así que la dilución en el Mapocho está bien. En Cabimbao el Maipo midió 156–236 m³/s (media 200), y con ese dato se fijó su aporte en la confluencia (140–190 m³/s). Cabimbao no transmitió conductividad, pH ni oxígeno en esos días, por lo que no se puede ver el paso del pulso en la calidad del agua.</p>
     </div>
   </div>
   <figure style="margin:28px 0 0">
     <h3 style="margin:0 0 10px">Salida del modelo: borde, espacio-tiempo y perfiles</h3>
     <a href="img/fig_modelo.png"><img src="img/fig_modelo.png" width="1200" height="1350" loading="lazy" style="width:100%;max-width:760px;height:auto;display:block;border:1px solid var(--rule)" alt="Figura de tres paneles: (a) manganeso en Los Almendros reconstruido desde la conductividad y pronóstico; (b) diagrama espacio-tiempo del manganeso disuelto en 181 km de cauce con el contorno de 0,2 mg/L; (c) perfiles longitudinales del 20-12 al 10-01."></a>
-    <figcaption class="cap">(a) Condición de borde en Los Almendros: Mn = k·(CE − CE_base) con la conductividad horaria DGA, y decaimiento supuesto desde el 24-12. (b) Mediana horaria del Mn disuelto por kilómetro (interpolada entre 20 puntos de salida); el contorno azul es 0,2 mg/L. (c) Perfiles a las 12:00. Advección–dispersión 1D en volúmenes finitos (Δx = 500 m, Δt = 120 s), intercambio con el lecho en dos compartimentos, 567 de 800 simulaciones aceptadas (GLUE). Script: <code>scripts/fig_modelo.py</code>.</figcaption>
+    <figcaption class="cap">(a) Condición de entrada en Los Almendros: muestras de la SMA hasta el 2-12, conductividad horaria de la DGA hasta el 23-12 y decaimiento supuesto desde el 24-12. (b) Mediana horaria del Mn disuelto por kilómetro (interpolada entre 20 puntos de salida); el contorno azul es 0,2 mg/L. (c) Perfiles a las 12:00. Advección–dispersión 1D en volúmenes finitos (Δx = 500 m, Δt = 120 s), intercambio con el lecho en dos compartimentos, 800 simulaciones, sin filtro. Script: <code>scripts/fig_modelo.py</code>.</figcaption>
   </figure>
 </div>
 </section>
@@ -278,25 +280,24 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <div>
     <h2>Qué tan firmes son estas cifras</h2>
     <h3>Firmes</h3>
-    <p>Caudales y fechas que constan en las resoluciones de la SMA (D-310, MP-016, MP-018), el rebalse de 6.500–8.500 m³ del 25-11, la composición del efluente del 03-12 y el caudal mensual DGA de noviembre.</p>
+    <p>Las muestras de laboratorio entregadas a la SMA y las de la DGA, y la serie de caudal, conductividad y pH de Los Almendros. Esta última es provisoria y la DGA la puede corregir.</p>
+    <h3>Declaradas, no medidas</h3>
+    <p>Los caudales de descarga. La empresa los calcula por balance y varios rebalses son "criterio" suyo, sin medición directa. Para el 19-12, la SMA consignó 340 L/s en su resolución y el balance posterior de la empresa subió la cifra a 608 L/s.</p>
     <h3>Estimadas</h3>
-    <p>La concentración del efluente fuera del 03-12, la relación entre Mn y conductividad (solo cuatro muestras para calibrarla) y la masa total de Mn. Los datos en tiempo real de la DGA son provisorios. El rebalse del 25-11 se midió sin caudalímetro, y el caudalímetro de descarga estuvo fuera de servicio entre el 28-11 y el 04-12: 409 L/s se corrigieron después a 648.</p>
-    <h3>No confirmadas</h3>
-    <p>Los 27,52 mg/L de Mn del 19-12 los dijo el gobernador regional y no aparecen en ningún documento oficial. Los 5.600 m³ iniciales los reemplazó la propia empresa por 6.500–8.500.</p>
+    <p>La masa de Mn, el nivel previo aguas abajo de Los Almendros, el pronóstico y el Mn en partículas. Este último pesó mucho el 20-12: cerca de San Enrique había 44,4 mg/L de Mn total y solo 17,5 disuelto.</p>
   </div>
   <aside class="side">
     <h3 style="margin-top:0">No es público aún</h3>
     <ul style="padding-left:18px;margin:0">
       <li>IFA DFZ-2026-3207 completo, con los informes de la empresa.</li>
       <li>Registros de caudal cada 5 minutos (PI) de la planta.</li>
-      <li>Volumen total vertido entre el 27-11 y el 20-12.</li>
-      <li>Resultados de laboratorio de la DGA y la Seremi de Salud.</li>
+      <li>Resultados de laboratorio de la Seremi de Salud.</li>
       <li>Conductividad y pH antes del 2-12 a las 14:00, y del San Francisco en todo el periodo: los sensores no transmitieron.</li>
       <li>Series de la SISS y Aguas Andinas.</li>
       <li>Declaraciones de Los Bronces en el RETC / DS90: no aparecen en la búsqueda y hay que consultarlas en retc.mma.gob.cl.</li>
     </ul>
-    <h3>Fuentes que no coinciden</h3>
-    <p class="cap" style="font-size:14.5px">El 03-12 la empresa informó 187 L/s de media en 24 h hasta las 14:00, pero otras fuentes dan 596 L/s para ese día. El cese de la descarga continua figura el 7-12 o el 8-12 según la fuente. Las razones "sobre la norma" de la prensa comparan con límites distintos: riego 0,2 mg/L, tratable 1,2 mg/L, potable 0,1 mg/L.</p>
+    <h3>Qué cambió respecto de la versión 1</h3>
+    <p class="cap" style="font-size:14.5px">La masa pasó de 240–420 t a 240–300 t de Mn disuelto, porque la versión 1 usaba cuatro muestras de la junta con el Molina como si fueran de Los Almendros. Los pulsos del 11-12 en la tarde y del 14-12 sí tienen descargas informadas. Se retira la conclusión de que la descarga del 19-12 terminó tres horas después de lo informado. El volumen del 19 al 20-12 sube de 25–40 mil a 78 mil m³.</p>
   </aside>
 </div>
 </section>
@@ -304,8 +305,9 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <footer class="band" id="fuentes" style="border-top:1px solid var(--rule)">
 <div class="wrap">
   <h2>Fuentes y método</h2>
+  <p><b>Datos usados en los cálculos:</b> <a href="https://snifa.sma.gob.cl/MedidaProvisional/Ficha/536">SMA, medida provisional MP-016-2026</a> (balances y muestras del titular, reportes del 03 al 23-12) · <a href="https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/">DGA, Laboratorio Ambiental</a>, informes 391, 397, 405, 407, 411-A, 423 y 424 de 2026 · DGA, estaciones 05722002-3, 05722001-5, 05737029-7 y 05748001-7.</p>
   <p><b>Autoridad:</b> <a href="https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797">SNIFA, expediente D-310-2026</a> · <a href="https://snifa.sma.gob.cl/General/Descargar/2060100101657">Res. Ex. N°1 (formulación de cargos)</a> · <a href="https://snifa.sma.gob.cl/General/Descargar/2061200101770">MP-018-2026</a> · <a href="https://dga.mop.gob.cl/uploads/sites/13/2026/02/Boletin_noviembre_2026.pdf">Boletín DGA de noviembre 2026</a> · <a href="https://explorador.cr2.cl/">CR2, series DGA históricas</a>.</p>
-  <p><b>Prensa:</b> <a href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml">BioBio, 08-12</a> · <a href="https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina">Interferencia</a> · <a href="https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/">CIPER, 16-12</a> · <a href="https://www.elmostrador.cl/noticias/pais/2026/12/19/nuevo-derrame-al-mapocho-sma-da-giro-y-pide-paralizar-los-bronces-de-anglo-american/">El Mostrador, 19-12</a> · <a href="https://www.reporteminero.cl/noticia/noticias/2026/12/los-bronces-detiene-descargas-estero-san-francisco-anglo-american">Reporte Minero, 21-12</a> · <a href="https://www.cnnchile.com/pais/emergencia-rio-mapocho-aguas-andinas-mantendra-detenidas-seis-plantas-hasta-validar-calidad-del-agua/">CNN Chile</a> · <a href="https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026">Wikipedia</a>.</p>
+  <p><b>Prensa (solo contexto, no entra en los cálculos):</b> <a href="https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/08/manganeso-12-veces-sobre-lo-tratable-y-acido-al-rio-como-los-bronces-termino-contaminando-el-mapocho.shtml">BioBio, 08-12</a> · <a href="https://interferencia.cl/articulos/el-dano-ambiental-que-dejo-los-bronces-en-el-mapocho-de-un-derrame-acido-una-mina">Interferencia</a> · <a href="https://www.ciperchile.cl/2026/12/16/informe-del-sma-advierte-que-descargas-de-aguas-realizadas-por-anglo-american-no-cumplen-exigencias-de-su-permiso-ambiental/">CIPER, 16-12</a> · <a href="https://www.elmostrador.cl/noticias/pais/2026/12/19/nuevo-derrame-al-mapocho-sma-da-giro-y-pide-paralizar-los-bronces-de-anglo-american/">El Mostrador, 19-12</a> · <a href="https://www.reporteminero.cl/noticia/noticias/2026/12/los-bronces-detiene-descargas-estero-san-francisco-anglo-american">Reporte Minero, 21-12</a> · <a href="https://www.cnnchile.com/pais/emergencia-rio-mapocho-aguas-andinas-mantendra-detenidas-seis-plantas-hasta-validar-calidad-del-agua/">CNN Chile</a> · <a href="https://es.wikipedia.org/wiki/Contaminaci%C3%B3n_del_r%C3%ADo_Mapocho_de_2026">Wikipedia</a>.</p>
   <p><b>Satélite:</b> Sentinel-2 L2A (Copernicus, vía Earth Search de Element 84), 22 fechas entre el 18-10 y el 18-12-2026. Nieve: NDSI > 0,4 y NIR > 0,11 sobre píxeles despejados (SCL). Lagunas: NDWI > 0,05 y SWIR < 0,08. Cauce: mediana de bandas en un buffer de 12 m sobre los ejes de OpenStreetMap, en tramos de 1 km.</p>
   <p><b>Repositorio abierto:</b> todos los datos, scripts, la memoria de cálculo y este informe están en <a href="https://github.com/gaolivaresm/mapocho-2026">github.com/gaolivaresm/mapocho-2026</a>, para que cualquiera pueda revisar, reproducir o corregir el cálculo. Método completo: <a href="https://github.com/gaolivaresm/mapocho-2026/blob/main/docs/metodo.md">docs/metodo.md</a>. Resumen ejecutivo: <a href="resumen_ejecutivo_mapocho_2026.pdf">PDF</a>. Correcciones y datos nuevos: <a href="https://github.com/gaolivaresm/mapocho-2026/issues">issues</a>. Esta página: <a href="https://gaolivaresm.github.io/mapocho-2026/">gaolivaresm.github.io/mapocho-2026</a>.</p>
   <p><b>Comunicación a las autoridades:</b> el 24-12-2026, antes de difundirlo, este trabajo se entregó como aporte técnico a la Superintendencia del Medio Ambiente (Oficina de Partes, ref. expediente D-310-2026) y a la Dirección General de Aguas, Región Metropolitana (Oficina de Partes Virtual MOP, ingreso N.° 603600). Las respuestas o datos nuevos que lleguen se incorporarán en una versión fechada.</p>
@@ -321,18 +323,19 @@ const nf = (v, d = 0) => v.toLocaleString("es-CL", {minimumFractionDigits: d, ma
 
 // cronología
 const steps = [
- ["25-11", "Corte eléctrico detiene el bombeo de recirculación; entre las 03:40 y las 06:30 se rebalsan 6.500–8.500 m³ de solución ácida (pH 2–3) hacia la quebrada La Disputada y el San Francisco.", "Anglo, informe de contingencia (citado en D-310)", 1],
- ["27-11", "Desde las 22:00, descarga de solución neutralizada al San Francisco.", "Anglo / SMA"],
+ ["25-11", "Corte eléctrico detiene el bombeo de recirculación; se rebalsan 6.500–8.500 m³ de solución ácida (pH 2–3) hacia el San Francisco. La señal llega a la junta con el Molina antes de las 12:27: 1.976 µS/cm y pH 4,3.", "Anglo (citado en D-310); muestras SMA", 1],
+ ["26–27-11", "La conductividad del San Francisco vuelve a subir bajo la faena: 1.490 µS/cm el 26-11 a las 11:11, 2.050 a las 16:59 y 2.910 el 27-11 a las 13:41. Los balances de la empresa registran 0 L/s hasta las 14:00 del 27-11.", "Muestras SMA, punto SF-VTO; balances del titular", 1],
+ ["27-11", "Los balances registran descarga al San Francisco desde las 14:00; la formulación de cargos la sitúa desde las 22:00.", "Anglo / SMA"],
  ["01-12", "La SMA mide ~150 L/s. Mn 7,0 mg/L en la bocatoma de San Enrique; Aguas Cordillera detiene 6 de sus 8 plantas.", "SMA, inspección"],
- ["02-12", "Medidas urgentes MP-016 (RE 3291). Desde la tarde la descarga sube a ~500 L/s.", "SMA; Anglo"],
- ["03–06-12", "596 a 648 L/s, el periodo de mayor descarga. El caudalímetro estuvo fuera de servicio entre el 28-11 y el 04-12.", "Anglo; SMA (D-310 ¶118)", 1],
- ["07–09-12", "RE 3347. La descarga baja a ~50 L/s y se detiene el 09-12 cerca de las 11:00.", "Anglo, 7.º informe complementario"],
- ["11-12", "La SMA detecta una descarga no informada. En Los Almendros pasan dos pulsos: de 01:00 a 11:00 (máx. 637 µS/cm) y de 16:00 a 21:00, ácido (720 µS/cm, pH 4,67 a las 20:00).", "SMA (citado por prensa); DGA", 1],
- ["14-12", "Pulso de 07:00 a 17:00 en Los Almendros, máx. 847 µS/cm a las 08:00 y pH neutro: solución neutralizada. No figura como descarga declarada.", "DGA, estación 05722002-3"],
+ ["02-12", "Medidas urgentes MP-016 (RE 3291).", "SMA"],
+ ["03–06-12", "Entre las 14:00 del 03 y las 14:00 del 06-12, medias diarias de 596, 648 y 584 L/s: el periodo de mayor descarga. El 04-12 la DGA mide 15,4 mg/L de Mn disuelto en Los Almendros.", "Balances del titular; DGA, informe 405/26", 1],
+ ["07–09-12", "RE 3347. La descarga se detiene y vuelve a ~50 L/s entre el 08-12 a las 23:00 y el 09-12 a las 11:00.", "Balances del titular"],
+ ["11-12", "Pasan dos pulsos por Los Almendros. El de 01:00 a 11:00 no tiene descarga en los balances. El de 16:00 a 21:00 (pH 4,67) coincide con un rebalse informado de 11:00 a 15:30.", "DGA; balances del titular", 1],
+ ["14-12", "Pulso de 07:00 a 17:00 en Los Almendros, máx. 847 µS/cm. La empresa informó 130 m³/h entre las 00:15 y la 01:00, y 50 L/s entre las 09:00 y las 18:00.", "DGA; balances del titular"],
  ["17-12", "Formulación de cargos D-310-2026: un cargo gravísimo, uno grave y uno leve.", "SMA"],
- ["19-12", "Nueva liberación de PLS desde el muro Cut Off, 340 L/s (1.230 m³/h). Llega a Los Almendros a las 08:00: la conductividad salta de 368 a 1.577 µS/cm y el pH cae de 7,3 a 4,4 en una hora. El Tribunal autoriza paralizar 10 días.", "SMA, MP-018; DGA", 1],
- ["20-12", "La descarga baja a ~56 L/s. La DGA ordena cerrar las bocatomas del San Francisco y de los canales que reciben sus aguas. A las 23:51 la empresa informa el fin de las descargas.", "SMA; DGA; Anglo"],
- ["21-12", "La solución deja de pasar por Los Almendros cerca de las 09:00; el pH supera 7 desde las 20:00.", "DGA, estación 05722002-3"],
+ ["19-12", "Falla la planta de neutralización y rebalsan los diques desde las 00:00: 608 L/s estimados por la empresa hasta las 14:00. En Los Almendros, el pH cae de 7,3 a 4,4 en una hora. El Tribunal autoriza paralizar 10 días.", "Balances del titular; DGA; SMA, MP-018", 1],
+ ["20-12", "La descarga baja a 451 L/s y, desde las 14:00, a 175. La DGA ordena cerrar bocatomas. A las 23:50 la empresa informa el fin de la descarga.", "Balances del titular; DGA"],
+ ["21-12", "La conductividad en Los Almendros termina de caer entre las 08:00 y las 10:00; el pH supera 7 desde las 20:00.", "DGA, estación 05722002-3"],
 ];
 $("steps").innerHTML = steps.map(s => `<li${s[3] ? ' class="k"' : ""}><time>${s[0]}</time>${esc(s[1])} <span class="who">${esc(s[2])}</span></li>`).join("");
 
@@ -342,8 +345,8 @@ const bars = (id, rows, max, fmt) => $(id).innerHTML = rows.map(r =>
 const eff = [["Mn", 1371, "r"], ["Cu", 602, "r"], ["Cd", 1.27, "r"], ["Mn límite riego", 0.2, "g"]];
 $("eff").innerHTML = eff.map(r => `<div class="bar"><span>${r[0]}</span><i class="${r[2]}" style="width:${(Math.log10(r[1]) + 1) / (Math.log10(1371) + 1) * 100}%"></i><em>${nf(r[1], r[1] < 2 ? 2 : 0)}</em></div>`).join("");
 bars("qbars", [["Nov 1991–2020", 8.9, "g"], ["Nov 2025", 4.2, "g"], ["Nov 2026", 21.2], ["01-12", 21.4], ["05-12", 17.2], ["14-12", 10.3, "r"], ["22-12", 8.2, "r"]], 24, v => nf(v, 1));
-bars("mass", [["Volumen × efluente", 419, "r"], ["Conductividad DGA 2–21 dic", 266]], 490, v => "~" + nf(v) + " t");
-$("mass").insertAdjacentHTML("beforeend", `<p class="cap" style="margin:2px 0 0">Rangos: 353–487 t y 165–320 t. Sumando el periodo sin sensor (25-11 al 2-12, estimado con el caudal declarado), el total queda en 240–420 t.</p>`);
+bars("mass", [["Declarado × efluente", 281, "r"], ["Pasó por el río", 182]], 351, v => "~" + nf(v) + " t");
+$("mass").insertAdjacentHTML("beforeend", `<p class="cap" style="margin:2px 0 0">Del 27-11 al 7-12. Rangos: 211–351 t y 160–203 t. Del 25-11 al 21-12, el total que pasó por el río es 271 t (244–298).</p>`);
 bars("snow", [["29-10", 73.6], ["08-11", 66.0], ["13-11", 61.1], ["28-11", 49.9, "r"], ["03-12 (55 % visible)", 48.0, "r"]], 80, v => nf(v) + " %");
 $("ponds").innerHTML = [["29-10", 6.7, 4.2], ["08-11", 6.3, 5.6], ["13-11", 7.5, 6.2], ["28-11", 12.5, 10.2], ["03-12 (nubes)", 15.3, null]].map(r =>
   `<div class="bar"><span>${r[0]}</span><span style="display:grid;gap:3px"><i style="width:${r[1] / 16 * 100}%"></i>${r[2] != null ? `<i class="r" style="width:${r[2] / 16 * 100}%"></i>` : ""}</span><em>${nf(r[1], 1)}${r[2] != null ? "<br>" + nf(r[2], 1) : ""}</em></div>`).join("") +
@@ -362,21 +365,22 @@ for (const [c, r] of [["c1", "r1"], ["c2", "r2"]]) {
 
 // tabla de balance
 const bal = [
- ["01-12", "Bocatoma San Enrique", 7.01, 150, 124, 106, 147, "SMA (D-310)"],
- ["03-12", "Los Almendros", 15.13, 596, 245, 211, 291, "Anglo/CEA vía BioBio"],
- ["04-12", "Los Almendros", 27.62, 648, 422, 363, 500, "Interferencia"],
- ["05-12", "Los Almendros", 36.35, 648, 528, 455, 626, "Interferencia"],
- ["06-12", "Los Almendros", 29.88, 584, 434, 374, 515, "BioBio/T13"],
- ["10-12", "Los Almendros", 3.17, 0, 35, 30, 41, "T13"],
- ["13-12", "Los Almendros", 4.07, 0, 37, 32, 44, "Wikipedia"],
- ["14-12", "Los Almendros", 10.86, 0, 93, 80, 110, "Wikipedia"],
- ["19-12", "Mapocho (sin punto)", 27.52, 342, 230, 198, 273, "Gobernador RM, no confirmado"],
+ ["27-11", "Junta con el Molina, 18:15", 9.84, 10, 101, 63, 139, "SMA"],
+ ["01-12", "Junta con el Molina, 11:36", 25.96, 248, 282, 178, 387, "SMA"],
+ ["03-12", "Junta con el Molina, 11:22", 15.13, 473, 267, 157, 380, "SMA"],
+ ["04-12", "Los Almendros, 12:58", 15.4, 617, 315, 185, 450, "DGA 405/26"],
+ ["05-12", "Junta con el Molina, 10:53", 36.35, 621, 319, 187, 455, "SMA"],
+ ["06-12", "Junta con el Molina, 10:46", 29.88, 357, 243, 143, 347, "SMA"],
+ ["10-12", "Los Almendros, 11:35", 1.34, 0, null, null, null, "DGA 411-A/26"],
+ ["17-12", "Los Almendros, 11:05", 0.90, 12, null, null, null, "DGA 423/26"],
+ ["19-12", "Aguas arriba de San Enrique, 11:39", 48.24, 566, 249, 144, 359, "SMA"],
+ ["20-12", "Aguas arriba de San Enrique, 11:24", 17.45, 336, 259, 150, 373, "SMA"],
 ];
 document.querySelector("#tbl tbody").innerHTML = bal.map(b =>
-  `<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td class="n">${nf(b[2], 2)}</td><td class="n">${nf(b[3])}</td><td class="n">${nf(b[4])} <small>(${nf(b[5])}–${nf(b[6])})</small></td><td>${esc(b[7])}</td></tr>`).join("");
+  `<tr><td>${b[0]}</td><td>${esc(b[1])}</td><td class="n">${nf(b[2], 2)}</td><td class="n">${nf(b[3])}</td><td class="n">${b[4] == null ? "sin pulso" : `${nf(b[4])} <small>(${nf(b[5])}–${nf(b[6])})</small>`}</td><td>${esc(b[7])}</td></tr>`).join("");
 
 // gráfico declarado vs deducido
-const decl = [["2026-11-25", 0], ["2026-11-27T22:00", 150], ["2026-12-02T17:00", 500], ["2026-12-03", 596], ["2026-12-04", 648], ["2026-12-06", 584], ["2026-12-07", 300], ["2026-12-08", 50], ["2026-12-09T11:00", 0], ["2026-12-19", 342], ["2026-12-20", 56], ["2026-12-20T23:51", 0], ["2026-12-22", 0]];
+const decl = [["2026-11-25", 0], ["2026-11-27T14:00", 24], ["2026-11-28T14:00", 87], ["2026-11-30T14:00", 190], ["2026-12-01T14:00", 329], ["2026-12-02T14:00", 384], ["2026-12-03T14:00", 596], ["2026-12-04T14:00", 648], ["2026-12-05T14:00", 584], ["2026-12-06T14:00", 39], ["2026-12-07T14:00", 0], ["2026-12-08T23:00", 50], ["2026-12-09T11:00", 0], ["2026-12-11T11:00", 28], ["2026-12-11T15:30", 0], ["2026-12-13T08:15", 20], ["2026-12-13T11:15", 0], ["2026-12-14T00:15", 36], ["2026-12-14T01:00", 0], ["2026-12-14T09:00", 50], ["2026-12-14T18:00", 0], ["2026-12-17T08:00", 20], ["2026-12-17T17:00", 10], ["2026-12-18T03:00", 0], ["2026-12-19T00:00", 608], ["2026-12-19T14:00", 594], ["2026-12-19T18:00", 451], ["2026-12-20T14:00", 175], ["2026-12-20T23:50", 0], ["2026-12-22", 0]];
 const T = s => new Date(s.length > 10 ? s : s + "T12:00").getTime();
 const svg = $("chart");
 const draw = () => {
@@ -384,7 +388,7 @@ const draw = () => {
   const t0 = T("2026-11-25T00:00"), t1 = T("2026-12-22T00:00"), ymax = 900;
   const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => Tp + (1 - v / ymax) * (H - Tp - B);
   const css = getComputedStyle(document.body);
-  let g = `<rect x="${X(T("2026-12-10T00:00"))}" y="${Tp}" width="${X(T("2026-12-15T00:00")) - X(T("2026-12-10T00:00"))}" height="${H - Tp - B}" fill="var(--red)" opacity=".08"/>`;
+  let g = "";
   for (let v = 0; v <= ymax; v += 200) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
   g += `<text x="${L}" y="${Tp - 2}" style="font-size:12px">L/s</text>`;
   const ticks = W < 500 ? ["2026-11-27", "2026-12-04", "2026-12-11", "2026-12-18"] : ["2026-11-25", "2026-11-29", "2026-12-03", "2026-12-07", "2026-12-11", "2026-12-15", "2026-12-19"];
@@ -392,11 +396,10 @@ const draw = () => {
   let p = "";
   decl.forEach((d, i) => { const x = X(T(d[0].length > 10 ? d[0] : d[0] + "T00:00")), y = Y(d[1]); p += i ? `H${x}V${y}` : `M${x},${y}`; });
   g += `<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
-  bal.forEach(b => {
+  bal.filter(b => b[4] != null).forEach(b => {
     const [dd, mm] = b[0].split("-"), x = X(T(`2026-${mm}-${dd}`)), open = b[7].includes("no confirmado");
     g += `<line x1="${x}" x2="${x}" y1="${Y(b[5])}" y2="${Y(b[6])}" stroke="var(--red)" stroke-width="2"/><line x1="${x - 4}" x2="${x + 4}" y1="${Y(b[5])}" y2="${Y(b[5])}" stroke="var(--red)"/><line x1="${x - 4}" x2="${x + 4}" y1="${Y(b[6])}" y2="${Y(b[6])}" stroke="var(--red)"/><circle cx="${x}" cy="${Y(b[4])}" r="5" fill="${open ? "var(--bg)" : "var(--red)"}" stroke="var(--red)" stroke-width="2"/>`;
   });
-  g += `<text x="${X(T("2026-12-12T12:00"))}" y="${Y(820)}" text-anchor="middle" style="fill:var(--red)">sin descargas declaradas</text>`;
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = g;
 };
@@ -409,12 +412,12 @@ const PH = "6.18,6.34,6.33,5.19,5.14,5.53,5.92,5.88,5.88,5.61,5.73,5.26,5.29,5.8
 const TU = "719,830,844,863,1019,1322,1584,1933,2265,2474,2298,2135,1981,1793,1670,1590,1370,1319,1162,1117,1173,1156,993,1012,1024,950,918,961,1071,1161,1237,1336,1413,1500,1548,1474,1375,1297,1223,1165,1085,1052,1018,1009,988,907,837,803,775,757,759,713,718,813,866,933,946,927,929,928,878,805,782,741,702,718,654,620,595,575,548,523,512,497,501,557,675,795,886,908,951,926,936,926,898,897,927,794,745,699,709,631,594,531,439,403,376,413,446,451,428,469,504,565,570,584,530,503,459,431,418,362,348,306,301,276,279,281,271,255,249,250,243,258,269,324,359,480,470,420,409,369,329,326,281,260,241,216,206,194,193,197,192,176,158,151,163,193,215,244,262,276,281,277,256,229,217,207,208,182,175,180,173,169,154,157,196,172,168,147,139,131,132,158,202,238,226,193,178,150,142,134,128,121,113,118,119,104,98,92,99,90,92,88,86,85,85,87,85,79,80,80,85,81,84,86,82,79,80,95,82,90,74,80,71,67,66,84,114,131,209,205,189,138,188,201,744,2843,2967,2269,1909,1742,1015,813,624,472,404,379,324,303,,263,303,533,703,827,1192,1694,867,552,464,455,362,295,285,282,300,264,229,218,205,203,190,1009,434,207,195,283,413,398,280,234,183,149,136,124,119,118,116,94,103,140,212,147,111,98,91,89,93,83,78,77,78,87,106,136,176,191,177,170,137,126,115,125,108,87,79,72,69,66,68,63,79,59,58,60,62,82,122,217,299,295,255,218,182,161,141,128,110,103,95,92,85,77,74,75,77,67,65,66,82,129,212,264,280,267,263,242,221,193,169,152,137,125,115,110,111,137,117,99,104,86,93,97,82,95,71,69,67,63,65,75,71,94,64,58,56,52,52,51,48,47,46,47,46,44,42,41,40,43,44,48,53,68,67,62,59,55,50,51,49,80,442,207,121,106,102,74,65,106,119,81,74,65,64,62,64,68,66,61,81,63,62,63,61,63,68,72,99,109,89,106,99,77,61,59,60,60,57,56,63,72,72,66,63,70,63,58,60,55,55,52,45,42,39,37,35,35,37,37,34,34,36,32,32,33,32,32,32,36,29,31,30,29,28,30,32,31,31,33,30,30,29,29,33,29,29,30,59,87,98,98,88,89,75,66,57,46,39,37,34,37,33,29,29,30,26,28,27,27,27,26".split(",").map(v => v === "" ? null : +v);
 const h0 = Date.UTC(2026, 11, 2, 14);
 const pulsos = [
- ["02-12 14:00 → 07-12 21:00", "1.401 µS/cm, 06-12 10:00", 4.43, "119–230", "87–231 mil", "Sí (27-11 a 08-12)", 0, 127],
- ["09-12 06:00 → 17:00", "507 µS/cm, 12:00", 7.26, "1,9–3,7", "1,4–3,8 mil", "Sí (~50 L/s, 08–09-12)", 160, 171],
- ["11-12 01:00 → 11:00", "637 µS/cm, 07:00", 6.13, "2,0–3,9", "1,5–3,9 mil", "No", 203, 213],
- ["11-12 16:00 → 21:00", "720 µS/cm, 20:00", 4.67, "1,2–2,4", "0,9–2,4 mil", "No", 218, 223],
- ["14-12 07:00 → 17:00", "847 µS/cm, 08:00", 7.24, "1,7–3,3", "1,2–3,3 mil", "No", 281, 291],
- ["19-12 07:00 → 21-12 09:00", "1.894 µS/cm, 19-12 16:00", 4.23, "40–77", "29–78 mil", "Sí (340 L/s, 19–20-12)", 401, 451],
+ ["02-12 14:00 → 07-12 21:00", "1.401 µS/cm, 06-12 10:00", 4.43, "91–133", "67–162 mil", "Sí", 0, 127],
+ ["09-12 06:00 → 17:00", "507 µS/cm, 12:00", 7.26, "1,4–2,0", "1,0–2,4 mil", "Sí: 50 L/s durante 12 h, unos 2,2 mil m³", 160, 171],
+ ["11-12 01:00 → 11:00", "637 µS/cm, 07:00", 6.13, "1,4–2,0", "1,0–2,4 mil", "No", 203, 213],
+ ["11-12 16:00 → 21:00", "720 µS/cm, 20:00", 4.67, "1,1–1,5", "0,8–1,8 mil", "Sí, por 450 m³: menos de lo deducido", 218, 223],
+ ["14-12 07:00 → 17:00", "847 µS/cm, 08:00", 7.24, "1,3–1,9", "0,9–2,3 mil", "Sí, unos 1,7 mil m³, casi todos desde las 09:00", 281, 291],
+ ["19-12 07:00 → 21-12 09:00", "1.894 µS/cm, 19-12 16:00", 4.23, "38–57", "28–69 mil", "Sí, 78 mil m³", 401, 451],
 ];
 document.querySelector("#pul tbody").innerHTML = pulsos.map(p => `<tr><td>${esc(p[0])}</td><td>${esc(p[1])}</td><td class="n">${nf(p[2], 2)}</td><td class="n">${esc(p[3])}</td><td class="n">${esc(p[4])}</td><td${p[5] === "No" ? ' style="color:var(--red);font-weight:600"' : ""}>${esc(p[5])}</td></tr>`).join("");
 const ce = $("ce");
@@ -493,13 +496,13 @@ fetch("pron.json").then(r => r.json()).then(P => {
   const f2 = v => nf(v, v >= 10 ? 0 : v >= 1 ? 1 : 2);
   const fd = d => d.startsWith(">") ? "después del 21-01" : d.slice(8, 10) + "-" + d.slice(5, 7);
   const tabPts = ["Lo Barnechea / La Dehesa", "Providencia (Costanera Center)", "Estación Mapocho (Santiago)", "Pudahuel (Ruta 68)", "Rinconada de Maipú (DGA)", "Peñaflor (canal Tronco)", "Talagante", "El Monte (La Patera)", "Confluencia Maipo", "Maipo frente a Melipilla", "San Pedro / Cabimbao", "Desembocadura (Llolleo–Santo Domingo)"];
-  document.querySelector("#ptab tbody").innerHTML = P.pts.filter(p => tabPts.includes(p.n)).map(p => `<tr><td>${esc(p.n)} <span class="cap">(${nf(p.km, 0)})</span></td><td>${esc(p.arr.llega)} → ${esc(p.arr.pico)} <span class="cap">(${f2(p.arr.cpico)} mg/L)</span></td><td class="n">${f2(p.p50[ti])} <span class="cap">[${f2(p.p10[ti])}–${f2(p.p90[ti])}]</span></td><td class="n">${f2(p.p50[tj])} <span class="cap">[${f2(p.p10[tj])}–${f2(p.p90[tj])}]</span></td><td>${fd(p.bajo[1])} <span class="cap">[${fd(p.bajo[0])} a ${fd(p.bajo[2])}]</span></td></tr>`).join("");
+  document.querySelector("#ptab tbody").innerHTML = P.pts.filter(p => tabPts.includes(p.n)).map(p => `<tr><td>${esc(p.n)} <span class="cap">(${nf(p.km, 0)})</span></td><td>${esc(p.arr.llega)} → ${esc(p.arr.pico)} <span class="cap">(${f2(p.arr.cpico)} mg/L)</span></td><td class="n">${f2(p.p50[ti])} <span class="cap">[${f2(p.p10[ti])}–${f2(p.p90[ti])}]</span></td><td class="n">${f2(p.p50[tj])} <span class="cap">[${f2(p.p10[tj])}–${f2(p.p90[tj])}]</span></td><td class="n">${nf(p.fondo[1], 2)}</td><td>${fd(p.rec[1])} <span class="cap">[${fd(p.rec[0])} a ${fd(p.rec[2])}]</span></td></tr>`).join("");
   const b = P.bud, t = v => nf(v, 0);
   $("pbud").innerHTML = [
-    `<li><b>Al mar: unas ${t(b.mar[1])} t</b> (${t(b.mar[0])}–${t(b.mar[2])}) de las ${t(b.entrada[1])} t que pasaron por Los Almendros, al cierre del 21-01.</li>`,
+    `<li><b>Al mar: unas ${t(b.mar[1])} t</b> (${t(b.mar[0])}–${t(b.mar[2])}) de las ${t(b.entrada[1])} t que habrían pasado por Los Almendros al 21-01. La fracción que llega depende de tasas de depósito supuestas.</li>`,
     `<li><b>A los canales de riego: unas ${t(b.canales[1])} t</b> (${t(b.canales[0])}–${t(b.canales[2])}) antes del cierre de las 19 bocatomas el 19-12. Supone que los canales sacaban 3–10 m³/s entre Rinconada de Maipú y El Monte; ese manganeso terminó en suelos agrícolas.</li>`,
     `<li><b>En el lecho del río, al 23-12: unas ${t(P.bed23[1])} t</b> (${t(P.bed23[0])}–${t(P.bed23[2])}) que pueden volver al agua, sobre todo entre Lo Barnechea y Pudahuel. Otras ${t(b.perm[1])} t habrían quedado fijadas como óxidos o enterradas.</li>`,
-    `<li><b>No reabrir las bocatomas</b> mientras el Mn del canal no se mida bajo 0,2 mg/L: según el modelo, eso no ocurriría en Peñaflor ni en Talagante antes de enero.</li>`].join("");
+    `<li><b>Antes de reabrir una bocatoma, hay que medir el Mn del canal.</b> En la mediana del modelo, Peñaflor y Talagante bajan de 0,2 mg/L hacia el 10–11 de enero.</li>`].join("");
 });
 // mapa
 fetch("geo.json").then(r => r.json()).then(geo => {
