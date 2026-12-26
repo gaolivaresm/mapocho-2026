@@ -1,5 +1,7 @@
 # Notas de trabajo (cronológicas). Para el método consolidado ver `metodo.md`.
 
+> Estas notas documentan la **versión 1** (23 y 24-12-2026) y se conservan como registro. Varias cifras cambiaron en la versión 2: ver [CHANGELOG.md](../CHANGELOG.md).
+
 # Mapocho 2026 (Los Bronces → estero San Francisco → Mapocho): datos declarados y primera estimación
 
 Corte: 23-12-2026. Fuente principal: SMA, formulación de cargos D-310-2026 (Res. Ex. N°1, 17-12-2026)

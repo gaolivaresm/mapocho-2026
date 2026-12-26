@@ -1,124 +1,92 @@
-"""Modelo 1D de transporte de Mn disuelto: Mapocho (Los Almendros) -> Maipo -> mar.
-Volumen finito, advección upwind + dispersión + intercambio con el lecho (depósito / removilización).
-Monte Carlo con filtro de plausibilidad (GLUE) contra las muestras del 4-12 (Lo Barnechea 18,8; Quinta Normal 14,4 mg/L)."""
-import json, sys, numpy as np, pandas as pd
-from multiprocessing import Pool
+"""Modelo 1D de transporte de Mn disuelto: Mapocho (Los Almendros) -> Maipo -> mar. Versión 2.
+
+Volúmenes finitos, advección upwind explícita, dispersión centrada e intercambio con el lecho.
+La entrada en Los Almendros sale solo de mediciones oficiales (SMA y DGA). Se siguen dos trazadores
+por separado: el Mn previo al derrame (fondo) y el exceso.
+Uso: python scripts/modelo.py [N=800]   -> work/mc.pkl  (~2 min con 2 núcleos)"""
+import json, pickle, sys
+import numpy as np, pandas as pd, numba as nb
 from rutas import DATA, RES, WORK
-
-CAD = json.load(open(RES / 'modelo' / 'cadena.json'))
-P = {p['nombre']: p['km'] for p in CAD['puntos']}
-L = CAD['Ltot_km'] * 1000; KM_CONF = P['Confluencia Maipo']
-DX = 500.0; N = int(np.ceil(L / DX)); X = (np.arange(N) + 0.5) * DX / 1000  # km centro de celda
-DT = 120.0
-T0 = pd.Timestamp('2026-11-25 00:00'); T_OBS_END = pd.Timestamp('2026-12-23 21:00')
-T_FC0 = pd.Timestamp('2026-12-24 00:00'); T1 = pd.Timestamp('2027-01-22 00:00')
-HOURS = pd.date_range(T0, T1, freq='h', inclusive='left'); NH = len(HOURS)
-CLOSE = pd.Timestamp('2026-12-19 12:00')  # cierre de las 19 bocatomas (gobierno, tras la descarga del 19-12)
-BG = 0.05  # Mn de fondo (mg/L)
-
-d = pd.read_csv(DATA / 'dga' / 'dga_horario_2026.csv', parse_dates=['t']).set_index('t')
-d = d.reindex(HOURS)
-QLA_obs = d['Q'].interpolate(limit_area='inside')
-QAR_obs = d['Q_AR'].interpolate(limit_area='inside')
-CE = d['CE_max'].interpolate(limit=3, limit_area='inside')
-cell = lambda km: min(N - 1, int(km * 1000 // DX))
-PTS = list(P.keys()); PCELL = np.array([cell(P[k]) for k in PTS])
-
+def setup():
+    g={}
+    g['CAD']=json.load(open(RES / 'modelo' / 'cadena.json')); P={p['nombre']:p['km'] for p in g['CAD']['puntos']}
+    lin=np.array(g['CAD']['linea'])
+    def km_de(lon,lat): return float(lin[np.argmin(((lin[:,0]-lon)*np.cos(np.radians(33.4)))**2+(lin[:,1]-lat)**2),2])
+    P['DGA Hualtatas (05730060)']=km_de(-70.52083,-33.37111); P['Rinconada / canal Las Mercedes']=P['Rinconada de Maipú (DGA)']
+    P['San Enrique (SMA 9-268)']=km_de(-70.4735,-33.36263)
+    g['P']=P; g['L']=g['CAD']['Ltot_km']*1000
+    H=pd.date_range('2026-11-25','2027-01-22',freq='h',inclusive='left'); g['HOURS']=H
+    # el 2-12 la estación no transmitió caudal (queda vacío en el CSV) y se interpola
+    d=pd.read_csv(DATA / 'dga' / 'dga_los_almendros_horario.csv',parse_dates=['t']).set_index('t').reindex(H)
+    a=pd.read_csv(DATA / 'dga' / 'dga_horario_2026.csv',parse_dates=['t']).set_index('t').reindex(H)
+    g['Q']=d.Q.where(d.Q>0).interpolate(limit_area='inside'); g['CE']=d.CE_media.interpolate(limit=30,limit_area='inside'); g['QA']=a['Q_AR'].interpolate(limit_area='inside')
+    m=pd.read_csv(DATA / 'muestras' / 'mn_oficial.csv',parse_dates=['fecha_hora']); g['rm']=m[m.punto=='RM-LA'].set_index('fecha_hora').sort_index()
+    return g
+DX=500.0; DT=120.0; T_OBS_END=pd.Timestamp('2026-12-23 20:00'); T_FC0=pd.Timestamp('2026-12-24'); CLOSE=pd.Timestamp('2026-12-19 12:00'); T_CE=pd.Timestamp('2026-12-02 14:00')
 def sample(rng):
-    lu = lambda a, b: float(np.exp(rng.uniform(np.log(a), np.log(b))))
-    return dict(
-        kce=rng.uniform(0.022, 0.042), ce_base=rng.uniform(235, 265),
-        vol_reb=rng.uniform(6500, 8500), c_pls=rng.uniform(500, 1500),
-        qeff_pre=rng.uniform(0.10, 0.20), c_eff=rng.uniform(995, 1371),
-        r_la=rng.uniform(1.5, 3.5), r0_fc=rng.uniform(1.0, 3.0), tau_fc=lu(4, 20),
-        q_sc=rng.uniform(0, 4), q_zan=rng.uniform(1, 4), q_far=rng.uniform(5.5, 8.8), q_tre=rng.uniform(3, 6.6),
-        q_canal=rng.uniform(3, 10), q_maipo=rng.uniform(140, 190),
-        v1=rng.uniform(1.3, 2.0), v2=rng.uniform(0.7, 1.3), v3=rng.uniform(0.6, 1.2), Dd=lu(10, 80),
-        ks=lu(0.05, 0.6), tau_r=lu(5, 40), fperm=rng.uniform(0.2, 0.7),
-        q_fc=rng.uniform(7.4, 9.0), q_trend=rng.uniform(-0.15, 0.0))
-
-def boundary(p, reabre):
-    """Series horarias: Q_LA, Q_AR, C_LA (mg/L), y caudal de canales activos."""
-    Q = QLA_obs.copy(); Q[Q.index < pd.Timestamp('2026-12-03')] = Q[Q.index < pd.Timestamp('2026-12-03')].fillna(21.4)
-    fc = Q.index >= T_FC0; days = (Q.index - T_FC0) / pd.Timedelta('1D')
-    Q[fc] = np.maximum(5.0, p['q_fc'] + p['q_trend'] * days[fc]); Q = Q.ffill().bfill()
-    QA = QAR_obs.copy(); QA[QA.index < pd.Timestamp('2026-12-02')] = QA[QA.index < pd.Timestamp('2026-12-02')].fillna(6.0)
-    QA[fc] = 3.4; QA = QA.ffill().bfill()
-    C = pd.Series(BG, index=HOURS)
-    # 25-11: rebalse de PLS, llega a Los Almendros ~18:00-24:00
-    reb = (HOURS >= pd.Timestamp('2026-11-25 18:00')) & (HOURS < pd.Timestamp('2026-11-26 00:00'))
-    C[reb] += p['vol_reb'] * p['c_pls'] / (6 * 3600) / Q[reb]
-    # 27-11 a 02-12 14:00: descarga "neutralizada" declarada (~150 L/s)
-    pre = (HOURS >= pd.Timestamp('2026-11-27')) & (HOURS < pd.Timestamp('2026-12-02 14:00'))
-    C[pre] += p['qeff_pre'] * p['c_eff'] / Q[pre]
-    # 02-12 14:00 a 23-12 21:00: conductividad DGA
-    obs = (HOURS >= pd.Timestamp('2026-12-02 14:00')) & (HOURS <= T_OBS_END)
-    dce = (CE[obs] - p['ce_base']).clip(lower=0).fillna(0)
-    C[obs] += p['kce'] * dce
-    # Mn removilizado del lecho aguas arriba (muestras del 10 y 13-12: 3-4 mg/L con CE de base)
-    rem = (HOURS >= pd.Timestamp('2026-12-08')) & (HOURS <= T_OBS_END)
-    C[rem] += p['r_la']
-    # pronóstico: lo que hay hoy decae exponencialmente (sin nuevas descargas)
-    last = float(p['kce'] * max(0.0, CE[(HOURS > T_OBS_END - pd.Timedelta('12h')) & (HOURS <= T_OBS_END)].mean() - p['ce_base']))
-    tt = ((HOURS - T_FC0) / pd.Timedelta('1D'))[HOURS > T_OBS_END].values
-    C[HOURS > T_OBS_END] = BG + (last + p['r0_fc']) * np.exp(-np.clip(tt, 0, None) / p['tau_fc'])
-    canal = np.where(HOURS < CLOSE, p['q_canal'], 0.0)
-    if reabre is not None: canal = np.where(HOURS >= reabre, p['q_canal'], canal)
-    return Q.values, QA.values, C.values, canal
-
-def run(args):
-    seed, reabre = args
-    rng = np.random.default_rng(seed); p = sample(rng)
-    QLA, QAR, CLA, CAN = boundary(p, reabre)
-    # tramos de velocidad
-    vref = np.where(X < 30, p['v1'], np.where(X < KM_CONF, p['v2'], p['v3']))
-    qref = np.where(X < 30, 12.0, np.where(X < KM_CONF, 25.0, 60.0))
-    lat = [(P['Confluencia El Arrayán'], None, BG), (18.0, p['q_sc'], BG), (P['Zanjón de la Aguada'], p['q_zan'], 0.08),
-           (P['PTAS La Farfana'], p['q_far'], 0.03), (P['PTAS Mapocho-Trebal'], p['q_tre'], 0.03), (KM_CONF, p['q_maipo'], BG)]
-    canal_km = [60.0, 70.0, P['Peñaflor (canal Tronco)'], 78.0, 85.0]
-    ks = p['ks'] / 86400; rr = 1 / (p['tau_r'] * 86400); fexch = 1 - p['fperm']
-    m = np.zeros(N); M = np.zeros(N)  # masa en agua y lecho intercambiable (g por celda)
-    out_pts = np.zeros((NH, len(PTS)), np.float32)
-    prof = {}; bud = dict(mar=0.0, canales=0.0, perm=0.0, entrada=0.0)
-    steps = int(3600 / DT)
-    for h in range(NH):
-        qin = np.zeros(N); cin = np.zeros(N); qout = np.zeros(N)
-        qin[cell(P['Confluencia El Arrayán'])] += QAR[h]
-        for km, q, c in lat[1:]:
-            qin[cell(km)] += q; cin[cell(km)] += q * c
-        cin[cell(P['Confluencia El Arrayán'])] += QAR[h] * BG
-        for km in canal_km: qout[cell(km)] += CAN[h] / len(canal_km)
-        Q = np.maximum(0.5, QLA[h] + np.cumsum(qin - qout))  # caudal a la salida de cada celda
-        v = vref * (Q / qref) ** 0.4; A = Q / v
-        Dfac = p['Dd'] * 0.5 * (A[:-1] + A[1:]) / DX
-        for _ in range(steps):
-            C = m / (A * DX)
-            F = Q * C                                   # flujo advectivo saliendo de cada celda (upwind)
-            dm = -F; dm[1:] += F[:-1]; dm[0] += QLA[h] * CLA[h]
-            dm += cin; dm -= qout * C
-            Fd = Dfac * (C[:-1] - C[1:]); dm[:-1] -= Fd; dm[1:] += Fd
-            dep = ks * m; rel = rr * M
-            dm += rel - dep
-            m = np.maximum(0, m + dm * DT); M = M + (fexch * dep - rel) * DT
-            bud['mar'] += F[-1] * DT; bud['canales'] += float((qout * C).sum()) * DT
-            bud['perm'] += float(((1 - fexch) * dep).sum()) * DT; bud['entrada'] += QLA[h] * CLA[h] * DT
-        C = m / (A * DX)
-        out_pts[h] = C[PCELL]
-        t = HOURS[h]
-        if t.hour == 12 and t >= pd.Timestamp('2026-12-19'):
-            prof[t.strftime('%Y-%m-%d')] = C.astype(np.float32)
-        if t == pd.Timestamp('2026-12-23 23:00'): bud_23 = {k: v / 1e6 for k, v in bud.items()}; bed_23 = M.copy()
-    bud = {k: v / 1e6 for k, v in bud.items()}
-    tt_hours = {}  # tiempo de viaje advectivo desde Los Almendros con caudales de hoy
-    tt = np.cumsum(DX / v) / 3600
-    for k in PTS: tt_hours[k] = float(tt[cell(P[k])])
-    return dict(seed=seed, p=p, pts=out_pts, prof=prof, bud=bud, bud_23=bud_23, bed_23=(bed_23 / 1e6).astype(np.float32),
-                bed_end=(M / 1e6).astype(np.float32), water_end=(m / 1e6).astype(np.float32), tt=tt_hours)
-
+    lu=lambda a,b: float(np.exp(rng.uniform(np.log(a),np.log(b)))); u=rng.uniform
+    return dict(k1=u(.015,.024),k2=u(.019,.032),ce_base=u(245,265),f=u(.50,.70),r_scale=u(.8,1.25),bg=u(.20,.35),tau_fc=lu(4,20),
+        q_sc=u(0,4),q_zan=u(1,4),q_far=u(5.5,8.8),q_tre=u(3,6.6),q_canal=u(3,10),q_maipo=u(140,190),v1=u(1.3,2.0),v2=u(.7,1.3),v3=u(.6,1.2),Dd=lu(10,80),
+        ks=lu(.05,.6),tau_r=lu(5,40),fperm=u(.2,.7),q_fc=u(7.4,9.0),q_trend=u(-.15,0))
+# Mn disuelto medido en agua mezclada sin pulso (DGA 10 y 17-12; SMA San Enrique 17, 18 y 23-12)
+R_T=pd.to_datetime(['2026-12-08','2026-12-10 11:35','2026-12-17 11:10','2026-12-18 11:22','2026-12-20 12:00','2026-12-21 10:00','2026-12-23 11:16'],format='mixed'); R_V=np.array([1.45,1.34,0.98,0.89,0.89,0.60,0.60])  # 21 al 23-12: muestra menos k2*dCE
+def boundary(g,p):
+    H=g['HOURS']; Q=g['Q'].copy().ffill().bfill(); fc=np.asarray(H>=T_FC0); days=np.asarray((H-T_FC0)/pd.Timedelta('1D'))
+    Q=Q.values.copy(); Q[fc]=np.maximum(5.0,p['q_fc']+p['q_trend']*days[fc])
+    QA=g['QA'].fillna(6.0).values.copy(); QA[fc]=3.4
+    rm=g['rm']; mn=rm.mn_disuelto_mg_L.copy()
+    mn=mn.fillna(rm.mn_total_mg_L*0.88).fillna(.55+p['k2']*(rm.ce_uS_cm-280)); mn=mn.groupby(level=0).mean()
+    tj=(mn.index+pd.Timedelta('90min')).values.astype('datetime64[s]').astype(float); th=(H+pd.Timedelta('30min')).values.astype('datetime64[s]').astype(float)
+    # antes del rebalse, fondo; llegada interpolada entre las muestras de 08:35 y 12:27 del 25-11
+    ex=p['f']*np.maximum(0,np.interp(th,tj,mn.values)-.6)
+    pre=np.asarray(H<T_CE); arr=np.asarray(H<pd.Timestamp('2026-11-25 12:00')); ex[arr]=0
+    C=np.where(pre,ex,0.0)
+    obs=np.asarray((H>=T_CE)&(H<=T_OBS_END)); k=np.where(H>=pd.Timestamp('2026-12-19'),p['k2'],p['k1'])
+    dce=np.nan_to_num(np.clip(g['CE'].values-p['ce_base'],0,None)); C[obs]+=(k*dce)[obs]
+    r=p['r_scale']*np.interp(th,R_T.values.astype('datetime64[s]').astype(float),R_V); tail=np.asarray(H>=pd.Timestamp('2026-12-08'))&obs
+    C[tail]+=np.maximum(0,r-p['bg'])[tail]
+    last=C[obs][-12:].mean(); aft=np.asarray(H>T_OBS_END); C[aft]=last*np.exp(-np.clip(days,0,None)/p['tau_fc'])[aft]
+    can=np.where(H<CLOSE,p['q_canal'],0.0)
+    return Q,QA,C,can
+@nb.njit(cache=False)
+def core(QLA,QAR,Cex,bg,can,vref,qref,iA,iSC,iZ,iF,iT,iM,qs,iC,Dd,ks,rr,fex,pc,ph,DX,DT,h23):
+    N=len(vref);NH=len(QLA);m=np.zeros((2,N));M=np.zeros((2,N));op=np.zeros((2,NH,len(pc)));prof=np.zeros((len(ph),N));bud=np.zeros(4);b23=np.zeros(4);bed=0.0
+    # estado inicial en equilibrio de fondo
+    ip=0;st=int(3600/DT)
+    for h in range(-480,NH):
+        hh=max(h,0);qin=np.zeros(N);cin=np.zeros(N);qo=np.zeros(N)
+        for i,q,c in ((iA,QAR[hh],.05),(iSC,qs[0],.05),(iZ,qs[1],.08),(iF,qs[2],.03),(iT,qs[3],.03),(iM,qs[4],.05)): qin[i]+=q;cin[i]+=q*c
+        for i in iC: qo[i]+=can[hh]/len(iC)
+        Q=np.maximum(.5,QLA[hh]+np.cumsum(qin-qo));v=vref*(Q/qref)**.4;A=Q/v;V=A*DX
+        for s in range(st):
+            for z in range(2):
+                cb=bg if z==0 else (Cex[hh] if h>=0 else 0.0);prev=QLA[hh]*cb;dm=np.empty(N);C=m[z]/V
+                for i in range(N):
+                    F=Q[i]*C[i];dm[i]=prev-F-qo[i]*C[i]+(cin[i] if z==0 else 0.0);prev=F
+                for i in range(N-1):
+                    G=Dd*.5*(A[i]+A[i+1])/DX*(C[i]-C[i+1]);dm[i]-=G;dm[i+1]+=G
+                if z==1 and h>=0:
+                    bud[0]+=Q[-1]*C[-1]*DT;bud[3]+=QLA[hh]*cb*DT
+                    for i in range(N): bud[1]+=qo[i]*C[i]*DT;bud[2]+=(1-fex)*ks*m[z,i]*DT
+                for i in range(N):
+                    dep=ks*m[z,i];rel=rr*M[z,i];m[z,i]=max(0.0,m[z,i]+(dm[i]+rel-dep)*DT);M[z,i]+=(fex*dep-rel)*DT
+        if h>=0:
+            for z in range(2):
+                for j in range(len(pc)): op[z,h,j]=m[z,pc[j]]/V[pc[j]]
+            if ip<len(ph) and h==ph[ip]: prof[ip]=(m[0]+m[1])/V;ip+=1
+            if h==h23: b23[:]=bud;bed=M[1].sum()
+    return op,prof,bud/1e6,b23/1e6,bed/1e6
+def run(g,seed):
+    p=sample(np.random.default_rng(seed));Q,QA,C,can=boundary(g,p);P=g['P'];N=int(np.ceil(g['L']/DX));X=(np.arange(N)+.5)*DX/1000;cell=lambda km:min(N-1,int(km*1000//DX));KM=P['Confluencia Maipo']
+    vref=np.where(X<30,p['v1'],np.where(X<KM,p['v2'],p['v3']));qref=np.where(X<30,12.,np.where(X<KM,25.,60.));H=g['HOURS']
+    ph=np.array([i for i,t in enumerate(H) if t.hour==12 and t>=pd.Timestamp('2026-12-19')])
+    iC=np.array([cell(k) for k in (60.,70.,P['Peñaflor (canal Tronco)'],78.,85.)])
+    o=core(Q,QA,C,p['bg'],can.astype(float),vref,qref,cell(P['Confluencia El Arrayán']),cell(18.),cell(P['Zanjón de la Aguada']),cell(P['PTAS La Farfana']),cell(P['PTAS Mapocho-Trebal']),cell(KM),np.array([p['q_sc'],p['q_zan'],p['q_far'],p['q_tre'],p['q_maipo']]),iC,p['Dd'],p['ks']/86400,1/(p['tau_r']*86400),1-p['fperm'],np.array([cell(k) for k in P.values()]),ph,DX,DT,list(H).index(pd.Timestamp('2026-12-23 23:00')))
+    ld=Q*(C)*3600/1e6
+    return dict(p=p,op=o[0].astype(np.float32),prof=o[1].astype(np.float32),bud=o[2],b23=o[3],bed=o[4],load=ld,C=C)
 if __name__ == '__main__':
-    n = int(sys.argv[1]); scen = sys.argv[2]
-    reabre = None if scen == 'cerradas' else pd.Timestamp('2026-12-26 08:00')
-    with Pool(12) as pool:
-        res = pool.map(run, [(s, reabre) for s in range(n)], chunksize=1)
-    import pickle; pickle.dump(dict(res=res, X=X, PTS=PTS, HOURS=HOURS), open(WORK / f'mc_{scen}.pkl', 'wb'))
-    print('ok', len(res))
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 800
+    g = setup(); N = int(np.ceil(g['L'] / DX))
+    R = [run(g, s) for s in range(n)]   # una semilla por simulación: 0 a n-1
+    pickle.dump(dict(R=R, PTS=list(g['P']), KM=list(g['P'].values()), H=g['HOURS'], X=(np.arange(N) + .5) * DX / 1000), open(WORK / 'mc.pkl', 'wb'))
+    print('ok', n)

@@ -3,12 +3,12 @@ message: "Si usas estos datos o resultados, cítalos así."
 title: "Derrame minero Los Bronces–Mapocho 2026: balance de masa y pronóstico abierto"
 abstract: >-
   Estimación independiente y reproducible del vertido de solución minera de Los Bronces
-  al río Mapocho (Chile) entre noviembre y diciembre de 2026, con datos públicos de la SMA,
-  la DGA, Sentinel-2 y OpenStreetMap: volumen, masa de manganeso, pulsos no declarados y
+  al río Mapocho (Chile) entre noviembre y diciembre de 2026, con documentos y datos públicos de la SMA,
+  la DGA, Sentinel-2 y OpenStreetMap: volumen, masa de manganeso, pulsos de descarga y
   pronóstico de transporte aguas abajo.
 type: software
-version: "1.0.0"
-date-released: "2026-12-24"
+version: "2.0.0"
+date-released: "2026-12-26"
 license: MIT
 authors:
   - given-names: "Guillermo A."

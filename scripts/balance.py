@@ -1,80 +1,52 @@
-"""Balance de Mn: descarga declarada vs descarga inferida desde el Mn medido en el Mapocho (Los Almendros).
-Q_eff_inferido = Q_rio * (C_rio - C_fondo) / C_eff    (Mn ~conservativo a pH<6, tiempo de viaje < 1 d)
-Uso: python balance.py OUTDIR
-"""
-import sys, os, numpy as np, pandas as pd
-import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
+"""Balance de Mn disuelto en Los Almendros: masa por periodo y comparación con la descarga declarada.
+Usa work/mc.pkl (entrada del modelo) y data/sma/descargas_declaradas.csv.
+Uso: python scripts/balance.py -> results/balance/"""
+import pickle
+import numpy as np, pandas as pd
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates
+from rutas import DATA, RES, WORK
 
-# Mn disuelto en el Mapocho (mg/L): fecha, valor, punto, fuente
-mn = pd.DataFrame([
-    ("2026-12-01 12:00", 7.012, "bocatoma San Enrique", "SMA (FdC D-310)"),
-    ("2026-12-03 11:22", 15.13, "Los Almendros", "Anglo/CEA vía BioBio"),
-    ("2026-12-04 12:00", 27.62, "Los Almendros", "Interferencia"),
-    ("2026-12-05 12:00", 36.35, "Los Almendros", "Interferencia"),
-    ("2026-12-06 12:00", 29.88, "Los Almendros", "BioBio/T13"),
-    ("2026-12-10 12:00", 3.17, "Los Almendros", "T13"),
-    ("2026-12-13 12:00", 4.07, "Los Almendros", "Wikipedia"),
-    ("2026-12-14 12:00", 10.86, "Los Almendros", "Wikipedia"),
-    ("2026-12-19 09:00", 27.52, "Mapocho (punto no indicado)", "Gobernador RM, no confirmado"),
-], columns=["t", "Mn", "punto", "fuente"])
-mn["t"] = pd.to_datetime(mn.t)
+OUT = RES / 'balance'; D = pickle.load(open(WORK / 'mc.pkl', 'rb')); H = D['H']
+L = np.array([r['load'] for r in D['R']])                      # t por hora, exceso sobre el nivel previo
+pc = lambda a: np.percentile(a, [10, 50, 90])
+PER = [('Rebalse del 25-11', '2026-11-25 00:00', '2026-11-26 12:00', 1.20), ('26 al 27-11, sin registro en los balances', '2026-11-26 12:00', '2026-11-27 22:00', 1.20),
+       ('27-11 al 02-12', '2026-11-27 22:00', '2026-12-02 14:00', 1.20), ('02-12 al 07-12', '2026-12-02 14:00', '2026-12-08 00:00', 1.15),
+       ('08-12 al 18-12', '2026-12-08 00:00', '2026-12-19 00:00', 1.10), ('19-12', '2026-12-19 00:00', '2026-12-20 00:00', 1.03),
+       ('20-12', '2026-12-20 00:00', '2026-12-21 00:00', 2.55), ('21-12', '2026-12-21 00:00', '2026-12-22 00:00', 1.12)]
+rows = []; tot = 0.0
+for n, a, b, f in PER:                                         # f: razón Mn total / disuelto en las muestras del periodo
+    m = L[:, np.asarray((H >= a) & (H < b))].sum(1); q = pc(m); rows.append((n, a, b, *q.round(1), f, round(q[1] * f, 1)))
+q = pc(L[:, np.asarray(H < '2026-12-22')].sum(1)); rows.append(('Total 25-11 al 21-12', '2026-11-25 00:00', '2026-12-22 00:00', *q.round(1), None, round(sum(r[-1] for r in rows), 0)))
+T = pd.DataFrame(rows, columns=['periodo', 'inicio', 'fin', 'Mn_dis_t_p10', 'Mn_dis_t_p50', 'Mn_dis_t_p90', 'razon_total_disuelto', 'Mn_total_t_aprox'])
+T.to_csv(OUT / 'masa_mn_periodos.csv', index=False)
 
-# Caudal Mapocho en Los Almendros (m3/s). DGA: nov-2026 media 21,2. Dic estimado = nov × (0,61–1,30; mediana 0,84)
-Q_RIO = {"bajo": 13.0, "central": 18.0, "alto": 24.0}
-C_FONDO = 0.2           # Mn de fondo en Los Almendros (SF 0,74 antes del evento × ~30 % del caudal)
-C_EFF = {"bajo": 995.0, "central": 1180.0, "alto": 1371.0}   # Mn del efluente 03-12 (entrada/salida neutralización)
-
-# descarga declarada (L/s), escalones
-decl = pd.DataFrame([
-    ("2026-11-27 22:00", 150), ("2026-12-02 17:00", 500), ("2026-12-03 00:00", 596),
-    ("2026-12-04 00:00", 648), ("2026-12-05 00:00", 648), ("2026-12-06 00:00", 584),
-    ("2026-12-07 00:00", 300), ("2026-12-08 00:00", 50), ("2026-12-09 11:00", 0),
-    ("2026-12-19 00:00", 342), ("2026-12-20 00:00", 56), ("2026-12-20 23:51", 0),
-], columns=["t", "Ls"]); decl["t"] = pd.to_datetime(decl.t)
-grid = pd.date_range("2026-11-25", "2026-12-23", freq="1h")
-dq = decl.set_index("t").Ls.reindex(grid.union(decl.t)).ffill().fillna(0).reindex(grid)
-vol_decl = (dq / 1000 * 3600).sum()
-
+d = pd.read_csv(DATA / 'sma' / 'descargas_declaradas.csv', parse_dates=['inicio', 'fin'])
+s = d[d.caudal_L_s.notna()].copy(); s['V'] = s.caudal_L_s * (s.fin - s.inicio).dt.total_seconds() / 1000
+g = pd.date_range('2026-11-25', '2026-12-22', freq='15min', inclusive='left'); dq = pd.Series(0.0, index=g)
+for _, r in s.iterrows(): dq[(g >= r.inicio) & (g < r.fin)] = r.caudal_L_s
+CE = (822., 1000., 1371.)                                      # Mn disuelto del efluente, mg/L (SMA, 3 al 6-12)
 rows = []
-for _, r in mn.iterrows():
-    rec = dict(fecha=r.t.strftime("%Y-%m-%d"), punto=r.punto, Mn=r.Mn, fuente=r.fuente,
-               decl_Ls=float(dq.asof(r.t)))
-    for k in ["bajo", "central", "alto"]:
-        load = Q_RIO[k] * (r.Mn - C_FONDO)                  # g/s
-        rec[f"carga_gs_{k}"] = load
-    rec["inf_Ls_min"] = Q_RIO["bajo"] * (r.Mn - C_FONDO) / C_EFF["alto"] * 1000
-    rec["inf_Ls_central"] = Q_RIO["central"] * (r.Mn - C_FONDO) / C_EFF["central"] * 1000
-    rec["inf_Ls_max"] = Q_RIO["alto"] * (r.Mn - C_FONDO) / C_EFF["bajo"] * 1000
-    rows.append(rec)
-tab = pd.DataFrame(rows).round(1)
-tab.to_csv(f"{OUT}/balance_mn.csv", index=False)
-
-# masa de Mn que pasó por Los Almendros 01→14-12 (interpolación lineal entre muestras; solo serie Los Almendros + San Enrique)
-s = mn[mn.t <= "2026-12-14 23:59"].set_index("t").Mn
-h = pd.date_range(s.index.min(), s.index.max(), freq="1h")
-si = s.reindex(h.union(s.index)).interpolate("time").reindex(h)
-masa = {k: ((si - C_FONDO).clip(lower=0) * Q_RIO[k] * 3600).sum() / 1e6 for k in Q_RIO}   # t
-# masa desde volúmenes declarados
-vols = {"ep1_25nov_m3": (6500, 8500), "decl_total_m3": vol_decl}
-masa_decl = {k: vol_decl * C_EFF[k] / 1e6 for k in C_EFF}
-
-with open(f"{OUT}/balance_resumen.txt", "w") as f:
-    f.write(tab.to_string(index=False) + "\n\n")
-    f.write(f"Volumen declarado integrado (27-11 → 20-12, sin ep. 25-11): {vol_decl:,.0f} m3\n")
-    f.write("Mn implícito en ese volumen (t): " + ", ".join(f"{k} {v:,.0f}" for k, v in masa_decl.items()) + "\n")
-    f.write("Mn que pasó por Los Almendros 01→14-12 según muestras (t): " +
-            ", ".join(f"Q {k} {v:,.0f}" for k, v in masa.items()) + "\n")
-print(open(f"{OUT}/balance_resumen.txt").read())
-
-fig, ax = plt.subplots(figsize=(10, 4.2))
-ax.step(dq.index, dq.values, where="post", color="#444", lw=1.6, label="Descarga declarada (Anglo/SMA)")
-ax.errorbar(mn.t, tab.inf_Ls_central, yerr=[tab.inf_Ls_central - tab.inf_Ls_min, tab.inf_Ls_max - tab.inf_Ls_central],
-            fmt="o", color="#c2410c", capsize=3, label="Descarga inferida desde Mn en el Mapocho")
-for _, r in mn.iterrows():
-    if "no confirmado" in r.fuente:
-        ax.annotate("no confirmado", (r.t, tab.loc[_, "inf_Ls_central"]), xytext=(5, 8), textcoords="offset points", fontsize=8, color="#c2410c")
-ax.set_ylabel("L/s"); ax.set_xlim(pd.Timestamp("2026-11-25"), pd.Timestamp("2026-12-22"))
-ax.set_title("Descarga al estero San Francisco: declarada vs inferida (Q_rio 13–24 m³/s, Mn efluente 995–1.371 mg/L)", fontsize=10)
-ax.grid(alpha=.3); ax.legend(fontsize=8, loc="upper right"); fig.autofmt_xdate(); fig.tight_layout()
-fig.savefig(f"{OUT}/balance_descarga.png", dpi=150)
+for x in ('2026-11-27', '2026-12-01', '2026-12-03', '2026-12-04', '2026-12-05', '2026-12-06', '2026-12-19', '2026-12-20'):
+    t = pd.Timestamp(x); q = pc(L[:, np.asarray((H >= t) & (H < t + pd.Timedelta('1D')))].sum(1)); k = 1e6 / 86400 * 1000
+    rows.append((x, round(dq[x].mean()), round(q[1] / CE[1] * k), round(q[0] / CE[2] * k), round(q[2] / CE[0] * k), *q.round(1)))
+B = pd.DataFrame(rows, columns=['fecha', 'declarado_L_s', 'deducido_L_s', 'deducido_min', 'deducido_max', 'Mn_t_p10', 'Mn_t_p50', 'Mn_t_p90'])
+B.to_csv(OUT / 'balance_mn.csv', index=False)
+# pulsos de conductividad: masa = suma de Q·k·(CE media - CE base), con los k y CE base de cada simulación
+P = pd.read_csv(DATA / 'dga' / 'dga_pulsos_horarios.csv'); h = pd.read_csv(DATA / 'dga' / 'dga_los_almendros_horario.csv', parse_dates=['t']).set_index('t'); h['Q'] = h.Q.interpolate()
+rows = []
+for _, r in P.iterrows():
+    a, b = (pd.to_datetime('2026-' + x[3:5] + '-' + x[:2] + x[5:]) for x in (r.inicio, r.fin)); w = h[a:b]; k = 'k2' if a >= pd.Timestamp('2026-12-19') else 'k1'
+    q = pc([(w.Q * z['p'][k] * (w.CE_media - z['p']['ce_base']).clip(lower=0)).sum() * .0036 for z in D['R']])
+    rows.append((r.inicio, r.fin, r.horas, r.CE_pico, r.hora_pico, r.pH_min, *q.round(1), 'no' if r.inicio == '11-12 01:00' else 'sí'))
+P = pd.DataFrame(rows, columns=['inicio', 'fin', 'horas', 'CE_pico', 'hora_pico', 'pH_min', 'Mn_dis_t_p10', 'Mn_dis_t_p50', 'Mn_dis_t_p90', 'descarga_en_balances'])
+P.to_csv(OUT / 'pulsos.csv', index=False); print(P.to_string(index=False))
+c = s[(s.inicio >= '2026-11-27 14:00') & (s.fin <= '2026-12-07 14:00')].V.sum(); m = pc(L[:, np.asarray((H >= '2026-11-27 21:00') & (H < '2026-12-08'))].sum(1))
+txt = (T.to_string(index=False) + '\n\n' + B.to_string(index=False) + f'\n\nVolumen declarado 27-11 al 20-12: {s.V.sum():,.0f} m3\n'
+       f'Del 27-11 al 07-12: {c:,.0f} m3 -> {c*CE[0]/1e6:.0f}-{c*CE[2]/1e6:.0f} t de Mn disuelto; por el rio pasaron {m[1]:.0f} t ({m[0]:.0f}-{m[2]:.0f})\n')
+open(OUT / 'balance_resumen.txt', 'w').write(txt); print(txt)
+fig, ax = plt.subplots(figsize=(10, 4.2)); ax.step(dq.index, dq.values, where='post', color='#222', lw=1.4, label='Declarada (balances del titular ante la SMA)')
+x = pd.to_datetime(B.fecha) + pd.Timedelta('12h')
+ax.errorbar(x, B.deducido_L_s, yerr=[B.deducido_L_s - B.deducido_min, B.deducido_max - B.deducido_L_s], fmt='o', color='#b3261e', capsize=3, label='Deducida del Mn que pasó por Los Almendros')
+ax.set_ylabel('L/s'); ax.set_ylim(0, 800); ax.xaxis.set_major_formatter(mdates.DateFormatter('%d-%m')); ax.spines[['top', 'right']].set_visible(False)
+ax.set_title('Descarga al estero San Francisco (barras: efluente de 822 a 1.371 mg/L y percentiles 10–90)', fontsize=10, loc='left')
+ax.legend(fontsize=8, frameon=False, loc='upper center', ncol=2); fig.tight_layout(); fig.savefig(OUT / 'balance_descarga.png', dpi=150)

@@ -8,7 +8,7 @@ CE = [f(r["CE_max"]) for r in rows]; PH = [f(r["pH_min"]) for r in rows]
 
 pulsos = [  # inicio_idx, fin_idx, etiqueta, declarado
  (0, 127, "Descarga continua", True), (160, 171, "9-12", True), (203, 213, "11-12 a.m.", False),
- (218, 223, "11-12 p.m.", False), (281, 291, "14-12", False), (401, 451, "19–21-12", True)]
+ (218, 223, "11-12 p.m.", True), (281, 291, "14-12", True), (401, 451, "19–21-12", True)]
 
 def chart(W=720, H=250):
     L, R, n = 40, 8, len(CE)
@@ -36,7 +36,8 @@ def chart(W=720, H=250):
         g.append(f'<text x="{X(i):.1f}" y="{H-4}" text-anchor="middle">{d:02d}-12</text>')
     return f'<svg viewBox="0 0 {W} {H}" class="chart">{"".join(g)}</svg>'
 
-bal = [("03-12", 596, 245), ("04-12", 648, 422), ("05-12", 648, 528), ("06-12", 584, 434)]
+bal = [(r["fecha"][8:] + "-" + r["fecha"][5:7], int(r["declarado_L_s"]), int(r["deducido_L_s"]))
+       for r in csv.DictReader(open(f"{B}/results/balance/balance_mn.csv")) if "2026-12-03" <= r["fecha"] <= "2026-12-06"]
 def balbars(W=330, H=120):
     g, L = [], 42
     mx = 700
@@ -50,18 +51,12 @@ def balbars(W=330, H=120):
     g.append(f'<text x="0" y="12" class="lab">L/s</text>')
     return f'<svg viewBox="0 0 {W} {H}" class="chart">{"".join(g)}</svg>'
 
-tabla = [
- ("02-12 14:00 → 07-12 21:00", "1.401", "4,43", "119–230", "Sí (27-11 a 08-12)"),
- ("09-12 06:00 → 17:00", "507", "7,26", "2–4", "Sí (~50 L/s)"),
- ("11-12 01:00 → 11:00", "637", "6,13", "2–4", "No"),
- ("11-12 16:00 → 21:00", "720", "4,67", "1–2", "No"),
- ("14-12 07:00 → 17:00", "847", "7,24", "2–3", "No"),
- ("19-12 07:00 → 21-12 09:00", "1.894", "4,23", "40–77", "Sí (340 L/s)"),
-]
-trs = "".join(f'<tr><td>{a}</td><td class="n">{b}</td><td class="n">{c}</td><td class="n">{d}</td><td class="{"no" if e=="No" else ""}">{e}</td></tr>' for a, b, c, d, e in tabla)
+PU = list(csv.DictReader(open(f"{B}/results/balance/pulsos.csv")))
+c1 = lambda v: v.replace(".", ",")
+trs = "".join(f'<tr><td>{r["inicio"]} → {r["fin"]}</td><td class="n">{int(r["CE_pico"]):,}</td>'.replace(",", ".") + f'<td class="n">{c1(r["pH_min"])}</td><td class="n">{c1(r["Mn_dis_t_p10"])}–{c1(r["Mn_dis_t_p90"])}</td><td class="{"no" if r["descarga_en_balances"] == "no" else ""}">{r["descarga_en_balances"].capitalize()}</td></tr>' for r in PU)
 
 import json
-PR = json.load(open(f"{B}/results/modelo/pronostico.json"))["cerradas"]
+PR = json.load(open(f"{B}/results/modelo/pronostico.json"))
 PP = PR["pts"]; PD = PR["days"]
 nf = lambda v, d=1: f"{v:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")
 f2 = lambda v: nf(v, 0 if v >= 10 else 1 if v >= 1 else 2)
@@ -99,7 +94,7 @@ TP = [("Estación Mapocho (Santiago)", "Santiago centro"), ("Rinconada de Maipú
 iT, iJ = PD.index("2026-12-24"), PD.index("2026-12-31")
 fctr = ""
 for name, lab in TP:
-    j = PP.index(name); a = ARRp[name]; bj = PR["bajo02"][j]
+    j = PP.index(name); a = ARRp[name]; bj = PR["retorno"][j]
     fctr += (f'<tr><td>{lab}</td><td>{a["llega"]}</td><td class="n">{f2(a["cpico"])}</td>'
              f'<td class="n">{f2(PR["p50"][iT][j])}</td><td class="n">{f2(PR["p50"][iJ][j])}</td><td>{fd(bj[1])} <span class="cap">({fd(bj[0])} a {fd(bj[2])})</span></td></tr>')
 BUD = PR["bud"]; BED = PR["bed23_tot"]
@@ -137,23 +132,23 @@ td.no {{ color: #b3261e; font-weight: 700; }}
 .lg i {{ display: inline-block; width: 9px; height: 9px; margin: 0 3px -1px 8px; }}
 </style></head><body>
 
-<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · datos al 24 de diciembre de 2026 · estimación preliminar</div>
-<h1>Unos 0,36 millones de m³ de solución minera y 240–420 t de manganeso llegaron al Mapocho entre el 25 de noviembre y el 21 de diciembre</h1>
-<p class="lead">Anglo American Sur descargó solución ácida y "neutralizada" de Los Bronces al estero San Francisco en tres episodios. Los sensores de la DGA en Los Almendros confirman los volúmenes declarados. También registran tres pulsos que no figuran como descargas declaradas, dos el 11-12 y uno el 14-12, y muestran que la última liberación terminó unas tres horas después de lo informado. Sin nuevas descargas, el Mapocho seguiría sobre el límite de riego hasta mediados de enero.</p>
+<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · versión 2, 26 de diciembre de 2026 · datos al 23 de diciembre · estimación preliminar</div>
+<h1>Unos 0,35 millones de m³ de solución minera y 240–300 t de manganeso disuelto llegaron al Mapocho entre el 25 de noviembre y el 21 de diciembre</h1>
+<p class="lead">Anglo American Sur descargó solución ácida y "neutralizada" de Los Bronces al estero San Francisco en tres episodios. Esta versión usa solo documentos originales: los balances y las muestras que la empresa entregó a la SMA, y el laboratorio y las estaciones de la DGA. Esos datos muestran dos descargas que los balances no registran: una entre el 26 y el 27-11, y otra en la madrugada del 11-12. Sin nuevas descargas, el Mapocho volvería a su nivel previo de manganeso hacia mediados de enero.</p>
 
 <div class="kpis">
- <div class="kpi"><div class="v">355 mil m³</div><div class="l">volumen declarado, 27-11 a 20-12, más 6.500–8.500 m³ del rebalse del 25-11</div></div>
- <div class="kpi"><div class="v">240–420 t</div><div class="l">manganeso total estimado, por dos métodos independientes</div></div>
- <div class="kpi"><div class="v r">36,4 mg/L</div><div class="l">Mn máximo en Los Almendros (05-12): 180 veces el límite de riego (0,2 mg/L)</div></div>
- <div class="kpi"><div class="v r">3 pulsos</div><div class="l">sin descarga declarada (11-12 y 14-12), detectados en la conductividad horaria</div></div>
+ <div class="kpi"><div class="v">340 mil m³</div><div class="l">volumen declarado, 27-11 a 20-12, más 6.500–8.500 m³ del rebalse del 25-11</div></div>
+ <div class="kpi"><div class="v">244–298 t</div><div class="l">manganeso disuelto que pasó por Los Almendros sobre el nivel previo; con partículas, del orden de 340 t</div></div>
+ <div class="kpi"><div class="v r">48 mg/L</div><div class="l">Mn disuelto cerca de San Enrique el 19-12 (SMA); el límite de riego es 0,2 mg/L</div></div>
+ <div class="kpi"><div class="v r">2 descargas</div><div class="l">sin registro en los balances de la empresa (26 a 27-11 y madrugada del 11-12)</div></div>
 </div>
 
 <h2>Hallazgos principales</h2>
 <ul>
- <li><b>La empresa no subdeclaró la descarga continua (27-11 a 08-12).</b> El caudal de solución que se deduce del manganeso medido en el río (245–528 L/s, del 3 al 6-12) queda bajo lo declarado (584–648 L/s).</li>
- <li><b>Hubo descargas no declaradas el 11 y el 14-12.</b> La conductividad del río subió a 637, 720 y 847 µS/cm en tres pulsos de 6 a 11 horas, sobre una base de ~260 µS/cm. El del 11-12 en la tarde fue ácido (pH 4,67 a las 20:00). En conjunto suman unas 5–10 t de manganeso y 4–10 mil m³ de solución. La SMA confirmó una descarga no informada el 11-12.</li>
- <li><b>La liberación del 19 al 21-12 fue el episodio más ácido.</b> Llegó a Los Almendros a las 08:00 del 19-12: el pH bajó de 7,3 a 4,4 en una hora y se mantuvo entre 4,2 y 4,8 hasta la mañana del 21-12. Equivale a 40–77 t de manganeso. Con un tiempo de viaje de 6–7 horas, el cese en la faena habría ocurrido hacia las 02:00–03:00 del 21-12; la empresa informó las 23:51 del 20-12.</li>
- <li><b>El 10 y el 13-12 el manganeso venía del lecho, no de descargas.</b> Con conductividad y pH normales, el río traía 3–4 mg/L de Mn. El 12-12 hubo picos de turbiedad de hasta 2.967 NTU sin cambio químico, una señal de sedimento removido.</li>
+<li><b>El río llevó menos manganeso que el que se obtiene de lo declarado.</b> Entre el 27-11 y el 7-12, el volumen declarado por la concentración del efluente da 211–351 t; por Los Almendros pasaron unas 182 t (160–203). Puede haber manganeso que precipitó, un efluente menos concentrado o un caudal real menor. No hay señal de subdeclaración en esos días.</li>
+ <li><b>Dos descargas no figuran en los balances.</b> Entre el 26 y el 27-11, la conductividad bajo la faena subió de 1.490 a 2.910 µS/cm mientras los balances registran 0 L/s; una parte podría ser cola del rebalse del 25-11. El 11-12, de 01:00 a 11:00, la conductividad en Los Almendros llegó a 637 µS/cm sobre una base de ~260.</li>
+ <li><b>La liberación del 19 al 20-12 fue el episodio más ácido.</b> Llegó a Los Almendros entre las 07:00 y las 08:00 del 19-12 y el pH bajó hasta 4,2. La empresa declaró 78 mil m³. Los datos del río son compatibles con el término que informó, las 23:50 del 20-12.</li>
+ <li><b>El río siguió trayendo manganeso entre pulsos.</b> Del 10 al 18-12 el agua mezclada traía 0,9–1,3 mg/L con conductividad y pH normales. Puede venir del lecho o de filtraciones pequeñas; los datos no permiten separarlos.</li>
  <li><b>Los satélites solo dan indicios.</b> La nieve de la cuenca alta bajó de 74 % a ~49 % entre fines de octubre y principios de diciembre, lo que explica la sobrecarga de agua que alegó la empresa. Dos lagunas de la faena duplicaron su superficie (A: 6,7 → 12,5 ha; B: 4,2 → 10,2 ha), y el cauce del San Francisco y del Mapocho cambió de color más que el del río Molina, usado como control.</li>
 </ul>
 
@@ -165,62 +160,63 @@ td.no {{ color: #b3261e; font-weight: 700; }}
  <div>
   <div class="sans" style="font-size:8.6pt;font-weight:600;margin-bottom:2px">Descarga declarada y deducida del río, 3 al 6-12</div>
   {balbars()}
-  <div class="cap"><span class="lg"><i style="background:#1c1b19;margin-left:0"></i>declarada (SMA)<i style="background:#b3261e"></i>deducida del Mn en Los Almendros (valor central)</span>. Deducida = caudal del río × (Mn río − 0,2) / Mn del efluente (995–1.371 mg/L).</div>
+  <div class="cap"><span class="lg"><i style="background:#1c1b19;margin-left:0"></i>declarada (SMA)<i style="background:#b3261e"></i>deducida del Mn en Los Almendros (valor central)</span>. Declarada: media de cada día. Deducida = masa diaria de Mn / Mn del efluente (1.000 mg/L).</div>
  </div>
 </div>
 
 <div class="brk"></div>
 <h2 style="margin-top:0">La estación DGA de Los Almendros, hora a hora (2 al 23-12)</h2>
 {chart()}
-<div class="cap">Máximo horario de conductividad específica (negro) y pH mínimo horario (rojo). La banda gris es el rango de pH apto para riego (NCh 1333, 5,5–9). En rojo, los pulsos sin descarga declarada; en gris, los declarados. DGA, estación 05722002-3; valores instantáneos provisorios bajados el 23-12-2026.</div>
-<table><thead><tr><th>Pulso en Los Almendros</th><th style="text-align:right">Pico (µS/cm)</th><th style="text-align:right">pH mín.</th><th style="text-align:right">Mn (t)</th><th>¿Declarado?</th></tr></thead><tbody>{trs}</tbody></table>
+<div class="cap">Máximo horario de conductividad específica (negro) y pH mínimo horario (rojo). La banda gris es el rango de pH apto para riego (NCh 1333, 5,5–9). En rojo, el pulso sin descarga en los balances; en gris, los que sí la tienen. DGA, estación 05722002-3; valores instantáneos provisorios bajados el 23-12-2026.</div>
+<table><thead><tr><th>Pulso en Los Almendros</th><th style="text-align:right">Pico (µS/cm)</th><th style="text-align:right">pH mín.</th><th style="text-align:right">Mn disuelto (t)</th><th>¿Hay descarga en los balances?</th></tr></thead><tbody>{trs}</tbody></table>
 
 <div class="two">
  <div>
   <h2>Cronología oficial</h2>
   <ul>
    <li><b>25-11</b>: rebalse de 6.500–8.500 m³ de solución ácida (PLS, pH 2–3) al estero San Francisco.</li>
-   <li><b>27-11 a 08-12</b>: descarga "neutralizada" continua, de hasta 648 L/s. Efluente del 03-12: Mn 1.371, Cu 602 y Cd 1,27 mg/L.</li>
+   <li><b>27-11 a 07-12</b>: descarga "neutralizada" continua, con medias diarias de hasta 648 L/s. Efluente del 03-12: Mn 1.371, Cu 602 y Cd 1,27 mg/L.</li>
    <li><b>02-12</b>: medidas provisionales de la SMA (MP-016).</li>
-   <li><b>11 y 14-12</b>: pulsos no declarados; la SMA detecta una descarga no informada el 11-12.</li>
+   <li><b>11 al 18-12</b>: rebalses y filtraciones de 10–50 L/s por horas, según los balances; la SMA detecta una descarga no informada el 11-12.</li>
    <li><b>17-12</b>: formulación de cargos D-310-2026, con una infracción gravísima, una grave y una leve.</li>
-   <li><b>19–20-12</b>: liberación de PLS desde el muro Cut Off, de 340 L/s. MP-018: el Tribunal autoriza paralizar la faena 10 días. La DGA ordena cerrar las bocatomas.</li>
+   <li><b>19–20-12</b>: liberación de solución ácida: 340 L/s según la SMA, 608 L/s según el balance posterior de la empresa. MP-018: el Tribunal autoriza paralizar la faena 10 días. La DGA ordena cerrar las bocatomas.</li>
   </ul>
  </div>
  <div>
   <h2>Qué tan firmes son las cifras</h2>
-  <p><b>Firmes:</b> caudales y fechas de las resoluciones de la SMA, composición del efluente del 03-12 y caudales DGA.</p>
-  <p><b>Estimadas:</b> la masa de manganeso. La relación entre Mn y conductividad se calibró con solo cuatro muestras (3 al 6-12). Los datos en tiempo real de la DGA son provisorios.</p>
-  <p><b>No confirmadas:</b> los 27,52 mg/L de Mn del 19-12, que dio el gobernador regional; la conductividad de ese día respalda un orden de magnitud similar.</p>
-  <div class="box"><b>Falta para cerrar el balance:</b> el informe de fiscalización DFZ-2026-3207 completo, los registros de caudal de la planta cada 5 minutos, los laboratorios de la DGA y la Seremi de Salud, y conductividad del San Francisco, que no transmitió.</div>
+  <p><b>Firmes:</b> las muestras de laboratorio de la SMA y la DGA. Los datos en tiempo real de la DGA son provisorios.</p>
+  <p><b>Declaradas, no medidas:</b> los caudales de descarga. La empresa los calcula por diferencia en el balance de la planta.</p>
+  <p><b>Estimadas:</b> la masa de manganeso. La relación entre Mn y conductividad usa 46 muestras, solo 10 en agua ya mezclada.</p>
+  <div class="box"><b>Falta para cerrar el balance:</b> el informe de fiscalización DFZ-2026-3207 completo, los registros de caudal de la planta cada 5 minutos, los laboratorios de la Seremi de Salud y más mediciones de Mn aguas abajo de Santiago.</div>
  </div>
 </div>
 
 <div class="brk"></div>
-<h2 style="margin-top:0">Pronóstico sin nuevas descargas: el Mapocho seguiría sobre el límite de riego hasta mediados de enero; el Maipo bajaría de él el 25–26-12</h2>
-<p>Modelo de transporte 1D del manganeso disuelto por 181 km, de Los Almendros a la desembocadura del Maipo, con depósito y liberación desde el lecho. Se corrieron 800 simulaciones con parámetros inciertos y se conservaron las {PR["n"]} compatibles con las muestras del 4-12 en Lo Barnechea (18,8 mg/L) y Quinta Normal (14,4 mg/L). El pulso del 19-12 llegó a El Monte en la madrugada del 20-12, consistente con los peces muertos en La Patera.</p>
+<h2 style="margin-top:0">Pronóstico sin nuevas descargas: el Mapocho volvería a su nivel previo hacia mediados de enero; el Maipo ya estaría cerca del suyo</h2>
+<p>Modelo de transporte 1D del manganeso disuelto por 181 km, de Los Almendros a la desembocadura del Maipo, con depósito y liberación desde el lecho. Se corrieron {PR["n"]} simulaciones con parámetros inciertos. El fin del episodio se mide como la vuelta a menos de 0,1 mg/L sobre el nivel previo al derrame, porque el Mapocho en Los Almendros ya traía unos 0,20–0,35 mg/L antes.</p>
 {fc_chart()}
-<div class="cap">Media diaria de Mn: mediana (línea) y rango del 10 % al 90 % de las simulaciones (banda). Hasta el 23-12 es reconstrucción con datos observados en Los Almendros; desde el 24-12, pronóstico. La línea punteada es el límite de riego (NCh 1333, 0,2 mg/L).</div>
-<table><thead><tr><th>Punto</th><th>Llegada del pulso del 19-12</th><th style="text-align:right">Pico (mg/L)</th><th style="text-align:right">24-12 (mg/L)</th><th style="text-align:right">31-12 (mg/L)</th><th>Bajo 0,2 mg/L desde (rango 10–90 %)</th></tr></thead><tbody>{fctr}</tbody></table>
+<div class="cap">Media diaria de Mn: mediana (línea) y rango del 10 % al 90 % de las simulaciones (banda). Incluye el Mn previo. Hasta el 23-12 es reconstrucción con datos observados en Los Almendros; desde el 24-12, pronóstico. La línea punteada es el límite de riego (NCh 1333, 0,2 mg/L).</div>
+<table><thead><tr><th>Punto</th><th>Llegada del pulso del 19-12</th><th style="text-align:right">Pico (mg/L)</th><th style="text-align:right">24-12 (mg/L)</th><th style="text-align:right">31-12 (mg/L)</th><th>Vuelve a su nivel previo (+0,1) desde (10–90 %)</th></tr></thead><tbody>{fctr}</tbody></table>
 <div class="two">
  <div>
   <h2>Dónde quedó el manganeso</h2>
   <ul>
-   <li><b>Al mar: unas {nf(BUD["mar"][1],0)} t</b> ({nf(BUD["mar"][0],0)}–{nf(BUD["mar"][2],0)}) de las {nf(BUD["entrada"][1],0)} t que pasaron por Los Almendros.</li>
-   <li><b>A los canales de riego: unas {nf(BUD["canales"][1],0)} t</b> ({nf(BUD["canales"][0],0)}–{nf(BUD["canales"][2],0)}) antes del cierre de las 19 bocatomas el 19-12, si sacaban 3–10 m³/s. Ese manganeso terminó en suelos agrícolas.</li>
-   <li><b>En el lecho al 23-12: unas {nf(BED[1],0)} t</b> ({nf(BED[0],0)}–{nf(BED[2],0)}) que pueden volver al agua; otras {nf(BUD["perm"][1],0)} t quedarían fijadas.</li>
+   <li><b>Al mar: unas {nf(BUD["mar"][1],0)} t</b> ({nf(BUD["mar"][0],0)}–{nf(BUD["mar"][2],0)}) de las {nf(BUD["entrada"][1],0)} t que habrían pasado por Los Almendros al 21-01.</li>
+   <li><b>A los canales de riego: unas {nf(BUD["canales"][1]+1e-6,0)} t</b> ({nf(BUD["canales"][0],0)}–{nf(BUD["canales"][2],0)}) antes del cierre de las 19 bocatomas el 19-12, si sacaban 3–10 m³/s.</li>
+   <li><b>En el lecho al 23-12: unas {nf(BED[1],0)} t</b> ({nf(BED[0],0)}–{nf(BED[2],0)}) que pueden volver al agua; otras {nf(BUD["perm"][1],0)} t quedarían fijadas. Este reparto depende de tasas de depósito supuestas.</li>
   </ul>
-  <div class="box"><b>Recomendación:</b> no reabrir las bocatomas de Peñaflor y Talagante hasta medir Mn bajo 0,2 mg/L en el canal; según el modelo no ocurriría antes de enero. Medir Mn en Los Almendros cada 2–3 días es el dato que más acotaría el pronóstico.</div>
+  <div class="box"><b>Recomendación:</b> medir Mn en los canales antes de reabrir las bocatomas. Medir Mn en Los Almendros cada 2–3 días es el dato que más acotaría el pronóstico.</div>
  </div>
  <div>
-  <h2>Validación con la DGA aguas abajo</h2>
-  <p><b>Mapocho en Rinconada de Maipú:</b> 19–36 m³/s (media 26,6); el modelo da ~26. La dilución en el Mapocho es correcta.</p>
-  <p><b>Maipo en Cabimbao:</b> 156–236 m³/s (media 200), más de lo supuesto al inicio (55–120). Con el caudal real, las concentraciones en el Maipo quedan en la mitad y la fecha bajo 0,2 mg/L se adelanta de principios de enero al 25–26-12. El Mapocho no cambia.</p>
-  <p><b>Límites:</b> Cabimbao no transmitió conductividad, pH ni oxígeno, así que el paso del pulso no se puede verificar en la calidad del agua. Los aportes de las plantas de tratamiento y los canales son supuestos. El modelo no simula pH ni cobre.</p>
+  <h2>Contraste con mediciones</h2>
+  <p><b>Caudal:</b> en Rinconada de Maipú la DGA midió 26,6 m³/s de media y el modelo da ~26. El aporte del Maipo se ajustó a los 200 m³/s medidos en Cabimbao.</p>
+  <p><b>Mn en Hualtatas, 17-12:</b> medido 0,68 mg/L; modelo 0,78 (0,65–0,90).</p>
+  <p><b>Mn en el canal Las Mercedes, 7-12:</b> medido 5,74 mg/L; modelo 2,3 (1,5–4,2). Aquí el modelo falla, así que los horarios de llegada aguas abajo de Santiago son inciertos.</p>
+  <p><b>Límites:</b> los aportes de las plantas de tratamiento y los canales son supuestos. El modelo no simula pH ni cobre.</p>
  </div>
 </div>
 
-<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7), ESA Copernicus Sentinel-2 L2A, OpenStreetMap, prensa (BioBio, Interferencia, CIPER, El Mostrador, CNN Chile, T13). Informe interactivo: gaolivaresm.github.io/mapocho-2026 · datos, código y método: github.com/gaolivaresm/mapocho-2026. Estimación independiente, no oficial.</div>
+<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7; Laboratorio Ambiental), Minería Transparente (serie de 30 minutos de la DGA, CC BY 4.0), ESA Copernicus Sentinel-2 L2A, OpenStreetMap. Informe interactivo: gaolivaresm.github.io/mapocho-2026 · datos, código y método: github.com/gaolivaresm/mapocho-2026. Estimación independiente, no oficial.</div>
 </body></html>"""
 open(f"{B}/report/resumen_ejecutivo.html", "w").write(html)
 print("ok")

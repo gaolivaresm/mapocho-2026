@@ -7,7 +7,7 @@ d = pd.read_csv(DATA / "dga" / "dga_aguas_abajo_horario.csv", parse_dates=["t"])
 d = d[d.t < "2026-12-24"]; g = d.groupby(d.t.dt.date)
 # rangos del modelo: Rinconada = Los Almendros + Arrayán + San Carlos + Zanjón + La Farfana; Cabimbao = Mapocho + Maipo
 BANDS = {"Q_rinconada": [("modelo", 16, 32, .35)],
-         "Q_cabimbao": [("supuesto inicial (v1)", 50, 125, .15), ("modelo corregido (v2)", 165, 225, .35)]}
+         "Q_cabimbao": [("modelo (ajustado a este dato)", 165, 225, .35)]}
 fig, axs = plt.subplots(1, 2, figsize=(11, 4))
 for ax, col, tit, ymax in zip(axs, ["Q_rinconada", "Q_cabimbao"], ["Mapocho en Rinconada de Maipú", "Maipo en Cabimbao"], [40, 250]):
     s = g[col].agg(["min", "mean", "max"]).dropna(); x = range(len(s))
