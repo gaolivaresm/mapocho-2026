@@ -1,10 +1,23 @@
 inicio,fin,caudal_L_s,volumen_m3,descripcion,fuente,url
-2026-11-25 03:40,2026-11-25 06:30,,6500-8500,Rebalse de PLS (pH 2-3) sin caudalímetro; cifra anterior 5.600 m³,Anglo American informe de contingencia citado por SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-11-27 22:00,2026-12-02 17:00,150,,Descarga de solución neutralizada al estero San Francisco (150 L/s inspección SMA 01-12),SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-02 17:00,2026-12-03 00:00,500,,Descarga neutralizada,Anglo American vía SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-03 00:00,2026-12-04 00:00,596,,Descarga neutralizada,SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-04 00:00,2026-12-06 00:00,648,,Descarga neutralizada (05-12 corregido desde 409; caudalímetro fuera de servicio 28-11 a 04-12),SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-06 00:00,2026-12-07 00:00,584,,Descarga neutralizada,SMA D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-07 00:00,2026-12-08 00:00,300,,Cola de la descarga (supuesto de escalón usado en balance.py; sin cifra declarada exacta),supuesto,
-2026-12-08 00:00,2026-12-09 11:00,50,,Descarga neutralizada (~50 L/s declarados 08-12 23:00 a 09-12 11:00),Anglo American vía SMA,https://snifa.sma.gob.cl/General/Descargar/2060100101657
-2026-12-19 00:00,2026-12-20 23:51,340 (baja a 56),25000-40000,Liberación de PLS desde muro Cut Off; cese informado 20-12 23:51,SMA MP-018-2026,https://snifa.sma.gob.cl/General/Descargar/2061200101770
+2026-11-25 03:40,2026-11-25 06:30,,6500-8500,Rebalse de solución ácida (pH 2-3) sin caudalímetro; cifra anterior 5.600 m³,Titular citado en la formulación de cargos D-310-2026,https://snifa.sma.gob.cl/General/Descargar/2060100101657
+2026-11-27 14:00,2026-11-28 14:00,23.892,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-11-28 14:00,2026-11-29 14:00,87.041,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-11-29 14:00,2026-11-30 14:00,86.398,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-11-30 14:00,2026-12-01 14:00,189.787,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-01 14:00,2026-12-02 14:00,328.544,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-02 14:00,2026-12-03 14:00,384.436,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-03 14:00,2026-12-04 14:00,595.994,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-04 14:00,2026-12-05 14:00,647.579,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-05 14:00,2026-12-06 14:00,583.870,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-06 14:00,2026-12-07 14:00,38.862,,Media de 24 h calculada por balance,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-08 23:00,2026-12-09 11:00,52.0,,Horario de la formulación de cargos (~50 L/s); la planilla da 26 L/s como media de 24 h,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-11 11:00,2026-12-11 15:30,28.0,,Rebalse de la canaleta de relaves (100 m³/h); sin medición directa,Titular; planillas de balance del 11 y 12-12-2026,https://snifa.sma.gob.cl/General/Descargar/2072100009379
+2026-12-13 08:15,2026-12-13 11:15,20.0,,Rotura de la línea de 24 pulgadas; sin medición directa,Titular; planilla de balance del 13-12-2026,https://snifa.sma.gob.cl/General/Descargar/2072100009386
+2026-12-14 00:15,2026-12-14 01:00,36.0,,Falla de bombas (130 m³/h); criterio del titular,Titular; planilla de balance del 15-12-2026,https://snifa.sma.gob.cl/General/Descargar/2072100009389
+2026-12-14 09:00,2026-12-14 18:00,50.0,,Descarga desde los diques de contención; criterio del titular,Titular; planilla de balance del 15-12-2026,https://snifa.sma.gob.cl/General/Descargar/2072100009389
+2026-12-17 08:00,2026-12-17 17:00,20.0,,Filtración desde el dique de contención; sin medición directa,Titular; planillas de balance del 17 y 18-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009396
+2026-12-17 17:00,2026-12-18 03:00,10.0,,Filtración desde el dique de contención; sin medición directa,Titular; planilla de balance del 18-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009396
+2026-12-19 00:00,2026-12-19 14:00,608.0,,Rebalse de solución ácida desde los diques; estimado por balance. La SMA consignó 340 L/s en MP-018,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-19 14:00,2026-12-19 18:00,594.0,,Solución ácida,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-19 18:00,2026-12-20 14:00,451.0,,381 L/s de solución ácida y 70 de agua neutralizada,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
+2026-12-20 14:00,2026-12-21 00:00,175.0,,130 L/s de solución ácida y 45 de agua neutralizada; fin informado 23:50,Titular; planilla de balance del 22-12-2026,https://snifa.sma.gob.cl/General/Descargar/2071200009413
