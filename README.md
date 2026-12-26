@@ -2,7 +2,7 @@
 
 Estimación independiente, reproducible y abierta a revisión del vertido de solución minera de la faena Los Bronces (Anglo American Sur) al estero San Francisco y al río Mapocho entre el 25-11 y el 21-12-2026, con documentos y datos públicos de la SMA, la DGA, Sentinel-2 y OpenStreetMap.
 
-> **Estado:** versión 2.0.0 (26-12-2026), preliminar, con datos al 23-12-2026. Corrige resultados de la versión 1: ver [CHANGELOG.md](CHANGELOG.md). No es una cifra oficial. Los datos de la DGA son provisorios. Buscamos revisión crítica: ver [CONTRIBUTING.md](CONTRIBUTING.md).
+> **Estado:** versión 2.0.1 (26-12-2026), preliminar, con datos al 23-12-2026. Corrige resultados de la versión 1: ver [CHANGELOG.md](CHANGELOG.md). No es una cifra oficial. Los datos de la DGA son provisorios. Buscamos revisión crítica: ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 *English summary below.*
 
@@ -15,7 +15,7 @@ Estimación independiente, reproducible y abierta a revisión del vertido de sol
 | Mn total, con partículas | del orden de 340 t | Razón total/disuelto de las muestras |
 | Descargas que los balances no registran | 2 (26 a 27-11 y madrugada del 11-12) | Muestras SMA y conductividad DGA |
 | Mapocho de vuelta a su nivel previo (+0,1 mg/L de Mn) | mediados de enero de 2027 | Modelo 1D de transporte, 800 simulaciones |
-| Maipo de vuelta a su nivel previo (+0,1 mg/L de Mn) | 23 a 24-12-2026 | Mismo modelo, con caudal medido en Cabimbao |
+| Maipo de vuelta a su nivel previo (+0,1 mg/L de Mn) | 23 a 24-12-2026, solo Mn disuelto y con un nivel previo supuesto | Mismo modelo, con caudal medido en Cabimbao |
 
 Los rangos entre paréntesis son percentiles 10–90 de las simulaciones. Dependen de los rangos supuestos para cada parámetro.
 
@@ -28,7 +28,7 @@ data/
   dga/        series DGA en tiempo real (Los Almendros, San Francisco, Arrayán, Rinconada, Cabimbao)
   cr2/        caudales diarios históricos (CR2 / CAMELS-CL)
   sma/        caudales declarados en los balances (MP-016-2026) y lista de documentos con SHA-256
-  muestras/   mn_oficial.csv: laboratorio SMA y DGA (se usa); mn_muestras.csv: citas de prensa (contexto)
+  muestras/   laboratorio SMA y DGA (se usa), Maipo CAC-PUCV (contraste) y citas de prensa (contexto)
   osm/        cauces de OpenStreetMap (Overpass)
 scripts/      todo el cálculo (Python)
 results/      salidas derivadas: balance, satélite, modelo
@@ -53,7 +53,7 @@ Pasos, desde la raíz del repositorio:
 | --- | --- | --- | --- |
 | 1. Cauce encadenado (OSM) | `python scripts/cadena.py` | segundos | `results/modelo/cadena.json` |
 | 2. Modelo Monte Carlo | `python scripts/modelo.py 800` | ~2 min con 2 núcleos | `work/mc.pkl` |
-| 3. Resúmenes y contraste con mediciones | `python scripts/analiza.py` | segundos | `results/modelo/pronostico.json`, `contraste_mediciones.csv` |
+| 3. Resúmenes y contraste con mediciones | `python scripts/analiza.py` | segundos | `results/modelo/pronostico.json`, `contraste_*.csv` |
 | 4. Balance de Mn y pulsos | `python scripts/balance.py` | segundos | `results/balance/` |
 | 5. Sensibilidad | `python scripts/sens.py` | segundos | `results/modelo/sensibilidad.csv` |
 | 6. Datos del informe y arribos | `python scripts/build_pron.py` | segundos | `report/pron.json`, `results/modelo/arribo_1912.json` |
@@ -81,6 +81,7 @@ El portal de la DGA no permite descarga automatizada y exige captcha. Cada serie
 - Los caudales de descarga son los que declaró la empresa. Los calcula por diferencia en el balance de la planta; no los mide.
 - La relación entre Mn y conductividad usa 46 muestras, pero solo 10 en agua ya mezclada. Antes del 2-12 la estación no tiene conductividad y se usan muestras tomadas aguas arriba.
 - El modelo no reproduce la muestra del canal Las Mercedes del 7-12: la DGA midió 5,74 mg/L y el modelo da 2,3 (1,5–4,2). Los horarios de llegada aguas abajo de Santiago tienen esa incertidumbre.
+- En el Maipo cerca del mar, el CAC-PUCV midió 0,51–1,08 mg/L de Mn total el 20-12, y el modelo da 0,11–0,29 mg/L de Mn disuelto a las 12:00. No son comparables directamente, pero el nivel previo del Maipo (~0,05 mg/L) es un supuesto que estas muestras no respaldan.
 - La fecha de retorno depende sobre todo de qué tan rápido se agota el Mn que sigue entrando por Los Almendros, que es un supuesto.
 - El modelo transporta solo Mn disuelto: no simula pH, cobre ni precipitación química.
 - Aportes de plantas de tratamiento y extracción de canales son supuestos.
@@ -127,6 +128,6 @@ Lo más valioso ahora: muestras de Mn (con fecha, hora y punto) aguas abajo de S
 
 Open, reproducible estimate of the 2026 mining-solution discharge from the Los Bronces mine (Anglo American Sur) into the San Francisco creek and the Mapocho river (Santiago, Chile), using only public data (Chilean environmental regulator SMA, water authority DGA real-time gauges, Sentinel-2, OpenStreetMap).
 
-Key results (v2.0.0): the operator's own water balances add up to 340,000 m³ of process solution between 27 Nov and 20 Dec 2026, plus a 6,500–8,500 m³ overflow on 25 Nov. About 271 t of dissolved manganese above the pre-spill level (10–90% range 244–298 t) passed the Los Almendros gauge, estimated from regulator and water-authority laboratory samples and hourly conductivity. Two releases (26–27 Nov and the early hours of 11 Dec) are absent from those balances. A 1D advection–dispersion model with bed exchange (800 Monte Carlo runs) puts the Mapocho back within 0.1 mg/L of its pre-spill level around mid-January 2027, and the Maipo around 23–24 Dec. Version 2 corrects several version 1 results; see `CHANGELOG.md` (Spanish).
+Key results (v2.0.1): the operator's own water balances add up to 340,000 m³ of process solution between 27 Nov and 20 Dec 2026, plus a 6,500–8,500 m³ overflow on 25 Nov. About 271 t of dissolved manganese above the pre-spill level (10–90% range 244–298 t) passed the Los Almendros gauge, estimated from regulator and water-authority laboratory samples and hourly conductivity. Two releases (26–27 Nov and the early hours of 11 Dec) are absent from those balances. A 1D advection–dispersion model with bed exchange (800 Monte Carlo runs) puts the Mapocho back within 0.1 mg/L of its pre-spill level around mid-January 2027, and the Maipo around 23–24 Dec; the Maipo date holds only for dissolved manganese and rests on an assumed pre-spill level. Version 2 corrects several version 1 results; see `CHANGELOG.md` (Spanish).
 
 The full method is in `docs/metodo.md` (Spanish). Issues and pull requests in English are welcome.

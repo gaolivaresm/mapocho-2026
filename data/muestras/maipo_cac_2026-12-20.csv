@@ -1,0 +1,5 @@
+punto,punto_upla,origen,este_utm19s_aprox,norte_utm19s_aprox,km_modelo_aprox,fecha,hora,mn_total_pucv_mg_L,mn_total_upla_mg_L,cu_total_pucv_mg_L,cu_total_upla_mg_L,al_total_upla_mg_L,fe_total_upla_mg_L,ce_uS_cm,ph,sdt_mg_L,temp_C
+P1,M1,Río Maipo,281490,6262840,134.5,2026-12-20,,0.509,0.970,0.205,0.541,,,950,6.5,450,24.1
+P2,M2,Pozo APR Cuncumén,,,,2026-12-20,,1.004,0.403,<0.050,0.038,,,2100,6.8,1110,22.4
+P3,M3,Río Maipo,258900,6275700,176.8,2026-12-20,,0.741,1.080,0.764,0.098,8.391,8.630,840,6.9,420,20.8
+P4,M4,Río Maipo,260500,6271600,172.2,2026-12-20,,0.662,0.63,0.378,0.282,,,890,6.8,440,22.3

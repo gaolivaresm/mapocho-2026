@@ -1,6 +1,6 @@
 # Memoria de cálculo y método — Derrame Los Bronces–Mapocho 2026
 
-Versión 2.0.0 · 26-12-2026 · datos públicos al 23-12-2026 · estimación independiente y preliminar, no oficial.
+Versión 2.0.1 · 26-12-2026 · datos públicos al 23-12-2026 · estimación independiente y preliminar, no oficial.
 
 ## Objetivo y resultados
 
@@ -16,7 +16,7 @@ Todos los cálculos usan documentos originales: balances y muestras que la empre
 | Mn total, con partículas | del orden de 340 t | Razón total/disuelto de las muestras |
 | Descargas sin registro en los balances | 2 (26 a 27-11 y madrugada del 11-12) | Muestras SMA y conductividad DGA |
 | Mapocho de vuelta a su nivel previo (+0,1 mg/L) | mediados de enero de 2027 | Modelo 1D, 800 simulaciones |
-| Maipo de vuelta a su nivel previo (+0,1 mg/L) | 23 a 24-12-2026 | Modelo 1D, caudal medido en Cabimbao |
+| Maipo de vuelta a su nivel previo (+0,1 mg/L) | 23 a 24-12-2026, solo Mn disuelto y con un nivel previo supuesto | Modelo 1D, caudal medido en Cabimbao |
 
 ## Fuentes de datos
 
@@ -170,7 +170,7 @@ El exceso de 10–13 puntos sobre el control es consistente con turbidez por fl�
 
 ## Modelo de transporte aguas abajo
 
-Un modelo 1D de volúmenes finitos con intercambio con el lecho, (`scripts/modelo.py`), corrido 800 veces con parámetros inciertos, pronostica que el Mapocho vuelve a su nivel previo hacia mediados de enero y que el Maipo ya estaba cerca del suyo el 23 a 24-12. El modelo sigue por separado el Mn previo al derrame y el exceso.
+Un modelo 1D de volúmenes finitos con intercambio con el lecho (`scripts/modelo.py`), corrido 800 veces con parámetros inciertos, pronostica que el Mapocho vuelve a su nivel previo hacia mediados de enero y que el Maipo ya estaba cerca del suyo el 23 a 24-12. Lo del Maipo es menos seguro, porque su nivel previo es un supuesto. El modelo sigue por separado el Mn previo al derrame y el exceso.
 
 **Dominio.** 181 km de cauce desde Los Almendros (km 0) por el Mapocho hasta la confluencia con el Maipo (km 92,6, cerca de El Monte) y por el Maipo hasta la desembocadura en Llolleo–Santo Domingo (km 180,6). Trazado de OpenStreetMap encadenado por `scripts/cadena.py`. Celdas de Δx = 500 m (362 celdas), paso de tiempo Δt = 120 s, simulación horaria del 25-11-2026 al 22-01-2027.
 
@@ -262,6 +262,16 @@ El modelo reproduce la dilución medida en Rinconada de Maipú y casi todas las 
 
 En Las Mercedes, el modelo daba 4,8 mg/L (3,7–6,0) unas 8 horas antes. El agua podría viajar más lento que en el modelo o demorarse en el canal, y el sitio exacto de la muestra no se comparó con la bocatoma. Los horarios de llegada aguas abajo de Santiago tienen esa incertidumbre.
 
+**Mn total en el Maipo, 20-12.** El Centro de Acción Climática de la PUCV tomó tres muestras del río entre Cuncumén y la desembocadura ([informe preliminar del 24-12](https://www.biobiochile.cl/static/documentos/2026/12/rio-maipo.pdf)). Solo sirven de contraste y no entran en los cálculos (`results/modelo/contraste_maipo_2026-12-20.csv`):
+
+| Punto (km aproximado) | Mn total medido, PUCV / UPLA | Mn disuelto del modelo a las 12:00 (p10–p90) |
+| --- | --- | --- |
+| P1 (134,5) | 0,51 / 0,97 | 0,29 (0,11–1,51) |
+| P4 (172,2) | 0,66 / 0,63 | 0,11 (0,09–0,15) |
+| P3 (176,8) | 0,74 / 1,08 | 0,11 (0,09–0,14) |
+
+Los valores no son comparables directamente. Lo medido incluye partículas, el informe no da la hora y los dos laboratorios difieren. En el modelo, el pulso del 19-12 llega a P1 en la tarde del 20 y a P4 y P3 esa noche. Si las muestras son anteriores, el agua viajó más rápido que en el modelo o el Mn ya estaba ahí. El modelo supone 0,05 mg/L en el Maipo antes de la confluencia, sin mediciones que lo sostengan. El informe tampoco atribuye el Mn a un origen, y no hay muestras previas en esos puntos.
+
 Cabimbao no transmitió conductividad, pH ni oxígeno del 15 al 24-12, así que el paso del pulso no se pudo verificar en la calidad del agua. El 19-12 entre las 22:00 y las 23:00 el caudal en Rinconada cayó ~7 m³/s de golpe sin cambio en Los Almendros; no tiene explicación con los datos disponibles.
 
 ## Incertidumbres y supuestos
@@ -276,7 +286,7 @@ La mayor incertidumbre de las toneladas es la relación Mn–conductividad y el 
 | Mn en partículas | No modelado | El total supera al disuelto; mucho más el 20-12 |
 | Tramo 25-11 a 02-12 | Sin CE en la estación; escalado desde la junta | ±13 % de 88 t |
 | Valores DGA en tiempo real | Provisorios, sin validar | Pueden cambiar al validarse |
-| Mn previo aguas abajo de Los Almendros | Supuesto | Fecha de retorno |
+| Mn previo aguas abajo de Los Almendros | Supuesto; las muestras del 20-12 en el Maipo no lo respaldan | Fecha de retorno, sobre todo en el Maipo |
 | Decaimiento τ_fc de la cola | Supuesto (4–20 d) | Principal factor de la fecha de retorno |
 | Aportes de plantas de tratamiento y canales | Supuestos | Dilución en el valle y masa a canales |
 | Dispersión numérica del esquema (~200 m²/s) | Mayor que la dispersión física supuesta | Suaviza los pulsos cortos |
