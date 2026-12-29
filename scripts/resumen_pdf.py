@@ -72,7 +72,7 @@ def fc_chart(W=720, H=205):
     g = []
     for v in (0.1, 0.2, 0.5, 1, 2, 5, 10, 20):
         g.append(f'<line x1="{L}" x2="{W-R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="{"#b3261e" if v == 0.2 else "#e4e1da"}" {"stroke-dasharray=\"4 3\"" if v == 0.2 else ""}/><text x="{L-5}" y="{Y(v)+3:.1f}" text-anchor="end">{nf(v, 0 if v >= 1 else 1)}</text>')
-    it = days.index("2026-12-24")
+    it = days.index("2026-12-29")
     g.append(f'<rect x="{X(it):.1f}" y="{T}" width="{W-R-X(it):.1f}" height="{H-T-Bt}" fill="#8a8a8a" opacity=".08"/><text x="{X(it)+4:.1f}" y="{T+10}">pronóstico →</text>')
     for name, lab, col, _ in SER:
         j = PR["pts"].index(name)
@@ -80,7 +80,7 @@ def fc_chart(W=720, H=205):
         band = "M" + "L".join(f"{X(k):.1f},{Y(v):.1f}" for k, v in enumerate(p90)) + "L" + "L".join(f"{X(k):.1f},{Y(v):.1f}" for k, v in reversed(list(enumerate(p10)))) + "Z"
         g.append(f'<path d="{band}" fill="{col}" opacity=".13"/>')
         g.append(f'<path d="M' + "L".join(f"{X(k):.1f},{Y(v):.1f}" for k, v in enumerate(p50)) + f'" fill="none" stroke="{col}" stroke-width="1.4"/>')
-        g.append(f'<text x="{W-R+5}" y="{Y(p50[-1])+(-9 if lab=="Santiago" else 11 if lab=="Talagante" else 3):.1f}" class="lab" style="fill:{col}">{lab}</text>')
+        g.append(f'<text x="{W-R+5}" y="{Y(p50[-1])+(-9 if lab=="Santiago" else -6 if lab=="Talagante" else 10):.1f}" class="lab" style="fill:{col}">{lab}</text>')
     g.append(f'<text x="{X(it)+6:.1f}" y="{Y(0.2)-3:.1f}" style="fill:#b3261e">límite de riego 0,2</text>')
     for k, d in enumerate(days):
         if d[8:10] in ("15", "20", "25", "01", "10", "20") and (d[5:7] == "12" or d[8:10] in ("01", "10", "20")):
@@ -101,13 +101,13 @@ BUD = PR["bud"]; BED = PR["bed23_tot"]
 
 html = f"""<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Resumen ejecutivo — Derrame Los Bronces–Mapocho</title>
 <style>
-@page {{ size: A4; margin: 15mm 16mm 14mm; }}
+@page {{ size: A4; margin: 14mm 16mm 11mm; }}
 * {{ box-sizing: border-box; }}
 body {{ font-family: "DejaVu Serif", Georgia, serif; color: #1c1b19; font-size: 9.6pt; line-height: 1.42; margin: 0; }}
 .sans, h2, .kpi .l, .kick, table, .cap, svg text {{ font-family: "DejaVu Sans", Helvetica, Arial, sans-serif; }}
 .kick {{ font-size: 7.8pt; color: #6b6760; letter-spacing: .02em; }}
 h1 {{ font-size: 20pt; line-height: 1.12; margin: 4px 0 8px; font-weight: 700; }}
-h2 {{ font-size: 10.5pt; margin: 14px 0 5px; padding-top: 6px; border-top: 1px solid #1c1b19; }}
+h2 {{ font-size: 10.5pt; margin: 12px 0 5px; padding-top: 6px; border-top: 1px solid #1c1b19; }}
 p {{ margin: 0 0 6px; }}
 .lead {{ font-size: 10.6pt; }}
 .kpis {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 10px 0 4px; border-top: 2px solid #1c1b19; padding-top: 7px; }}
@@ -123,7 +123,7 @@ ul {{ margin: 0 0 6px; padding-left: 15px; }} li {{ margin-bottom: 3.5px; }}
 svg text {{ font-size: 8px; fill: #6b6760; }} svg text.lab {{ fill: #1c1b19; font-size: 8.5px; }}
 table {{ width: 100%; border-collapse: collapse; font-size: 7.9pt; margin-top: 4px; }}
 th {{ text-align: left; font-weight: 600; border-bottom: 1px solid #1c1b19; padding: 3px 4px; }}
-td {{ border-bottom: 1px solid #e4e1da; padding: 3px 4px; }}
+td {{ border-bottom: 1px solid #e4e1da; padding: 2px 4px; }}
 td.n {{ text-align: right; font-variant-numeric: tabular-nums; }}
 td.no {{ color: #b3261e; font-weight: 700; }}
 .box {{ background: #f4f2ed; padding: 7px 9px; font-size: 8.6pt; }}
@@ -132,20 +132,20 @@ td.no {{ color: #b3261e; font-weight: 700; }}
 .lg i {{ display: inline-block; width: 9px; height: 9px; margin: 0 3px -1px 8px; }}
 </style></head><body>
 
-<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · versión 2.0.1, 26 de diciembre de 2026 · datos al 23 de diciembre · estimación preliminar</div>
+<div class="kick">RESUMEN EJECUTIVO · Derrame minero de Los Bronces en el río Mapocho · versión 2.1, 29 de diciembre de 2026 · datos al 29 de diciembre · estimación preliminar</div>
 <h1>Unos 0,35 millones de m³ de solución minera y 240–300 t de manganeso disuelto llegaron al Mapocho entre el 25 de noviembre y el 21 de diciembre</h1>
-<p class="lead">Anglo American Sur descargó solución ácida y "neutralizada" de Los Bronces al estero San Francisco en tres episodios. Esta versión usa solo documentos originales: los balances y las muestras que la empresa entregó a la SMA, y el laboratorio y las estaciones de la DGA. Esos datos muestran dos descargas que los balances no registran: una entre el 26 y el 27-11, y otra en la madrugada del 11-12. Sin nuevas descargas, el Mapocho volvería a su nivel previo de manganeso hacia mediados de enero.</p>
+<p class="lead">Anglo American Sur descargó solución ácida y "neutralizada" de Los Bronces al estero San Francisco en tres episodios. Esta versión usa solo documentos originales: los balances y las muestras que la empresa entregó a la SMA, y el laboratorio y las estaciones de la DGA. Esos datos muestran dos descargas que los balances no registran: una entre el 26 y el 27-11, y otra en la madrugada del 11-12. Con los datos al 29-12, el Mapocho alto volvería a su nivel previo de manganeso hacia el 2 de enero (27-12 a 7-01); la filtración desde los diques puede atrasarlo hasta una semana.</p>
 
 <div class="kpis">
  <div class="kpi"><div class="v">340 mil m³</div><div class="l">volumen declarado, 27-11 a 20-12, más 6.500–8.500 m³ del rebalse del 25-11</div></div>
- <div class="kpi"><div class="v">244–298 t</div><div class="l">manganeso disuelto que pasó por Los Almendros sobre el nivel previo; con partículas, del orden de 340 t</div></div>
+ <div class="kpi"><div class="v">243–297 t</div><div class="l">manganeso disuelto que pasó por Los Almendros sobre el nivel previo; con partículas, del orden de 340 t</div></div>
  <div class="kpi"><div class="v r">48 mg/L</div><div class="l">Mn disuelto cerca de San Enrique el 19-12 (SMA); el límite de riego es 0,2 mg/L</div></div>
  <div class="kpi"><div class="v r">2 descargas</div><div class="l">sin registro en los balances de la empresa (26 a 27-11 y madrugada del 11-12)</div></div>
 </div>
 
 <h2>Hallazgos principales</h2>
 <ul>
-<li><b>El río llevó menos manganeso que el que se obtiene de lo declarado.</b> Entre el 27-11 y el 7-12, el volumen declarado por la concentración del efluente da 211–351 t; por Los Almendros pasaron unas 182 t (160–203). Puede haber manganeso que precipitó, un efluente menos concentrado o un caudal real menor. No hay señal de subdeclaración en esos días.</li>
+<li><b>El río llevó menos manganeso que el que se obtiene de lo declarado.</b> Entre el 27-11 y el 7-12, el volumen declarado por la concentración del efluente da 211–351 t; por Los Almendros pasaron unas 181 t (160–203). Puede haber manganeso que precipitó, un efluente menos concentrado o un caudal real menor. No hay señal de subdeclaración en esos días.</li>
  <li><b>Dos descargas no figuran en los balances.</b> Entre el 26 y el 27-11, la conductividad bajo la faena subió de 1.490 a 2.910 µS/cm mientras los balances registran 0 L/s; una parte podría ser cola del rebalse del 25-11. El 11-12, de 01:00 a 11:00, la conductividad en Los Almendros llegó a 637 µS/cm sobre una base de ~260.</li>
  <li><b>La liberación del 19 al 20-12 fue el episodio más ácido.</b> Llegó a Los Almendros entre las 07:00 y las 08:00 del 19-12 y el pH bajó hasta 4,2. La empresa declaró 78 mil m³. Los datos del río son compatibles con el término que informó, las 23:50 del 20-12.</li>
  <li><b>El río siguió trayendo manganeso entre pulsos.</b> Del 10 al 18-12 el agua mezclada traía 0,9–1,3 mg/L con conductividad y pH normales. Puede venir del lecho o de filtraciones pequeñas; los datos no permiten separarlos.</li>
@@ -192,10 +192,10 @@ td.no {{ color: #b3261e; font-weight: 700; }}
 </div>
 
 <div class="brk"></div>
-<h2 style="margin-top:0">Pronóstico sin nuevas descargas: el Mapocho volvería a su nivel previo hacia mediados de enero; en el Maipo es menos seguro</h2>
-<p>Modelo de transporte 1D del manganeso disuelto por 181 km, de Los Almendros a la desembocadura del Maipo, con depósito y liberación desde el lecho. Se corrieron {PR["n"]} simulaciones con parámetros inciertos. El fin del episodio se mide como la vuelta a menos de 0,1 mg/L sobre el nivel previo al derrame, porque el Mapocho en Los Almendros ya traía unos 0,20–0,35 mg/L antes.</p>
+<h2 style="margin-top:0">Pronóstico: el Mapocho alto volvería a su nivel previo hacia el 2 de enero; la filtración desde los diques puede atrasarlo una semana</h2>
+<p>Modelo de transporte 1D del manganeso disuelto por 181 km, de Los Almendros a la desembocadura del Maipo, con depósito y liberación desde el lecho y pérdida de Mn disuelto. Se corrieron {PR["n_previo"]} simulaciones con parámetros inciertos, cada una con un peso según su ajuste a 10 muestras DGA del 18 al 22-12. Desde el 23-12 la entrada es el Mn de Aguas Andinas en San Enrique; el caudal futuro sale del deshielo. El fin del episodio es la vuelta a menos de 0,1 mg/L sobre el nivel previo (0,20–0,35 mg/L en Los Almendros).</p>
 {fc_chart()}
-<div class="cap">Media diaria de Mn: mediana (línea) y rango del 10 % al 90 % de las simulaciones (banda). Incluye el Mn previo. Hasta el 23-12 es reconstrucción con datos observados en Los Almendros; desde el 24-12, pronóstico. La línea punteada es el límite de riego (NCh 1333, 0,2 mg/L).</div>
+<div class="cap">Media diaria de Mn: mediana (línea) y rango del 10 % al 90 % de las simulaciones (banda). Incluye el Mn previo. Hasta el 29-12 es reconstrucción con datos observados en Los Almendros; después, pronóstico. La línea punteada es el límite de riego (NCh 1333, 0,2 mg/L).</div>
 <table><thead><tr><th>Punto</th><th>Llegada del pulso del 19-12</th><th style="text-align:right">Pico (mg/L)</th><th style="text-align:right">24-12 (mg/L)</th><th style="text-align:right">31-12 (mg/L)</th><th>Vuelve a su nivel previo (+0,1) desde (10–90 %)</th></tr></thead><tbody>{fctr}</tbody></table>
 <div class="two">
  <div>
@@ -203,21 +203,21 @@ td.no {{ color: #b3261e; font-weight: 700; }}
   <ul>
    <li><b>Al mar: unas {nf(BUD["mar"][1],0)} t</b> ({nf(BUD["mar"][0],0)}–{nf(BUD["mar"][2],0)}) de las {nf(BUD["entrada"][1],0)} t que habrían pasado por Los Almendros al 21-01.</li>
    <li><b>A los canales de riego: unas {nf(BUD["canales"][1]+1e-6,0)} t</b> ({nf(BUD["canales"][0],0)}–{nf(BUD["canales"][2],0)}) antes del cierre de las 19 bocatomas el 19-12, si sacaban 3–10 m³/s.</li>
-   <li><b>En el lecho al 23-12: unas {nf(BED[1],0)} t</b> ({nf(BED[0],0)}–{nf(BED[2],0)}) que pueden volver al agua; otras {nf(BUD["perm"][1],0)} t quedarían fijadas. Este reparto depende de tasas de depósito supuestas.</li>
+   <li><b>En el lecho al 23-12: unas {nf(BED[1],0)} t</b> ({nf(BED[0],0)}–{nf(BED[2],0)}) que pueden volver al agua; otras {nf(BUD["perm"][1],0)} t quedarían fijadas. La cifra fijada depende de la pérdida calibrada con 10 muestras y es la más incierta.</li>
   </ul>
-  <div class="box"><b>Recomendación:</b> medir Mn en los canales antes de reabrir las bocatomas. Medir Mn en Los Almendros cada 2–3 días es el dato que más acotaría el pronóstico.</div>
+  <div class="box"><b>Recomendación:</b> medir Mn total en los canales antes de reabrir bocatomas (en el valle domina el Mn en partículas). Lo que más acotaría el pronóstico: analizar la filtración de los diques y medir Mn disuelto en Los Almendros cada 2–3 días.</div>
  </div>
  <div>
   <h2>Contraste con mediciones</h2>
   <p><b>Caudal:</b> en Rinconada de Maipú la DGA midió 26,6 m³/s de media y el modelo da ~26.</p>
-  <p><b>Mn en Hualtatas, 17-12:</b> medido 0,68 mg/L; modelo 0,78 (0,65–0,90).</p>
-  <p><b>Mn en el canal Las Mercedes, 7-12:</b> medido 5,74 mg/L; modelo 2,3 (1,5–4,2). El modelo falla aquí: los horarios de llegada aguas abajo son inciertos.</p>
-  <p><b>Maipo cerca del mar, 20-12:</b> la PUCV midió 0,51–1,08 mg/L de Mn total; el modelo da 0,11–0,29 de Mn disuelto. Su recuperación vale solo para el disuelto y con un nivel previo supuesto.</p>
-  <p><b>Límites:</b> los aportes de las plantas de tratamiento y los canales son supuestos. No se simulan pH ni cobre.</p>
+  <p><b>Mn en Hualtatas, 17-12, y Los Almendros, 19-12:</b> medido 0,68 y 32,4 mg/L; modelo 0,72 y 31.</p>
+  <p><b>Muestras DGA del 18 al 22-12 (usadas en el peso):</b> el modelo queda 1,5–3 veces alto antes de El Monte y algo bajo en el Maipo (Cabimbao 22-12: 0,45 medido, 0,29 modelo).</p>
+    <p><b>Maipo, 20-12:</b> la PUCV midió 0,51–1,08 mg/L de Mn total; la DGA, 0,04 disuelto en Cabimbao; el modelo da 0,05–0,19 disuelto. La recuperación del Maipo vale solo para el disuelto.</p>
+  <p><b>Límites:</b> aportes de plantas y canales supuestos; no se simulan pH, cobre ni Mn en partículas. En el canal Las Mercedes (7-12) el modelo da 1,3 frente a 5,74 medido.</p>
  </div>
 </div>
 
-<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7; Laboratorio Ambiental), Minería Transparente (serie de 30 minutos de la DGA, CC BY 4.0), ESA Copernicus Sentinel-2 L2A, OpenStreetMap. Informe interactivo: gaolivaresm.github.io/mapocho-2026 · datos, código y método: github.com/gaolivaresm/mapocho-2026. Estimación independiente, no oficial.</div>
+<div class="foot">Fuentes: SMA (SNIFA D-310-2026, MP-016, MP-018), DGA (red hidrométrica en tiempo real, estaciones 05722002-3, 05721016-8, 05722001-5, 05737029-7 y 05748001-7; Laboratorio Ambiental), Minería Transparente y Snowdata (serie de 30 minutos de la DGA; derretimiento SWEET), Aguas Andinas vía Reporte Mapocho (gob.cl), ESA Copernicus Sentinel-2 L2A, OpenStreetMap. Informe interactivo: gaolivaresm.github.io/mapocho-2026 · datos, código y método: github.com/gaolivaresm/mapocho-2026. Estimación independiente, no oficial.</div>
 </body></html>"""
 open(f"{B}/report/resumen_ejecutivo.html", "w").write(html)
 print("ok")

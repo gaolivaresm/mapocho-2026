@@ -1,5 +1,43 @@
 # Cambios
 
+## 2.1.0 — 29-12-2026
+
+Nuevos datos al 29-12 y cambios en el modelo de transporte. El balance de masa casi no cambia (269 t de Mn disuelto, 243–297; antes 271). El pronóstico sí cambia.
+
+### Resultados que cambian
+
+| Resultado | Versión 2.0.1 | Versión 2.1.0 | Motivo |
+| --- | --- | --- | --- |
+| Mapocho en Santiago de vuelta a su nivel previo | 13-01 (04-01 a después del 21-01) | 02-01 (27-12 a 07-01); 05-01 con filtración alta | El Mn en San Enrique bajó más rápido que lo supuesto y el caudal subió con el deshielo |
+| Mn disuelto después del Zanjón de la Aguada, 21-12 14:19 (medido 1,77 mg/L) | 9,2 mg/L | 5,7 mg/L (4,7–7,3) | Pérdida de Mn disuelto calibrada con muestras DGA |
+| Mn al mar al 21-01 | 209 t (162–246) | 77 t (55–125) | La pérdida saca Mn del agua disuelta; puede seguir en partículas |
+| Maipo de vuelta a su nivel previo | 23 a 24-12 | 23-12, solo Mn disuelto | Mn disuelto previo del Maipo 0,01–0,05 mg/L, según muestras DGA del 20-12 |
+
+### Datos nuevos
+
+- `data/dga/laboratorio/informes_2026-12-28.json` y `data/dga/laboratorio_mn_2026.csv`: 48 muestras con Mn de 14 informes del Laboratorio Ambiental de la DGA, hasta el 22-12 (informes 428 a 433/26 nuevos).
+- `data/muestras/mn_dga_aguas_abajo.csv`: 10 muestras de Mn disuelto bajo Santiago usadas en el peso. Se excluye Hualtatas del 19-12 por inconsistente.
+- `data/muestras/mn_oficial.csv`: se agrega Los Almendros, 19-12 14:50 (DGA 429/26), como contraste independiente.
+- `data/aguasandinas/san_enrique_reporte_mapocho.csv`: Mn total de Aguas Andinas en la captación San Enrique, leído del gráfico del Reporte Mapocho (gob.cl).
+- `data/snowdata/`: derretimiento de nieve SWEET y copia de la serie DGA de 30 minutos de Los Almendros (Snowdata, uso con atribución).
+- `data/dga/dga_los_almendros_horario.csv` se extiende del 23-12 21:00 al 28-12 21:00 (`scripts/datos_v21.py`). El caudal de Snowdata es 7–9 m³/s mayor que la serie anterior hasta el 22-12 y coincide desde el 23-12; ver `docs/metodo.md`.
+
+### Modelo
+
+- Entrada del 23-12 20:00 al 29-12 07:00 desde el Mn de San Enrique, porque la conductividad bajó del rango de base y ya no distingue exceso.
+- Pérdida de primer orden del Mn disuelto: k_ox1 en el Mapocho bajo Santiago (km 30 a la confluencia), k_ox2 en el Maipo.
+- Caudal futuro en Los Almendros por regresión con la media de 7 días del derretimiento (r = 0,86), con el ensamble p25–p75 de Snowdata. Reemplaza el caudal fijo con tendencia.
+- Escenario de filtración desde los diques: 0–1,5 L/s, 300–900 mg/L, durante 0–24 días.
+- Mn disuelto del Maipo antes de la confluencia como parámetro (0,01–0,05 mg/L; antes 0,05 fijo).
+- τ_fc acotado a 2,5–10 días (antes 4–20) y v_ref del valle ampliado a 0,7–1,8 m/s.
+- 2.000 simulaciones en paralelo (`python scripts/modelo.py 2000 4`), con peso por las 10 muestras DGA (σ = 0,6 en log; tamaño efectivo 107). Se probó calibrar solo con el Mapocho y validar con el Maipo, pero el modelo quedaba 3 veces bajo en el Maipo el 22-12; ver `docs/metodo.md`.
+- La sensibilidad se calcula ahora sobre la fecha de retorno en Santiago centro.
+
+### Informe y resumen
+
+- Pronóstico, contrastes y figura del modelo actualizados; sección nueva sobre la filtración.
+- Se corrige una afirmación de la evaluación del 29-12: el caudal en Los Almendros no cayó de 17 a 7,5 m³/s el 23-12; es un cambio entre dos copias provisorias de la DGA.
+
 ## 2.0.1 — 26-12-2026
 
 Los cálculos no cambian. Se agrega un contraste y se acota una conclusión.

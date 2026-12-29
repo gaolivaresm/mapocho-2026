@@ -1,13 +1,30 @@
 punto,fecha_hora,medido_mg_L,modelo_p10,modelo_p50,modelo_p90,fuente,uso
-Los Almendros (DGA),2026-12-04 12:58,15.4,14.9,18.51,21.64,DGA 405/26,calibración
-Los Almendros (DGA),2026-12-10 11:35,1.34,1.21,1.48,1.75,DGA 411-A/26,calibración
-Los Almendros (DGA),2026-12-17 11:05,0.898,0.85,1.02,1.19,DGA 423/26,calibración
-San Enrique (SMA 9-268),2026-12-17 11:20,1.06,0.86,1.03,1.2,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-18 11:22,0.894,0.77,0.94,1.08,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-19 11:39,48.24,31.27,39.43,46.69,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-20 11:24,17.45,17.78,22.17,26.3,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-21 10:56,2.94,3.04,3.72,4.36,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-22 11:22,1.85,1.45,1.73,2.07,SMA MP-016-2026,calibración
-San Enrique (SMA 9-268),2026-12-23 11:16,1.15,1.22,1.47,1.77,SMA MP-016-2026,calibración
-DGA Hualtatas (05730060),2026-12-17 09:50,0.675,0.65,0.78,0.9,DGA 424/26,independiente
-Rinconada / canal Las Mercedes,2026-12-07 11:54,5.74,1.53,2.34,4.19,DGA 407/26,independiente
+Los Almendros (DGA),2026-12-04 12:58,15.4,14.87,18.12,21.13,DGA 405/26,calibración
+Los Almendros (DGA),2026-12-10 11:35,1.34,1.12,1.39,1.64,DGA 411-A/26,calibración
+Los Almendros (DGA),2026-12-17 11:05,0.898,0.81,0.95,1.14,DGA 423/26,calibración
+San Enrique (SMA 9-268),2026-12-17 11:20,1.06,0.82,0.96,1.14,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-18 11:22,0.894,0.74,0.86,1.04,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-19 11:39,48.24,29.99,34.61,42.7,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-20 11:24,17.45,17.03,19.64,24.14,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-21 10:56,2.94,2.89,3.31,4.04,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-22 11:22,1.85,1.33,1.54,1.91,SMA MP-016-2026,calibración
+San Enrique (SMA 9-268),2026-12-23 11:16,1.15,1.09,1.31,1.63,SMA MP-016-2026,calibración
+DGA Hualtatas (05730060),2026-12-17 09:50,0.675,0.62,0.72,0.86,DGA 424/26,independiente
+Rinconada / canal Las Mercedes,2026-12-07 11:54,5.74,0.96,1.34,2.35,DGA 407/26,independiente
+Los Almendros (DGA),2026-12-19 14:50,32.4,26.83,30.96,38.05,DGA 429/26,independiente
+Mapocho desp. Estero Colina (DGA),2026-12-18 10:56,0.283,0.41,0.49,0.61,DGA 428/26,calibración
+Mapocho desp. Zanjón de la Aguada (DGA),2026-12-18 11:55,0.196,0.35,0.42,0.53,DGA 428/26,calibración
+El Monte (DGA),2026-12-18 12:33,0.194,0.12,0.19,0.32,DGA 428/26,calibración
+Mapocho desp. Estero Colina (DGA),2026-12-21 12:36,3.59,6.23,7.49,9.34,DGA 431/26,calibración
+Mapocho desp. Zanjón de la Aguada (DGA),2026-12-21 14:19,1.77,4.66,5.67,7.27,DGA 431/26,calibración
+El Monte (DGA),2026-12-21 15:10,3.51,1.84,2.74,4.39,DGA 431/26,calibración
+Cabimbao (DGA),2026-12-20 10:12,0.039,0.04,0.05,0.1,DGA 430/26,calibración
+Desembocadura Maipo (DGA),2026-12-20 12:27,0.031,0.03,0.04,0.06,DGA 430/26,calibración
+Cabimbao (DGA),2026-12-22 10:55,0.454,0.2,0.29,0.48,DGA 433/26,calibración
+Puente Lo Gallardo (DGA),2026-12-22 12:20,0.484,0.22,0.32,0.51,DGA 433/26,calibración
+San Enrique (SMA 9-268),2026-12-24 09:00,0.83,0.62,0.73,0.88,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
+San Enrique (SMA 9-268),2026-12-25 09:00,0.693,0.51,0.6,0.73,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
+San Enrique (SMA 9-268),2026-12-26 09:00,0.601,0.44,0.52,0.63,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
+San Enrique (SMA 9-268),2026-12-27 09:00,0.47,0.35,0.41,0.5,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
+San Enrique (SMA 9-268),2026-12-28 09:00,0.391,0.3,0.35,0.42,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
+San Enrique (SMA 9-268),2026-12-29 07:00,0.582,0.42,0.5,0.61,"Aguas Andinas (Mn total), Reporte Mapocho",entrada
