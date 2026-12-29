@@ -16,10 +16,10 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "axes.spines
 fig = plt.figure(figsize=(8, 9), dpi=150)
 gs = fig.add_gridspec(3, 1, height_ratios=[0.8, 1.35, 1.0], hspace=0.62, left=0.1, right=0.84, top=0.88, bottom=0.135)
 fig.text(0.1, 0.965, "Transporte 1D de Mn disuelto, Mapocho–Maipo (181 km hasta el mar)", fontsize=13, weight="bold")
-fig.text(0.1, 0.94, f"Mediana de {R['n']} simulaciones Monte Carlo · sin nuevas descargas · datos al 23-12 · versión {R['version']}",
+fig.text(0.1, 0.94, f"Mediana de {R['n_previo']} simulaciones con peso por 10 muestras DGA · filtración incierta · datos al 29-12 · v{R['version']}",
          fontsize=9, color="0.3")
 fig.text(0.1, 0.918, "Bandas: percentiles 10–90 · línea punteada: límite de riego NCh 1333 (0,2 mg/L)", fontsize=9.5, color="0.3")
-t24 = pd.Timestamp("2026-12-24")
+t24 = pd.Timestamp("2026-12-29 07:00")
 
 # (a) condición de borde
 ax = fig.add_subplot(gs[0])
@@ -27,8 +27,8 @@ d = pd.to_datetime(R["days"]); j = 0
 p50, p10, p90 = (np.array(R[k])[:, j] for k in ("p50", "p10", "p90"))
 ax.fill_between(d, p10, p90, color="#9db8cf", lw=0); ax.plot(d, p50, color="#1f4e79", lw=1.6)
 ax.axhline(LIM, ls=":", color="k", lw=1); ax.axvline(t24, color="0.4", lw=0.8)
-ax.text(t24, 150, "  pronóstico: decaimiento exponencial →", fontsize=8, color="0.35", va="top")
-ax.text(t24, 150, "reconstrucción: muestras SMA y CE horaria DGA  ", fontsize=8, color="0.35", va="top", ha="right")
+ax.text(t24, 150, "  pronóstico →", fontsize=8, color="0.35", va="top")
+ax.text(t24, 150, "reconstrucción con mediciones  ", fontsize=8, color="0.35", va="top", ha="right")
 ax.set_yscale("log"); ax.set_ylim(0.05, 200); ax.set_ylabel("Mn (mg/L)"); ax.set_yticks([0.1, 1, 10, 100]); ax.set_yticklabels(["0,1", "1", "10", "100"])
 ax.set_title("(a) Condición de entrada en Los Almendros, km 0 (media diaria)")
 ax.xaxis.set_major_formatter(mdates.DateFormatter("%d-%m")); ax.set_xlim(d[0], d[-1])
@@ -68,8 +68,8 @@ ax.legend(fontsize=8, title_fontsize=8, frameon=False, ncol=3, loc="upper right"
 ax.set_title("(c) Perfiles longitudinales a las 12:00 (banda p10–p90 para el 24-12)")
 
 fig.text(0.1, 0.022, "Modelo: advección–dispersión 1D en volúmenes finitos (Δx = 500 m, Δt = 120 s, esquema upwind) con intercambio\n"
-         "con el lecho en dos compartimentos (k_s, τ_r, f_perm). Entrada: muestras SMA hasta el 2-12 y\n"
-         "conductividad horaria DGA después. Caudales DGA; aporte del Maipo ajustado a Cabimbao. Incluye el Mn previo al derrame.\n"
+         "con el lecho (k_s, τ_r, f_perm) y pérdida de Mn disuelto de primer orden (k_ox). Entrada: muestras SMA hasta el 2-12,\n"
+         "CE horaria DGA hasta el 23-12 y Mn en San Enrique (Aguas Andinas) hasta el 29-12. Caudal futuro desde el deshielo (Snowdata).\n"
          "Preliminar, no oficial · datos y código: github.com/gaolivaresm/mapocho-2026 · G. A. Olivares (PUCV)", fontsize=7.8, color="0.3", linespacing=1.45)
 for d in (RES / "modelo", REPORT / "img"): fig.savefig(d / "fig_modelo.png", dpi=150)
 print("ok")

@@ -15,3 +15,10 @@
 - **Los dos laboratorios difieren.** En P3, el cobre da 0,764 mg/L en uno y 0,098 en el otro.
 - El Mn de P4 según la UPLA solo aparece en un gráfico y el último decimal no se lee bien (0,626 o 0,628). Se anota 0,63.
 - Aluminio y hierro solo se transcriben donde el informe da la cifra.
+
+## Sobre `mn_dga_aguas_abajo.csv` (versión 2.1)
+
+- **Fuente:** informes 428, 430, 431 y 433/26 del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/), extraídos de `data/dga/laboratorio/informes_2026-12-28.json` por `scripts/datos_v21.py` sin cambiar valores.
+- **Uso:** las 10 filas entran en el peso de las simulaciones (`scripts/analiza.py`). No son una validación independiente.
+- **`km_modelo`** es la posición en el cauce del modelo. La de "después del estero Colina" es aproximada (km 44).
+- Se excluye Hualtatas del 19-12: el informe da < 0,007 mg/L de Mn disuelto frente a 22,3 de total, algo físicamente improbable en ese momento del pulso.
